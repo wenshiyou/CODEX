@@ -1,0 +1,134 @@
+diff --git a/dt_main.py b/dt_main.py
+index 1094b2b..99f7b5c 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -41945,6 +42068,8 @@ class MinimapRouteRecorder:
+         if _tgt is None:
+             if _old is not None:
+                 self._b_lock = None; self._b_lock_time = 0
++                self._b_lock_anchor = None
++                self._lock_switch_n = 0
+                 self._b_hp_confirmed = False; self._b_gone = 0
+                 self._dmg_last_hit_ms = 0; self._hp_last_seen_ms = 0   # 清锁:清空存活记忆,防旧信号续命
+         else:
+@@ -41969,6 +42094,8 @@ class MinimapRouteRecorder:
+                     self._lock_switch_n = 0     # 带内=同一只:只更新坐标,不重判、不清出手反馈
+             if _sw:
+                 _new_target = True
++                self._b_lock_anchor = (int(_tgt[0]), int(_tgt[1]))
++                self._lock_switch_n = 0
+                 self._b_lock_time = now_ms
+                 self._b_hp_confirmed = False
+                 self._b_gone = 0
+@@ -42001,16 +42128,12 @@ class MinimapRouteRecorder:
+                 #     len(_near), _near[:6]))
+             except Exception as _je:
+                 _debug_log('[锁怪横跳诊断] 异常 %s' % _je)
+-                self._b_lock_anchor = None
+-                self._lock_switch_n = 0
+         if _dl.get('state') == 'switch':
+             self._b_probe_side = -self._b_probe_side
+             self._b_probe_switched = True
+         # drop当帧催下轮立刻全图重扫(B内部节流自处理,替代旧主线跨线程写_yolo_last_t)
+         if _drop:
+             self._yolo_last_t = 0.0
+-                self._b_lock_anchor = (int(_tgt[0]), int(_tgt[1]))
+-                self._lock_switch_n = 0
+             self._bars_last_t = 0.0
+         self._combat_decision_packet = {
+             'target': _tgt, 'state': _dl.get('state'), 'tier': _dl.get('tier'),
+@@ -42038,21 +42161,15 @@ class MinimapRouteRecorder:
+         return (int(lcx - _w / 2), int(lcy - _h), int(lcx + _w / 2), int(lcy))
+ 
+     def _attack_micro_move(self, t_cx, px, now):
+-        """【2026-10-31 01:57 用户定稿·转身规则】
+-        - 转身判定改用【角色方向模块的结论】(role_direction.RoleDirection.value, 全程序唯一口径),不再信"我们上次按过的方向":
+-            脸已朝怪 → 直接出手,不按任何方向键、不移动(原地打);
+-            脸朝反   → 转一次(80ms),本帧不出手,下一帧脸对了直接打。
+-        - 中间连续打同一只怪(血条/伤害在出)绝不重复转身/移动——只有"怪没了要换方向"时才转那一次。
+-        - 删掉旧"怪偏30px就走一步"的重定位(用户:原地打不移动)。
+-        - 模块给不出方向(0=未知)才退回旧模型(上次发的朝向)。
+-        返回True=本帧已发转身(调用方必须return不出手);False=可直接出手。"""
+-        # ★★[2026-11-03 22:56 修"打一下就停"] 转身落定窗(_post_turn_hold_until)以前只拦了
+-        #   手动/随机模式的出手门,直打分支在 _hold_eligible 里写着 `route_mode=='直打' or now>=窗`
+-        #   → 直打绕过这道闸,转身键还按着的 80ms 内又调到这里,脸记忆还没刷新→同一方向再转一次
+-        #   (日志实测:22:52:45 连续两次"脸朝左怪在右→转身"),每转一次都先松攻击键 → 按一下就停。
+-        #   现在窗内既不再转身、也不出手,等窗过去看真实脸再决定(用户定稿:转过去了再打)。
+-        # ★★[2026-11-04 17:04 用户「那如果他没有转身过去就出手了,不是打错方向了」]
+-        #   ⇒ 落定窗恢复原样:这 80ms 内【不出手】。人物还在转身,此时压攻击会朝旧方向挥空。
++        """【2026-11-11 用户定稿·转向只认角色方向模块】
++        判定全部由 role_direction.should_turn 给，这里只执行：
++          'ok'   → 直接出手（不碰方向键）
++          'turn'(攻击中·强制) → 松攻击键 + 松左右方向键 → 按住目标方向，本帧不出手；
++                                脸对上当帧成功 → 松转身键、当帧可出手
++          'turn'(soft·非攻击) → 同样松键按住，但不重试、不停脚本，超时放手
++          'wait' → 没脸没键（背对/梯子上）或冷却中：不出手、不转身，等
++          'stop' → 三次转向失败：异常红字 + 停止脚本
++        返回True=本帧不出手；False=可直接出手。"""
+         if now < getattr(self, '_post_turn_hold_until', 0):
+             return True
+         if now < getattr(self, '_post_strike_hold_until', 0):
+@@ -43290,20 +43411,21 @@ class MinimapRouteRecorder:
+                             _sim0 = "%.2f" % float(_wb[4])
+                 except Exception:
+                     pass
+-                # ★[2026-11-11 用户定稿] 目标方位只取唯一模块 _combat_dir_word;
+-                #   人物方向直接同步唯一模块 role_direction.value_cn 的中文输出。
+-                #   两者「一致/相反」统一交给唯一日志模块 logger_hub._dir_rel 比对(纯显示),
+-                #   此处不再另算一套, 杜绝数字 '1' 直接比中文「右」→ 永远「无关」的老 bug。
++                # ★[2026-11-11 用户定稿] 方位只取唯一模块 _combat_dir_word(八扇区, 一次算一个):
++                #   正常攻击只用【水平词 左/右】, 空打才用【八方向】, 上/下也只在空打出现。
++                #   人物朝向直接同步唯一模块 role_direction.value_cn; 「一致/相反」只由
++                #   logger_hub._dir_rel 比对(纯显示), 纯上/下无左右分量则省略该段。
+                 _cp0 = getattr(self, '_char_pos', None) or getattr(self, '_raw_char_pos', None)
+                 try:
+-                    _dw0, _ddx0, _ddy0 = self._combat_dir_word(
+-                        _pos0[0], _pos0[1], int(_cp0[0]), int(_cp0[1]), ui=True)
++                    _px0, _py0 = int(_cp0[0]), int(_cp0[1])
+                 except Exception:
+-                    _dw0 = '未知'
++                    _px0, _py0 = int(_pos0[0]), int(_pos0[1])   # 无人物点: 不丢日志, 归水平
++                _dw0, _ddx0, _ddy0, _dh0 = self._combat_dir_word(
++                    _pos0[0], _pos0[1], _px0, _py0, ui=True, with_h=True)
+                 self._loghub.attack_beat(now, _rd_atk, (_rh or _rdmg), _drv,
+                                          _pos0, "", _align0, _sim0,
+-                                         self._mv_auto_src() or "打怪走位",
+-                                         dir_word=_dw0)
++                                         self._mv_auto_src() or "打怪",
++                                         dir_word=_dw0, dir_h=_dh0)
+             except Exception:
+                 pass
+         except Exception:
+@@ -44426,6 +44548,11 @@ class MinimapRouteRecorder:
+             _release = False
+             _reason = ""
+             if _hold_vk is not None:
++                # ★[2026-11-11 用户定稿「锁定的怪在反方向要能及时转过去」] 按住攻击期间也必须判转向:
++                #   锁怪换到反方向 / 没有方向证据(背对·梯子上) → 当帧停攻并转向,不再等松手后才转。
++                if self._attack_micro_move(t_cx, px, now):
++                    self._release_atk_hold(force=True)
++                    return
+                 # 已按住:逐项判断该不该松手
+                 # ★[2026-11-10 用户拍板]所有模式取消"长按5~8秒强制抬(换手)":
+                 #   松手只由血伤信号(3/5帧)决定,没血伤立刻松,不再干等闹钟。
+@@ -44441,11 +44568,6 @@ class MinimapRouteRecorder:
+                     if now - getattr(self, '_vital_log_t', 0) > 1000:
+                         self._vital_log_t = now
+                         self._rlog("血伤还在，继续攻击", log='combat')
+-                # ★[2026-11-11 用户定稿「锁定的怪在反方向要能及时转过去」] 按住攻击期间也必须判转向:
+-                #   锁怪换到反方向 / 没有方向证据(背对·梯子上) → 当帧停攻并转向,不再等松手后才转。
+-                if self._attack_micro_move(t_cx, px, now):
+-                    self._release_atk_hold(force=True)
+-                    return
+                 else:
+                     # ★★[2026-11-04 00:59 用户定稿§三]血伤不在=统一等面板「失帧换怪」N帧确认:
+                     #   闪断1~N-1帧=继续按住(治"血伤闪断就松手"=打二下就停);
+@@ -44540,7 +44667,7 @@ class MinimapRouteRecorder:
+                     self._atk_hold_vk = _avk
+                     self._atk_hold_ext = _ext
+                     # ★[按六号6bcbc1d统一出口] 攻击动作必报: 动作 + 发键机制 + 原因(血伤/空打逐次对账的锚点)
+-                    _mech_atk = self._mv_auto_src() or "打怪走位"
++                    _mech_atk = self._mv_auto_src() or "打怪"
+                     self._ulog('动作', "按下攻击键 距怪%d" % abs(t_cx - px),
+                                key='act|atk|on', ttl_ms=0)
+                     self._ulog('行为', "攻击 原因：进射程%d/%s" % (

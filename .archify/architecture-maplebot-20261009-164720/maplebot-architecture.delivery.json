@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "69189a19-b32b-4916-a82c-83d8676a50ae",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\wenwen\\Desktop\\MXD\\maple_bot_v2\\.archify\\architecture-maplebot-20261009-164720\\candidate.json",
+  "output": "C:\\Users\\wenwen\\Desktop\\MXD\\maple_bot_v2\\.archify\\architecture-maplebot-20261009-164720\\maplebot-architecture.html",
+  "specification": {
+    "sha256": "5c67d427189eed0e5d9b29b48c91ba2bfa4f8c963a3b70106f14bfff35e754cf",
+    "bytes": 6128
+  },
+  "artifact": {
+    "sha256": "c47d93f016790376c3920b2f854219aa8b8b52f5c7488e673431b9673d21e325",
+    "bytes": 780032
+  }
+}

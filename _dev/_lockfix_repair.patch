@@ -1,0 +1,39 @@
+diff --git a/dt_main.py b/dt_main.py
+index 1094b2b..80586c9 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -41945,6 +42068,8 @@ class MinimapRouteRecorder:
+         if _tgt is None:
+             if _old is not None:
+                 self._b_lock = None; self._b_lock_time = 0
++                self._b_lock_anchor = None
++                self._lock_switch_n = 0
+                 self._b_hp_confirmed = False; self._b_gone = 0
+                 self._dmg_last_hit_ms = 0; self._hp_last_seen_ms = 0   # 清锁:清空存活记忆,防旧信号续命
+         else:
+@@ -41969,6 +42094,8 @@ class MinimapRouteRecorder:
+                     self._lock_switch_n = 0     # 带内=同一只:只更新坐标,不重判、不清出手反馈
+             if _sw:
+                 _new_target = True
++                self._b_lock_anchor = (int(_tgt[0]), int(_tgt[1]))
++                self._lock_switch_n = 0
+                 self._b_lock_time = now_ms
+                 self._b_hp_confirmed = False
+                 self._b_gone = 0
+@@ -42001,16 +42128,12 @@ class MinimapRouteRecorder:
+                 #     len(_near), _near[:6]))
+             except Exception as _je:
+                 _debug_log('[锁怪横跳诊断] 异常 %s' % _je)
+-                self._b_lock_anchor = None
+-                self._lock_switch_n = 0
+         if _dl.get('state') == 'switch':
+             self._b_probe_side = -self._b_probe_side
+             self._b_probe_switched = True
+         # drop当帧催下轮立刻全图重扫(B内部节流自处理,替代旧主线跨线程写_yolo_last_t)
+         if _drop:
+             self._yolo_last_t = 0.0
+-                self._b_lock_anchor = (int(_tgt[0]), int(_tgt[1]))
+-                self._lock_switch_n = 0
+             self._bars_last_t = 0.0
+         self._combat_decision_packet = {
+             'target': _tgt, 'state': _dl.get('state'), 'tier': _dl.get('tier'),

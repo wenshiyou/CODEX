@@ -1,0 +1,3933 @@
+{
+ "live_files": [
+  "action_flow.py",
+  "af_record.py",
+  "build_info.py",
+  "combat_core.py",
+  "combat_logic.py",
+  "core\\__init__.py",
+  "core\\hid_bridge.py",
+  "core\\world_snapshot.py",
+  "dt_main.py",
+  "dt_ui_pyqt.py",
+  "inplace_mode.py",
+  "lie_princess.py",
+  "logger_hub.py",
+  "map_hub_marker.py",
+  "monster_hub.py",
+  "monster_pipeline.py",
+  "roam.py",
+  "roam_legacy.py",
+  "roam_mod.py",
+  "role_direction.py",
+  "strike_gate.py",
+  "target_state.py",
+  "ui_common.py",
+  "ui_pages\\__init__.py",
+  "ui_pages\\chat.py",
+  "ui_pages\\feature.py",
+  "ui_pages\\fight.py",
+  "ui_pages\\home.py",
+  "ui_pages\\inplace.py",
+  "ui_pages\\lie.py",
+  "ui_pages\\potion.py",
+  "unstick_mod.py"
+ ],
+ "not_live": [
+  [
+   "_bak_dt_main_pre_roamfix_024038.py",
+   "备份/临时"
+  ],
+  [
+   "_tmp_probe_dist.py",
+   "备份/临时"
+  ],
+  [
+   "check_package_fresh.py",
+   "构建/测试脚本"
+  ],
+  [
+   "check_package_redline.py",
+   "构建/测试脚本"
+  ],
+  [
+   "dt_inplace_check.py",
+   "待核(检查工具)"
+  ],
+  [
+   "dt_ui_pywebview.py",
+   "备选界面(未接通)"
+  ],
+  [
+   "dt_ui_qt.py",
+   "备选界面(未接通)"
+  ],
+  [
+   "dt_ui_tk.py",
+   "备选界面(未接通)"
+  ],
+  [
+   "dt_ui_web.py",
+   "备选界面(未接通)"
+  ],
+  [
+   "inplace_frame.py",
+   "待核(未在活闭包)"
+  ],
+  [
+   "mainline.py",
+   "封存(重写版否决)"
+  ],
+  [
+   "make_build_info.py",
+   "构建/测试脚本"
+  ],
+  [
+   "test_all_pages.py",
+   "构建/测试脚本"
+  ],
+  [
+   "test_combo_menu.py",
+   "构建/测试脚本"
+  ],
+  [
+   "test_rec_methods.py",
+   "构建/测试脚本"
+  ],
+  [
+   "ui_bridge.py",
+   "待核(未在活闭包)"
+  ]
+ ],
+ "dead": [
+  {
+   "file": "action_flow.py",
+   "name": "ACTION_TPL_DIR",
+   "line": 16,
+   "end": 16,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.get_template",
+   "line": 137,
+   "end": 141,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.add_template",
+   "line": 143,
+   "end": 149,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.rename_template",
+   "line": 151,
+   "end": 154,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.delete_template",
+   "line": 156,
+   "end": 158,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.get_flow",
+   "line": 164,
+   "end": 168,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.new_flow",
+   "line": 170,
+   "end": 183,
+   "kind": "method",
+   "span": 14
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.delete_flow",
+   "line": 185,
+   "end": 186,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionFlowStore.save_flow",
+   "line": 188,
+   "end": 196,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionRecorder.set_win_size",
+   "line": 236,
+   "end": 238,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "af_record.py",
+   "name": "VK_NAMES",
+   "line": 42,
+   "end": 55,
+   "kind": "const",
+   "span": 14
+  },
+  {
+   "file": "build_info.py",
+   "name": "BUILD_ID",
+   "line": 2,
+   "end": 2,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "_LAST_SELECT_DIAG",
+   "line": 15,
+   "end": 15,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "GROUP_SWITCH_NEAR",
+   "line": 23,
+   "end": 23,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "GROUP_SWITCH_FAR",
+   "line": 24,
+   "end": 24,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "GROUP_SWITCH_MIN_MORE",
+   "line": 25,
+   "end": 25,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "CROSS_X_HYST",
+   "line": 30,
+   "end": 30,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "combat_logic.py",
+   "name": "set_grace",
+   "line": 71,
+   "end": 80,
+   "kind": "func",
+   "span": 10
+  },
+  {
+   "file": "core\\hid_bridge.py",
+   "name": "HidBridge.connected",
+   "line": 108,
+   "end": 109,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "core\\hid_bridge.py",
+   "name": "HidBridge.mouse_move",
+   "line": 239,
+   "end": 260,
+   "kind": "method",
+   "span": 22
+  },
+  {
+   "file": "core\\hid_bridge.py",
+   "name": "HidBridge.mouse_down",
+   "line": 262,
+   "end": 263,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "core\\hid_bridge.py",
+   "name": "HidBridge.mouse_up",
+   "line": 265,
+   "end": 266,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_FLAT_TID_COLORS",
+   "line": 278,
+   "end": 289,
+   "kind": "const",
+   "span": 12
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_LOG_LAST",
+   "line": 307,
+   "end": 307,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_STATE_OPEN",
+   "line": 308,
+   "end": 308,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_MV_SRC",
+   "line": 313,
+   "end": 313,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DISPLAY_SCALE",
+   "line": 697,
+   "end": 697,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAT_ROI_OUTER",
+   "line": 706,
+   "end": 706,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAT_OCR_LANG",
+   "line": 708,
+   "end": 708,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAT_REPLY_TOL_CHARS",
+   "line": 758,
+   "end": 758,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAT_REPLY_TOL_WORDS_EN",
+   "line": 760,
+   "end": 760,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_BAR_H",
+   "line": 853,
+   "end": 853,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_ROW_H",
+   "line": 854,
+   "end": 854,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_COLS",
+   "line": 855,
+   "end": 855,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_W",
+   "line": 856,
+   "end": 856,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FIXED_H",
+   "line": 857,
+   "end": 857,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_OFFSET",
+   "line": 888,
+   "end": 888,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CROSSHAIR_POS",
+   "line": 920,
+   "end": 920,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CROSSHAIR_SIZE",
+   "line": 921,
+   "end": 921,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AUTO_LOGIN_TITLE",
+   "line": 928,
+   "end": 928,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LOG_WARN",
+   "line": 952,
+   "end": 952,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "VK_F9",
+   "line": 988,
+   "end": 988,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "VK_ATTACK",
+   "line": 1009,
+   "end": 1009,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BLUE_BOX_FILE",
+   "line": 1022,
+   "end": 1022,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAR_MATCH_THRESHOLD",
+   "line": 1141,
+   "end": 1141,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_ANCHOR_PRIORITY",
+   "line": 1160,
+   "end": 1160,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AUX_ANCHOR_MAX_MOVE",
+   "line": 1162,
+   "end": 1162,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_MAX_SPEED_PX_S",
+   "line": 1168,
+   "end": 1168,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_BIGJUMP_FLOOR_PX",
+   "line": 1169,
+   "end": 1169,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_BIGJUMP_CAP_PX",
+   "line": 1170,
+   "end": 1170,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_OFFSET_DEFAULT",
+   "line": 1200,
+   "end": 1200,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_OFFSET_MIN",
+   "line": 1201,
+   "end": 1201,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_OFFSET_MAX",
+   "line": 1202,
+   "end": 1202,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_POLY_CLOSE_DIST",
+   "line": 1220,
+   "end": 1220,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ROLE_ANCHOR_TO_FOOT_Y",
+   "line": 1225,
+   "end": 1225,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MON_BG_MARGIN",
+   "line": 1259,
+   "end": 1259,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MINIMAP_TITLE_PAD",
+   "line": 1285,
+   "end": 1285,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FAR_EXPAND_DELAY_MS",
+   "line": 1336,
+   "end": 1336,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PRECISE_MARK_MS",
+   "line": 1342,
+   "end": 1342,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_MIN_DX",
+   "line": 1381,
+   "end": 1381,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_MIN_MAP_DX",
+   "line": 1382,
+   "end": 1382,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_MIN_MAP_JUMP",
+   "line": 1383,
+   "end": 1383,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_FP_SAMPLE_MS",
+   "line": 1384,
+   "end": 1384,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_X_CHECK_MS",
+   "line": 1387,
+   "end": 1387,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_Y_SEG_MS",
+   "line": 1388,
+   "end": 1388,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_MIN_MAP_D",
+   "line": 1390,
+   "end": 1390,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_IDLE_AUDIT_MS",
+   "line": 1391,
+   "end": 1391,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_SEG_MIN_HITS",
+   "line": 1392,
+   "end": 1392,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_STALL_RECOVER_MAX",
+   "line": 1394,
+   "end": 1394,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AJ_WIN_MS",
+   "line": 1396,
+   "end": 1396,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AJ_FLIP_MIN",
+   "line": 1397,
+   "end": 1397,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AJ_NET_MAP_DX",
+   "line": 1398,
+   "end": 1398,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "AJ_TRIG_COOLDOWN",
+   "line": 1399,
+   "end": 1399,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GLOBAL_MOVE_PX",
+   "line": 1400,
+   "end": 1400,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GLOBAL_MAP_D",
+   "line": 1401,
+   "end": 1401,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GLOBAL_SKILL_HB_MS",
+   "line": 1402,
+   "end": 1402,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_OBSERVE_MS",
+   "line": 1403,
+   "end": 1403,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_BG_REGIONS",
+   "line": 1406,
+   "end": 1409,
+   "kind": "const",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "WD_BG_MOTION_MIN",
+   "line": 1410,
+   "end": 1410,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MOVE_KEY_MIN_MS",
+   "line": 1413,
+   "end": 1413,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAR_HOLD_MAX_MS",
+   "line": 1414,
+   "end": 1414,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAR_STANCE_JUMP_PX",
+   "line": 1418,
+   "end": 1418,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BOUND_POLL_MS",
+   "line": 1424,
+   "end": 1424,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_FP_WAIT_MS",
+   "line": 1498,
+   "end": 1498,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_FP_SETTLE_MS",
+   "line": 1499,
+   "end": 1499,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_FP_LAND_MS",
+   "line": 1500,
+   "end": 1500,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_SCREEN_DASH_PX",
+   "line": 1505,
+   "end": 1505,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_LEAD_SEC",
+   "line": 1506,
+   "end": 1506,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_V_DEFAULT",
+   "line": 1507,
+   "end": 1507,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_V_MAX",
+   "line": 1509,
+   "end": 1509,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_DUR_MS",
+   "line": 1510,
+   "end": 1510,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_STOP_MS",
+   "line": 1511,
+   "end": 1511,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_SECT_X",
+   "line": 1512,
+   "end": 1512,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_SECT_TAIL",
+   "line": 1513,
+   "end": 1513,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_DASH_SECT_BACK",
+   "line": 1514,
+   "end": 1514,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_TPL_MAX",
+   "line": 1517,
+   "end": 1517,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_TPL_Y_NEAR",
+   "line": 1519,
+   "end": 1519,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_TPL_Y_FAR",
+   "line": 1520,
+   "end": 1520,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_DIR_Y_UP_FAR",
+   "line": 1521,
+   "end": 1521,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MARK_SCAN_MS",
+   "line": 1522,
+   "end": 1522,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MARK_NMS_X",
+   "line": 1523,
+   "end": 1523,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE",
+   "line": 1524,
+   "end": 1524,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_FAST_PX",
+   "line": 1525,
+   "end": 1525,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_TOL",
+   "line": 1526,
+   "end": 1526,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_HOLD_FRAMES",
+   "line": 1527,
+   "end": 1527,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_TP_DX",
+   "line": 1528,
+   "end": 1528,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_RUNJUMP_HI",
+   "line": 1529,
+   "end": 1529,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_RUNJUMP_LO",
+   "line": 1530,
+   "end": 1530,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_STICK_MS",
+   "line": 1531,
+   "end": 1531,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PICK_RECENT_MS",
+   "line": 1532,
+   "end": 1532,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_RECENT_MERGE_PX",
+   "line": 1533,
+   "end": 1533,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MERGE_DX",
+   "line": 1534,
+   "end": 1534,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MERGE_DY",
+   "line": 1535,
+   "end": 1535,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_MAX_STEP_X",
+   "line": 1536,
+   "end": 1536,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_MAX_STEP_Y",
+   "line": 1537,
+   "end": 1537,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MERGE_WAIT_MS",
+   "line": 1538,
+   "end": 1538,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SETTLE_DPX",
+   "line": 1540,
+   "end": 1540,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SETTLE_MS",
+   "line": 1541,
+   "end": 1541,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PICK_STABLE_DX",
+   "line": 1542,
+   "end": 1542,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PICK_STABLE_DY",
+   "line": 1543,
+   "end": 1543,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PICK_STABLE_BEATS",
+   "line": 1544,
+   "end": 1544,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_PICK_FAIL_BEATS",
+   "line": 1545,
+   "end": 1545,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_PATCH_W",
+   "line": 1547,
+   "end": 1547,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_PATCH_H",
+   "line": 1548,
+   "end": 1548,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_SEARCH_X",
+   "line": 1549,
+   "end": 1549,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_SEARCH_Y",
+   "line": 1550,
+   "end": 1550,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_LOCK_PATCH_SIM",
+   "line": 1551,
+   "end": 1551,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE_STEP_PX",
+   "line": 1552,
+   "end": 1552,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE_GAP_RANGE",
+   "line": 1553,
+   "end": 1553,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE_HOLD_MS",
+   "line": 1554,
+   "end": 1554,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE_JITTER",
+   "line": 1555,
+   "end": 1555,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SCR_NUDGE_MAX_TRIES",
+   "line": 1556,
+   "end": 1556,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_BOX_RADIUS",
+   "line": 1563,
+   "end": 1563,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_BOX_SIZE",
+   "line": 1564,
+   "end": 1564,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_VSEARCH_R",
+   "line": 1565,
+   "end": 1565,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_VMOTION_RATIO",
+   "line": 1566,
+   "end": 1566,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_BOX_SEP_MIN",
+   "line": 1567,
+   "end": 1567,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_STILL_MS",
+   "line": 1568,
+   "end": 1568,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CLIMB_TOTAL_TIMEOUT_MS",
+   "line": 1569,
+   "end": 1569,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ARRIVAL_EMPTY_MAX",
+   "line": 1571,
+   "end": 1571,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "PLATFORM_GAP_JUMP_MAP_D",
+   "line": 1572,
+   "end": 1572,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "SLOPE_JUMP_X_MAX",
+   "line": 1584,
+   "end": 1584,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAR_EDGE_MARGIN",
+   "line": 1595,
+   "end": 1595,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GREEN_SLOPE_LOOK",
+   "line": 1596,
+   "end": 1596,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GREEN_SLOPE_MIN",
+   "line": 1597,
+   "end": 1597,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "PURPLE_DIRECT_MERGE_PX",
+   "line": 1610,
+   "end": 1610,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_A_X",
+   "line": 1657,
+   "end": 1657,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_Y_UP",
+   "line": 1658,
+   "end": 1658,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_Y_LO",
+   "line": 1659,
+   "end": 1659,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_B_X",
+   "line": 1660,
+   "end": 1660,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_B_Y_UP",
+   "line": 1661,
+   "end": 1661,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_B_Y_LO",
+   "line": 1666,
+   "end": 1666,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "HP_B_X",
+   "line": 1667,
+   "end": 1667,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "VITAL_SCAN_Y_LO",
+   "line": 1678,
+   "end": 1678,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "HP_B_Y_UP",
+   "line": 1679,
+   "end": 1679,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "HP_B_Y_LO",
+   "line": 1680,
+   "end": 1680,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FLAT_LOCK_MISS_MAX",
+   "line": 1694,
+   "end": 1694,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FLAT_LOCK_X_TOL",
+   "line": 1695,
+   "end": 1695,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FLAT_FRAGMENT_NMS_PX",
+   "line": 1700,
+   "end": 1700,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_SCORE_T",
+   "line": 1701,
+   "end": 1701,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_YEL_MIN",
+   "line": 1702,
+   "end": 1702,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_RED_MIN",
+   "line": 1703,
+   "end": 1703,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_FLAT_AR",
+   "line": 1704,
+   "end": 1704,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_FLAT_H_R",
+   "line": 1705,
+   "end": 1705,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_BIG_H_R",
+   "line": 1706,
+   "end": 1706,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_MIN_H_R",
+   "line": 1707,
+   "end": 1707,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DMG_PAD",
+   "line": 1708,
+   "end": 1708,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_REACH_HEIGHT",
+   "line": 1711,
+   "end": 1711,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_END_MATCH_TOL",
+   "line": 1712,
+   "end": 1712,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_Y_HALF",
+   "line": 1715,
+   "end": 1715,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_RUNJUMP_MIN",
+   "line": 1729,
+   "end": 1729,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_SPD_WIN_MS",
+   "line": 1733,
+   "end": 1733,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_SPD_MIN_DT_MS",
+   "line": 1734,
+   "end": 1734,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_BRAKE_LOOP_MS",
+   "line": 1735,
+   "end": 1735,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_BRAKE_COAST_ALPHA",
+   "line": 1737,
+   "end": 1737,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_STOP_DX_MAX",
+   "line": 1738,
+   "end": 1738,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_SPD_VERY_LOW",
+   "line": 1739,
+   "end": 1739,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_COAST_TIMEOUT_MS",
+   "line": 1740,
+   "end": 1740,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_BRAKE_TAP_AD",
+   "line": 1741,
+   "end": 1741,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_BRAKE_TAP_MS",
+   "line": 1742,
+   "end": 1742,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_NUDGE_MS",
+   "line": 1743,
+   "end": 1743,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_NUDGE_MAX_DX",
+   "line": 1744,
+   "end": 1744,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_NUDGE_MAX",
+   "line": 1745,
+   "end": 1745,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_PULLBACK_DX",
+   "line": 1746,
+   "end": 1746,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_PULLBACK_MAX",
+   "line": 1747,
+   "end": 1747,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_PULLBACK_TIMEOUT_MS",
+   "line": 1748,
+   "end": 1748,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_LOCK_FORCE_MS",
+   "line": 1752,
+   "end": 1752,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_STILL_FRAMES",
+   "line": 1755,
+   "end": 1755,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DOT_DIR_DIAG_RATIO",
+   "line": 1776,
+   "end": 1776,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DOT_HOLD_PERSIST_MS",
+   "line": 1777,
+   "end": 1777,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_ALIGN_OK_DX",
+   "line": 1782,
+   "end": 1782,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_SETTLE_KEY_MS",
+   "line": 1783,
+   "end": 1783,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_MM_APPROACH_FRAMES",
+   "line": 1784,
+   "end": 1784,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_GRAB_UP_TOL",
+   "line": 1790,
+   "end": 1790,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_REALIGN_TOL",
+   "line": 1851,
+   "end": 1851,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_REALIGN_LOCK_PX",
+   "line": 1852,
+   "end": 1852,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_REALIGN_HOLD_FRAMES",
+   "line": 1853,
+   "end": 1853,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_RUNJUMP_DX_MIN",
+   "line": 1855,
+   "end": 1855,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_VERT_LEAD_MIN",
+   "line": 1857,
+   "end": 1857,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_VERT_LEAD_MAX",
+   "line": 1858,
+   "end": 1858,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SERVO_APPROACH_TIMEOUT_MS",
+   "line": 1859,
+   "end": 1859,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SERVO_SETTLE_TIMEOUT_MS",
+   "line": 1860,
+   "end": 1860,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SERVO_STOP_DPX",
+   "line": 1861,
+   "end": 1861,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_SERVO_CORRECT_MAX",
+   "line": 1862,
+   "end": 1862,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_DEBUG_DIFF_PX",
+   "line": 1863,
+   "end": 1863,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_DEBUG_DIFF_MS",
+   "line": 1864,
+   "end": 1864,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_REALIGN_NO_TPL_MS",
+   "line": 1865,
+   "end": 1865,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BACK_TOP_LOST_MS",
+   "line": 1873,
+   "end": 1873,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DT_EXPAND_DWELL_MS",
+   "line": 1874,
+   "end": 1874,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_STUCK_SIDE_MS",
+   "line": 1878,
+   "end": 1878,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_STUCK_JUMP_MS",
+   "line": 1879,
+   "end": 1879,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_STUCK_SETTLE_MS",
+   "line": 1880,
+   "end": 1880,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_SENTINEL_OBSERVE",
+   "line": 1882,
+   "end": 1882,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_WALK_MS",
+   "line": 1883,
+   "end": 1883,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_WALK_CHECK_MS",
+   "line": 1884,
+   "end": 1884,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_CLIMB_MS",
+   "line": 1885,
+   "end": 1885,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_TP_MS",
+   "line": 1886,
+   "end": 1886,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "TP_LEARN_MIN_DX",
+   "line": 1888,
+   "end": 1888,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LBT_SAMPLE_N",
+   "line": 1889,
+   "end": 1889,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LBT_OUTLIER_RATIO",
+   "line": 1890,
+   "end": 1890,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "RUN_LEARN_MIN_MS",
+   "line": 1891,
+   "end": 1891,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "RUN_LEARN_GAP_TOL_MS",
+   "line": 1895,
+   "end": 1895,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "EXTRAP_RELOCK_PX",
+   "line": 1912,
+   "end": 1912,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "EXTRAP_VX_ALPHA",
+   "line": 1913,
+   "end": 1913,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "EXTRAP_VX_DEAD_PX",
+   "line": 1914,
+   "end": 1914,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "EXTRAP_SPEED_K",
+   "line": 1915,
+   "end": 1915,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "PRED_RESUME_MS",
+   "line": 1925,
+   "end": 1925,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "PRED_RAW_STALE_MS",
+   "line": 1929,
+   "end": 1929,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "DT_OPT_TAG",
+   "line": 1946,
+   "end": 1946,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "INPLACE_MOVE_MAX_DX_MAP",
+   "line": 1951,
+   "end": 1951,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "INPLACE_MV_FACE_MS",
+   "line": 1962,
+   "end": 1962,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "INPLACE_ND_DELAY_S",
+   "line": 1975,
+   "end": 1975,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FALL_ALIGN_TOL",
+   "line": 2012,
+   "end": 2012,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FALL_ALIGN_SETTLE_S",
+   "line": 2013,
+   "end": 2013,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FALL_ALIGN_DEADLINE_S",
+   "line": 2014,
+   "end": 2014,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FALL_ALIGN_STUCK_S",
+   "line": 2015,
+   "end": 2015,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FALL_ALIGN_MAX_FLIPS",
+   "line": 2016,
+   "end": 2016,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ATTACK_FACE_HOLD_MS",
+   "line": 2021,
+   "end": 2021,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ATTACK_FACE_DEAD_PX",
+   "line": 2028,
+   "end": 2028,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "ATTACK_FACE_REASSERT_MS",
+   "line": 2029,
+   "end": 2029,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LOCK_SAME_BAND_PX",
+   "line": 2031,
+   "end": 2031,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "EXTRAP_RESET_INTERVAL_MS",
+   "line": 2032,
+   "end": 2032,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_LOCK_MS",
+   "line": 2037,
+   "end": 2037,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_RECOVER_WATCH_MS",
+   "line": 2038,
+   "end": 2038,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_WALK_BACK_MS",
+   "line": 2039,
+   "end": 2039,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_ALERT_WINDOW_MS",
+   "line": 2040,
+   "end": 2040,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_ALERT_MAX",
+   "line": 2041,
+   "end": 2041,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_LADDER_RECHECK_MS",
+   "line": 2042,
+   "end": 2042,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_IDLE_MS",
+   "line": 2043,
+   "end": 2043,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STALL_UPLOAD_DIR",
+   "line": 2044,
+   "end": 2044,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FP_SNAP_DX",
+   "line": 2055,
+   "end": 2055,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FP_EMA",
+   "line": 2056,
+   "end": 2056,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "FP_RAD_BASE",
+   "line": 2057,
+   "end": 2057,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_STUCK_COOLDOWN_MS",
+   "line": 2060,
+   "end": 2060,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "LADDER_STUCK_MAX_FAILS",
+   "line": 2061,
+   "end": 2061,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "JUMP_MARK_LEN",
+   "line": 2086,
+   "end": 2086,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "JUMP_STRAIGHT_WAIT_MS",
+   "line": 2091,
+   "end": 2091,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_CLIMB_STATE_CN",
+   "line": 2109,
+   "end": 2112,
+   "kind": "const",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_LOCK_STATE_CN",
+   "line": 2113,
+   "end": 2116,
+   "kind": "const",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "SLOPE_WALK_Y_DIFF",
+   "line": 2120,
+   "end": 2120,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "CHAR_ROI_THRESHOLD",
+   "line": 2138,
+   "end": 2138,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STATIC_VOTE_N",
+   "line": 2140,
+   "end": 2140,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STATIC_EXCLUDE_MS",
+   "line": 2141,
+   "end": 2141,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "PHANTOM_HOLD_MS",
+   "line": 2144,
+   "end": 2144,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "STATIC_MOVE_TOL",
+   "line": 2145,
+   "end": 2145,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MON_DETECT_KEEP_MIN",
+   "line": 2147,
+   "end": 2147,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MON_DETECT_KEEP_MAX",
+   "line": 2148,
+   "end": 2148,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BG_STILL_MS_TO_DEADZONE",
+   "line": 2172,
+   "end": 2172,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BG_MOTION_MIN_CC",
+   "line": 2177,
+   "end": 2177,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BG_MOTION_MIN_SPEED",
+   "line": 2178,
+   "end": 2178,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "INPUT_FONT_THICKNESS",
+   "line": 2197,
+   "end": 2197,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_GREEN",
+   "line": 2334,
+   "end": 2334,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_BLUE",
+   "line": 2335,
+   "end": 2335,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_BLACK",
+   "line": 2336,
+   "end": 2336,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_ORANGE",
+   "line": 2337,
+   "end": 2337,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_WHITE",
+   "line": 2338,
+   "end": 2338,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_ROW1",
+   "line": 2385,
+   "end": 2390,
+   "kind": "const",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "BTN_ROW2",
+   "line": 2391,
+   "end": 2396,
+   "kind": "const",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "route_files_by_id",
+   "line": 2405,
+   "end": 2408,
+   "kind": "func",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "COLOR_PLAYER",
+   "line": 2421,
+   "end": 2421,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "dt_main.py",
+   "name": "_AF_KEY_ORDER",
+   "line": 2710,
+   "end": 2712,
+   "kind": "const",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._auto_backup_loop",
+   "line": 4314,
+   "end": 4360,
+   "kind": "method",
+   "span": 47
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._tri_debug_geometry",
+   "line": 5747,
+   "end": 5763,
+   "kind": "method",
+   "span": 17
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._get_selected_plans",
+   "line": 6024,
+   "end": 6031,
+   "kind": "method",
+   "span": 8
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._route_has_file",
+   "line": 6042,
+   "end": 6045,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._hide_main_window",
+   "line": 6309,
+   "end": 6317,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._inplace_falljump_to_run",
+   "line": 9996,
+   "end": 10039,
+   "kind": "method",
+   "span": 44
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._inplace_nd_on",
+   "line": 11247,
+   "end": 11250,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._random_pick_route",
+   "line": 11942,
+   "end": 11954,
+   "kind": "method",
+   "span": 13
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._roam_snap_any_node",
+   "line": 13847,
+   "end": 13867,
+   "kind": "method",
+   "span": 21
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._platform_slope_ahead",
+   "line": 15528,
+   "end": 15555,
+   "kind": "method",
+   "span": 28
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._green_line_ahead",
+   "line": 15557,
+   "end": 15577,
+   "kind": "method",
+   "span": 21
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._nearest_platform_by_dot",
+   "line": 15602,
+   "end": 15617,
+   "kind": "method",
+   "span": 16
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._player_on_manual_platform",
+   "line": 15761,
+   "end": 15777,
+   "kind": "method",
+   "span": 17
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._effective_scale",
+   "line": 15881,
+   "end": 15900,
+   "kind": "method",
+   "span": 20
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._auto_calibrate_edges",
+   "line": 15946,
+   "end": 16024,
+   "kind": "method",
+   "span": 79
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._manual_calibrate_left",
+   "line": 16026,
+   "end": 16042,
+   "kind": "method",
+   "span": 17
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._manual_calibrate_right",
+   "line": 16044,
+   "end": 16060,
+   "kind": "method",
+   "span": 17
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._manual_calibrate_top",
+   "line": 16062,
+   "end": 16074,
+   "kind": "method",
+   "span": 13
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._calib_fail",
+   "line": 16076,
+   "end": 16084,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._reset_calib_state",
+   "line": 16086,
+   "end": 16099,
+   "kind": "method",
+   "span": 14
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._calib_finish_keep_dot",
+   "line": 16101,
+   "end": 16113,
+   "kind": "method",
+   "span": 13
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._start_auto_calibration",
+   "line": 16115,
+   "end": 16216,
+   "kind": "method",
+   "span": 102
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._finish_auto_calibration",
+   "line": 16218,
+   "end": 16268,
+   "kind": "method",
+   "span": 51
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._recalc_auto_calib_scale",
+   "line": 16270,
+   "end": 16273,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._capture_calib_template",
+   "line": 16275,
+   "end": 16303,
+   "kind": "method",
+   "span": 29
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._recalc_scale_from_edges",
+   "line": 16383,
+   "end": 16413,
+   "kind": "method",
+   "span": 31
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._player_map_pos_snapped",
+   "line": 16455,
+   "end": 16465,
+   "kind": "method",
+   "span": 11
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._toggle_debug_overlay",
+   "line": 17368,
+   "end": 17373,
+   "kind": "method",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._debug_snapshot",
+   "line": 19417,
+   "end": 19419,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._dedup_whole_frames",
+   "line": 23069,
+   "end": 23088,
+   "kind": "method",
+   "span": 20
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._save_whole_set",
+   "line": 23090,
+   "end": 23116,
+   "kind": "method",
+   "span": 27
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._append_whole_templates",
+   "line": 23118,
+   "end": 23150,
+   "kind": "method",
+   "span": 33
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._latest_whole_batch",
+   "line": 23152,
+   "end": 23172,
+   "kind": "method",
+   "span": 21
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._stop_select_listener",
+   "line": 23174,
+   "end": 23175,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._state_gone",
+   "line": 23377,
+   "end": 23385,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._state_back",
+   "line": 23387,
+   "end": 23395,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._note_lock_switch",
+   "line": 23397,
+   "end": 23410,
+   "kind": "method",
+   "span": 14
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._log_display_lines",
+   "line": 23650,
+   "end": 23656,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._tri_default_path",
+   "line": 27373,
+   "end": 27379,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._probe_tri_raw",
+   "line": 27430,
+   "end": 27468,
+   "kind": "method",
+   "span": 39
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._recalc_tri_offsets",
+   "line": 27470,
+   "end": 27516,
+   "kind": "method",
+   "span": 47
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._align_tri_offsets_to_region",
+   "line": 27518,
+   "end": 27547,
+   "kind": "method",
+   "span": 30
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._chat_ui_line_mask",
+   "line": 27941,
+   "end": 27963,
+   "kind": "method",
+   "span": 23
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._chat_reply_way_too_long",
+   "line": 28810,
+   "end": 28821,
+   "kind": "method",
+   "span": 12
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._chat_canned_short",
+   "line": 28835,
+   "end": 28841,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._chat_apply_picked_color",
+   "line": 30628,
+   "end": 30658,
+   "kind": "method",
+   "span": 31
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._key_code_to_name",
+   "line": 32182,
+   "end": 32199,
+   "kind": "method",
+   "span": 18
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._handle_input_key",
+   "line": 32201,
+   "end": 32316,
+   "kind": "method",
+   "span": 116
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._action_vk_set",
+   "line": 33193,
+   "end": 33205,
+   "kind": "method",
+   "span": 13
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._measure_bar_total_width",
+   "line": 34201,
+   "end": 34228,
+   "kind": "method",
+   "span": 28
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._find_longest_hbar",
+   "line": 34230,
+   "end": 34264,
+   "kind": "method",
+   "span": 35
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._learn_auto_toggle",
+   "line": 35499,
+   "end": 35502,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._lbt_states",
+   "line": 35677,
+   "end": 35679,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._lbt_run_speed",
+   "line": 35920,
+   "end": 35998,
+   "kind": "method",
+   "span": 79
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder.set_monster_scan",
+   "line": 37031,
+   "end": 37053,
+   "kind": "method",
+   "span": 23
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._move_offset_px",
+   "line": 37983,
+   "end": 37990,
+   "kind": "method",
+   "span": 8
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._walk_move_state",
+   "line": 37992,
+   "end": 38006,
+   "kind": "method",
+   "span": 15
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._note_stale_feeds",
+   "line": 38573,
+   "end": 38595,
+   "kind": "method",
+   "span": 23
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._save_bg_regions",
+   "line": 38672,
+   "end": 38679,
+   "kind": "method",
+   "span": 8
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._pf_lines_touch",
+   "line": 40160,
+   "end": 40175,
+   "kind": "method",
+   "span": 16
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._pf_graph_edges",
+   "line": 40177,
+   "end": 40193,
+   "kind": "method",
+   "span": 17
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._pf_route_platforms",
+   "line": 40195,
+   "end": 40223,
+   "kind": "method",
+   "span": 29
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._pf_route_waypoints",
+   "line": 40225,
+   "end": 40254,
+   "kind": "method",
+   "span": 30
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._trans_stall_diag",
+   "line": 40271,
+   "end": 40284,
+   "kind": "method",
+   "span": 14
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._platform_route_seq",
+   "line": 40329,
+   "end": 40359,
+   "kind": "method",
+   "span": 31
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._dot_dir_fine",
+   "line": 41056,
+   "end": 41075,
+   "kind": "method",
+   "span": 20
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._stop_detection_thread",
+   "line": 41723,
+   "end": 41732,
+   "kind": "method",
+   "span": 10
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._bind_window",
+   "line": 45200,
+   "end": 45213,
+   "kind": "method",
+   "span": 14
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._ensure_game_hwnd",
+   "line": 45215,
+   "end": 45218,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._al_rec_new_box_rect",
+   "line": 46552,
+   "end": 46577,
+   "kind": "method",
+   "span": 26
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_match_tpl_score",
+   "line": 49537,
+   "end": 49570,
+   "kind": "method",
+   "span": 34
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_match_tpl",
+   "line": 49572,
+   "end": 49574,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_find_eval",
+   "line": 49577,
+   "end": 49609,
+   "kind": "method",
+   "span": 33
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_find_near_eval",
+   "line": 49611,
+   "end": 49649,
+   "kind": "method",
+   "span": 39
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_origin_xy",
+   "line": 49651,
+   "end": 49678,
+   "kind": "method",
+   "span": 28
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_person_xy",
+   "line": 49680,
+   "end": 49688,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_do_action",
+   "line": 49691,
+   "end": 49725,
+   "kind": "method",
+   "span": 35
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_do_climb",
+   "line": 49727,
+   "end": 49761,
+   "kind": "method",
+   "span": 35
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_save_tpl_from_frame",
+   "line": 49763,
+   "end": 49786,
+   "kind": "method",
+   "span": 24
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_type_name",
+   "line": 49790,
+   "end": 49794,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_node_size",
+   "line": 49797,
+   "end": 49801,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_node_ports",
+   "line": 49804,
+   "end": 49809,
+   "kind": "method",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_port_xy",
+   "line": 49811,
+   "end": 49820,
+   "kind": "method",
+   "span": 10
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_node_sub",
+   "line": 49822,
+   "end": 49862,
+   "kind": "method",
+   "span": 41
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_next",
+   "line": 49865,
+   "end": 49870,
+   "kind": "method",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_auto_layout",
+   "line": 49873,
+   "end": 49901,
+   "kind": "method",
+   "span": 29
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_ask_multi",
+   "line": 50206,
+   "end": 50238,
+   "kind": "method",
+   "span": 33
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_measure_dist",
+   "line": 50461,
+   "end": 50494,
+   "kind": "method",
+   "span": 34
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_open_node_dialog",
+   "line": 50496,
+   "end": 50611,
+   "kind": "method",
+   "span": 116
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_auto_title",
+   "line": 50614,
+   "end": 50635,
+   "kind": "method",
+   "span": 22
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_props_draw",
+   "line": 50637,
+   "end": 50983,
+   "kind": "method",
+   "span": 347
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_open_node_props",
+   "line": 50985,
+   "end": 51080,
+   "kind": "method",
+   "span": 96
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_toggle_record",
+   "line": 51100,
+   "end": 51138,
+   "kind": "method",
+   "span": 39
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_request_stop",
+   "line": 51140,
+   "end": 51149,
+   "kind": "method",
+   "span": 10
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_hint_clear",
+   "line": 51331,
+   "end": 51333,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_start_record",
+   "line": 51335,
+   "end": 51373,
+   "kind": "method",
+   "span": 39
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_poll_record_result",
+   "line": 51375,
+   "end": 51402,
+   "kind": "method",
+   "span": 28
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_tk_thread_start",
+   "line": 51404,
+   "end": 51411,
+   "kind": "method",
+   "span": 8
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_tk_loop",
+   "line": 51413,
+   "end": 51494,
+   "kind": "method",
+   "span": 82
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_start_simple_record",
+   "line": 51496,
+   "end": 51506,
+   "kind": "method",
+   "span": 11
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_start_simple_record_legacy",
+   "line": 51508,
+   "end": 51528,
+   "kind": "method",
+   "span": 21
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_simple_win_thread",
+   "line": 51530,
+   "end": 51706,
+   "kind": "method",
+   "span": 177
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_simple_pump_thread",
+   "line": 51708,
+   "end": 51780,
+   "kind": "method",
+   "span": 73
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_simple_feed",
+   "line": 51782,
+   "end": 51794,
+   "kind": "method",
+   "span": 13
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_simple_finish",
+   "line": 51796,
+   "end": 51865,
+   "kind": "method",
+   "span": 70
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_rec_start",
+   "line": 51868,
+   "end": 51898,
+   "kind": "method",
+   "span": 31
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_rec_stop",
+   "line": 51900,
+   "end": 51924,
+   "kind": "method",
+   "span": 25
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_rec_pump",
+   "line": 51926,
+   "end": 51941,
+   "kind": "method",
+   "span": 16
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_ref_point",
+   "line": 51943,
+   "end": 51969,
+   "kind": "method",
+   "span": 27
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_cond_raw",
+   "line": 51971,
+   "end": 52001,
+   "kind": "method",
+   "span": 31
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_eval_cond",
+   "line": 52003,
+   "end": 52023,
+   "kind": "method",
+   "span": 21
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_reset_cond_state",
+   "line": 52025,
+   "end": 52027,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_run_flow",
+   "line": 52029,
+   "end": 52122,
+   "kind": "method",
+   "span": 94
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_draw_node",
+   "line": 52125,
+   "end": 52159,
+   "kind": "method",
+   "span": 35
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_draw_editor",
+   "line": 52161,
+   "end": 52288,
+   "kind": "method",
+   "span": 128
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_editor_save",
+   "line": 52291,
+   "end": 52297,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_editor_rec_tpl",
+   "line": 52299,
+   "end": 52307,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_new_node",
+   "line": 52309,
+   "end": 52333,
+   "kind": "method",
+   "span": 25
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_editor_palette_click",
+   "line": 52335,
+   "end": 52343,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_editor_palette_drop",
+   "line": 52345,
+   "end": 52350,
+   "kind": "method",
+   "span": 6
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_editor_list_click",
+   "line": 52352,
+   "end": 52391,
+   "kind": "method",
+   "span": 40
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._af_normalize_nodes",
+   "line": 52393,
+   "end": 52407,
+   "kind": "method",
+   "span": 15
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._open_action_flow_editor",
+   "line": 52409,
+   "end": 52620,
+   "kind": "method",
+   "span": 212
+  },
+  {
+   "file": "dt_ui_pyqt.py",
+   "name": "_CenterToast.paintEvent",
+   "line": 531,
+   "end": 549,
+   "kind": "method",
+   "span": 19
+  },
+  {
+   "file": "dt_ui_pyqt.py",
+   "name": "MainWindow._on_err",
+   "line": 1155,
+   "end": 1159,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_H",
+   "line": 52,
+   "end": 52,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_S",
+   "line": 53,
+   "end": 53,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_V_MIN",
+   "line": 54,
+   "end": 54,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_AREA",
+   "line": 55,
+   "end": 55,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_ROW_TOL",
+   "line": 56,
+   "end": 56,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "FACE_DX_MAX",
+   "line": 57,
+   "end": 57,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "RED_AREA",
+   "line": 62,
+   "end": 62,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "TPL_THR",
+   "line": 72,
+   "end": 72,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "TPL_ADAPT_DROP",
+   "line": 78,
+   "end": 78,
+   "kind": "const",
+   "span": 1
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "_stage_band_ok",
+   "line": 141,
+   "end": 144,
+   "kind": "func",
+   "span": 4
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "_stage_box_ok",
+   "line": 147,
+   "end": 153,
+   "kind": "func",
+   "span": 7
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess.find_faces",
+   "line": 628,
+   "end": 661,
+   "kind": "method",
+   "span": 34
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess._pick_even4",
+   "line": 664,
+   "end": 672,
+   "kind": "method",
+   "span": 9
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess.find_arrow_slot",
+   "line": 674,
+   "end": 700,
+   "kind": "method",
+   "span": 27
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess._template_obs",
+   "line": 780,
+   "end": 804,
+   "kind": "method",
+   "span": 25
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess.set_detector",
+   "line": 1848,
+   "end": 1854,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.set_hover",
+   "line": 380,
+   "end": 381,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.set_leave_t",
+   "line": 383,
+   "end": 384,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.log_stop",
+   "line": 408,
+   "end": 415,
+   "kind": "method",
+   "span": 8
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.note_lock_switch",
+   "line": 682,
+   "end": 697,
+   "kind": "method",
+   "span": 16
+  },
+  {
+   "file": "roam.py",
+   "name": "JumpTrackRecorder.take",
+   "line": 581,
+   "end": 585,
+   "kind": "method",
+   "span": 5
+  },
+  {
+   "file": "roam_legacy.py",
+   "name": "FallLegacy._stop_fall_detect",
+   "line": 1103,
+   "end": 1105,
+   "kind": "method",
+   "span": 3
+  },
+  {
+   "file": "role_direction.py",
+   "name": "RoleDirection._log_tick",
+   "line": 385,
+   "end": 402,
+   "kind": "method",
+   "span": 18
+  },
+  {
+   "file": "target_state.py",
+   "name": "TargetState.log_tick",
+   "line": 545,
+   "end": 568,
+   "kind": "method",
+   "span": 24
+  },
+  {
+   "file": "ui_common.py",
+   "name": "_BoxSelectOverlay.paintEvent",
+   "line": 2862,
+   "end": 2867,
+   "kind": "method",
+   "span": 6
+  },
+  {
+   "file": "ui_common.py",
+   "name": "_BoxSelectOverlay._paint_impl",
+   "line": 2869,
+   "end": 2888,
+   "kind": "method",
+   "span": 20
+  },
+  {
+   "file": "ui_pages\\feature.py",
+   "name": "_rebuild_combo_menu",
+   "line": 115,
+   "end": 137,
+   "kind": "func",
+   "span": 23
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "_SoftSpacer.minimumSize",
+   "line": 30,
+   "end": 31,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "KeyCaptureEdit.focusOutEvent",
+   "line": 166,
+   "end": 169,
+   "kind": "method",
+   "span": 4
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "_TickBox.paintEvent",
+   "line": 217,
+   "end": 231,
+   "kind": "method",
+   "span": 15
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "_PickThumbCanvas.paintEvent",
+   "line": 428,
+   "end": 472,
+   "kind": "method",
+   "span": 45
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "_VisionWindow.wheelEvent",
+   "line": 525,
+   "end": 535,
+   "kind": "method",
+   "span": 11
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "_VisionWindow.contextMenuEvent",
+   "line": 558,
+   "end": 564,
+   "kind": "method",
+   "span": 7
+  },
+  {
+   "file": "ui_pages\\home.py",
+   "name": "_MmPreview.paintEvent",
+   "line": 138,
+   "end": 147,
+   "kind": "method",
+   "span": 10
+  },
+  {
+   "file": "ui_pages\\inplace.py",
+   "name": "InplaceWindow._on_enable_toggled",
+   "line": 614,
+   "end": 615,
+   "kind": "method",
+   "span": 2
+  },
+  {
+   "file": "ui_pages\\inplace.py",
+   "name": "InplaceWindow._sync_enable_state",
+   "line": 617,
+   "end": 662,
+   "kind": "method",
+   "span": 46
+  }
+ ],
+ "dynamic": [
+  {
+   "file": "action_flow.py",
+   "name": "ActionRecorder.feed_key",
+   "line": 255,
+   "kind": "method",
+   "str_at": [
+    "action_flow.py:205"
+   ]
+  },
+  {
+   "file": "action_flow.py",
+   "name": "ActionRecorder.feed_mouse",
+   "line": 271,
+   "kind": "method",
+   "str_at": [
+    "action_flow.py:205"
+   ]
+  },
+  {
+   "file": "core\\hid_bridge.py",
+   "name": "HidBridge.wheel",
+   "line": 268,
+   "kind": "method",
+   "str_at": [
+    "action_flow.py:299",
+    "action_flow.py:301",
+    "core\\hid_bridge.py:1"
+   ]
+  },
+  {
+   "file": "core\\world_snapshot.py",
+   "name": "WorldSnapshot.part_age",
+   "line": 65,
+   "kind": "method",
+   "str_at": [
+    "core\\world_snapshot.py:2"
+   ]
+  },
+  {
+   "file": "core\\world_snapshot.py",
+   "name": "SnapshotStore.publish",
+   "line": 84,
+   "kind": "method",
+   "str_at": [
+    "core\\world_snapshot.py:2"
+   ]
+  },
+  {
+   "file": "core\\world_snapshot.py",
+   "name": "SnapshotStore.latest",
+   "line": 119,
+   "kind": "method",
+   "str_at": [
+    "core\\world_snapshot.py:2"
+   ]
+  },
+  {
+   "file": "core\\world_snapshot.py",
+   "name": "SnapshotStore.is_stale",
+   "line": 124,
+   "kind": "method",
+   "str_at": [
+    "core\\world_snapshot.py:2"
+   ]
+  },
+  {
+   "file": "dt_main.py",
+   "name": "VK_JUMP",
+   "line": 1008,
+   "kind": "const",
+   "str_at": [
+    "dt_main.py:35510"
+   ]
+  },
+  {
+   "file": "dt_main.py",
+   "name": "GREENLINE_Y_TOL",
+   "line": 1614,
+   "kind": "const",
+   "str_at": [
+    "dt_main.py:16542"
+   ]
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._active_regime",
+   "line": 15649,
+   "kind": "method",
+   "str_at": [
+    "dt_main.py:39857"
+   ]
+  },
+  {
+   "file": "dt_main.py",
+   "name": "MinimapRouteRecorder._is_monster_on_platform",
+   "line": 40037,
+   "kind": "method",
+   "str_at": [
+    "dt_main.py:16626"
+   ]
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "RED_H",
+   "line": 60,
+   "kind": "const",
+   "str_at": [
+    "lie_princess.py:393"
+   ]
+  },
+  {
+   "file": "lie_princess.py",
+   "name": "LiePrincess.set_time_fn",
+   "line": 1009,
+   "kind": "method",
+   "str_at": [
+    "lie_princess.py:1003"
+   ]
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.rlog_throttle",
+   "line": 530,
+   "kind": "method",
+   "str_at": [
+    "logger_hub.py:170"
+   ]
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.behavior_state",
+   "line": 537,
+   "kind": "method",
+   "str_at": [
+    "logger_hub.py:170"
+   ]
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.behavior",
+   "line": 622,
+   "kind": "method",
+   "str_at": [
+    "dt_main.py:23446",
+    "dt_main.py:23562",
+    "dt_main.py:23563"
+   ]
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.state_gone",
+   "line": 663,
+   "kind": "method",
+   "str_at": [
+    "logger_hub.py:2",
+    "logger_hub.py:169"
+   ]
+  },
+  {
+   "file": "logger_hub.py",
+   "name": "LoggerHub.state_back",
+   "line": 672,
+   "kind": "method",
+   "str_at": [
+    "logger_hub.py:2",
+    "logger_hub.py:169"
+   ]
+  },
+  {
+   "file": "monster_hub.py",
+   "name": "MonsterHub.targets",
+   "line": 65,
+   "kind": "method",
+   "str_at": [
+    "monster_hub.py:2"
+   ]
+  },
+  {
+   "file": "roam_legacy.py",
+   "name": "FallLegacy._fall_return_tick",
+   "line": 1107,
+   "kind": "method",
+   "str_at": [
+    "dt_main.py:352",
+    "logger_hub.py:39"
+   ]
+  },
+  {
+   "file": "role_direction.py",
+   "name": "RoleDirection.value_cn",
+   "line": 256,
+   "kind": "method",
+   "str_at": [
+    "dt_main.py:42178",
+    "dt_main.py:43614",
+    "dt_main.py:23340"
+   ]
+  },
+  {
+   "file": "ui_common.py",
+   "name": "combo",
+   "line": 357,
+   "kind": "func",
+   "str_at": [
+    "ui_common.py:2",
+    "ui_common.py:530"
+   ]
+  },
+  {
+   "file": "ui_common.py",
+   "name": "logbox",
+   "line": 625,
+   "kind": "func",
+   "str_at": [
+    "dt_ui_pyqt.py:1233",
+    "ui_common.py:132",
+    "ui_pages\\chat.py:916"
+   ]
+  },
+  {
+   "file": "ui_pages\\chat.py",
+   "name": "PAGE_ORDER",
+   "line": 23,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  },
+  {
+   "file": "ui_pages\\feature.py",
+   "name": "PAGE_ORDER",
+   "line": 39,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  },
+  {
+   "file": "ui_pages\\fight.py",
+   "name": "PAGE_ORDER",
+   "line": 73,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  },
+  {
+   "file": "ui_pages\\home.py",
+   "name": "PAGE_ORDER",
+   "line": 133,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  },
+  {
+   "file": "ui_pages\\lie.py",
+   "name": "PAGE_ORDER",
+   "line": 18,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  },
+  {
+   "file": "ui_pages\\potion.py",
+   "name": "PAGE_ORDER",
+   "line": 16,
+   "kind": "const",
+   "str_at": [
+    "ui_pages\\__init__.py:2",
+    "ui_pages\\__init__.py:25",
+    "ui_pages\\chat.py:2"
+   ]
+  }
+ ],
+ "stats": {
+  "live": 2290,
+  "dead": 442,
+  "dynamic": 29,
+  "live_files": 32
+ }
+}

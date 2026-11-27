@@ -1,0 +1,65 @@
+@echo off
+REM ============================================================
+REM  Packager for DeskTools  2026-10-25
+REM  keep this file PURE ASCII + CRLF (B20 lesson: cmd parses bat as GBK;
+REM  UTF-8 Chinese breaks parsing and executes REM fragments)
+REM
+REM  Why 5 steps (2026-10-25, user: "why should anyone remember it"):
+REM    [0] make_build_info.py  = stamp the identity of THIS source snapshot
+REM        (git hash + dirty flag + sha256 of dt_main.py + time). No hand-written
+REM        version string any more - change the code, the id changes by itself.
+REM    [4] check_package_fresh.py = read dt_main back out of the DELIVERED exe and
+REM        compare it with the source on disk right now. Two lines share one
+REM        dt_main.py / one build cache / one D:\DeskTools output, so "I checked the
+REM        source" and "the shipped exe contains that source" are different claims.
+REM        This step proves the second one, or fails loudly.
+REM ============================================================
+
+set "PYI=E:\conda\envs\yolo26\Scripts\pyinstaller.exe"
+set "PY=E:\conda\envs\yolo26\python.exe"
+set "OUT=D:\DeskTools"
+
+echo [0/5] saving delivery debug.log before COLLECT wipes it ...
+REM PyInstaller COLLECT runs "Removing dir D:\DeskTools\DeskTools" and that permanently
+REM deletes the live debug.log (happened 4 times today: 19:36 / 20:19 / 21:06 ...).
+REM Auto-copy it out first so forensic evidence of the last run is never lost again.
+if exist "D:\DeskTools\DeskTools\debug.log" copy /Y "D:\DeskTools\DeskTools\debug.log" "D:\DeskTools\debug_auto_backup.log" >nul
+if exist "D:\DeskTools\DeskTools\debug.log" echo   saved to D:\DeskTools\debug_auto_backup.log
+if not exist "D:\DeskTools\DeskTools\debug.log" echo   no debug.log to save
+
+echo [1/5] stamping build identity from current source ...
+call "%PY%" make_build_info.py
+if %errorlevel% neq 0 (
+    echo BUILD INFO FAILED - refusing to pack with an unknown identity
+    pause
+    exit /b 1
+)
+
+echo [2/5] closing running DeskTools instance if any ...
+taskkill /IM DeskTools.exe /F >nul 2>&1
+
+echo [3/5] packing with DeskTools.spec (onedir, distpath %OUT%) ...
+call "%PYI%" --noconfirm --clean DeskTools.spec --distpath %OUT%
+if %errorlevel% neq 0 (
+    echo PACK FAILED errorlevel=%errorlevel%
+    pause
+    exit /b 1
+)
+
+echo [4/5] verifying delivered exe == current source (read back from the exe) ...
+call "%PY%" -X utf8 check_package_fresh.py
+set "FRESH=%errorlevel%"
+
+echo [5/5] verifying package data ...
+if not exist "%OUT%\DeskTools\_internal\data\screen_region.json" echo WARN screen_region.json missing
+if not exist "%OUT%\DeskTools\_internal\data\minimap_region.json" echo WARN minimap_region.json missing
+if not exist "%OUT%\DeskTools\_internal\data\best.onnx" echo WARN best.onnx missing
+if not exist "%OUT%\DeskTools\_internal\build_info.py" echo note build_info is compiled into the exe, not a loose file
+echo.
+if "%FRESH%"=="0" (
+    echo DONE %OUT%\DeskTools\DeskTools.exe  FRESH: exe content matches current source
+) else (
+    echo DONE %OUT%\DeskTools\DeskTools.exe  WARNING: FRESHNESS CHECK FAILED - source changed during packing, run build again
+)
+echo launch it with D:\DeskTools\DeskTools*.bat  - the banner prints the auto build id
+pause

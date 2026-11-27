@@ -1,0 +1,248 @@
+{
+ "version": 4,
+ "segments": [
+  {
+   "id": 1,
+   "name": "动作1",
+   "win_w": 0,
+   "win_h": 0,
+   "actions": [
+    {
+     "t": 5040.27197265625,
+     "type": "mouse",
+     "kind": "lb_down",
+     "x": 551,
+     "y": 223,
+     "data": 0
+    },
+    {
+     "t": 5119.7998046875,
+     "type": "mouse",
+     "kind": "lb_up",
+     "x": 551,
+     "y": 223,
+     "data": 0
+    },
+    {
+     "t": 6302.284912109375,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6662.869384765625,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6726.868896484375,
+     "type": "mouse",
+     "kind": "lb_down",
+     "x": 721,
+     "y": 251,
+     "data": 0
+    },
+    {
+     "t": 6804.387451171875,
+     "type": "key",
+     "vk": 67,
+     "down": true
+    },
+    {
+     "t": 6804.387451171875,
+     "type": "mouse",
+     "kind": "lb_up",
+     "x": 726,
+     "y": 252,
+     "data": 0
+    },
+    {
+     "t": 7132.496826171875,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 7164.00732421875,
+     "type": "key",
+     "vk": 67,
+     "down": true
+    },
+    {
+     "t": 7304.0732421875,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    }
+   ],
+   "created": "2026-10-23 08:50:18"
+  },
+  {
+   "id": 2,
+   "name": "动作2",
+   "win_w": 0,
+   "win_h": 0,
+   "actions": [
+    {
+     "t": 5198.5166015625,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6406.879150390625,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6580.919677734375,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6766.945068359375,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 6918.0126953125,
+     "type": "key",
+     "vk": 88,
+     "down": true
+    },
+    {
+     "t": 7246.54833984375,
+     "type": "key",
+     "vk": 32,
+     "down": true
+    }
+   ],
+   "created": "2026-10-23 09:38:43"
+  },
+  {
+   "id": 3,
+   "name": "动作3",
+   "win_w": 0,
+   "win_h": 0,
+   "actions": [
+    {
+     "t": 61.03125,
+     "type": "mouse",
+     "kind": "lb_up",
+     "x": 0,
+     "y": 0,
+     "data": 0
+    },
+    {
+     "t": 3525.330322265625,
+     "type": "mouse",
+     "kind": "lb_down",
+     "x": 240,
+     "y": -25,
+     "data": 0
+    },
+    {
+     "t": 3650.329833984375,
+     "type": "mouse",
+     "kind": "lb_up",
+     "x": 240,
+     "y": -25,
+     "data": 0
+    }
+   ],
+   "created": "2026-10-24 03:02:11"
+  }
+ ],
+ "templates": [],
+ "flows": [
+  {
+   "id": "f1",
+   "name": "流程1",
+   "created": "2026-10-20 18:17:43",
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "start",
+     "x": 190,
+     "y": 60,
+     "title": "开始"
+    },
+    {
+     "id": "n2",
+     "type": "end",
+     "x": 193,
+     "y": 165,
+     "title": "结束"
+    },
+    {
+     "id": "n3",
+     "type": "cond_dist",
+     "x": 560,
+     "y": 270,
+     "title": "离多远",
+     "ref": {
+      "kind": "monster",
+      "id": null
+     },
+     "max_px": 150,
+     "frames": 2,
+     "timeout_ms": 0
+    },
+    {
+     "id": "n4",
+     "type": "action",
+     "x": 560,
+     "y": 375,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n5",
+     "type": "action",
+     "x": 560,
+     "y": 480,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n6",
+     "type": "action",
+     "x": 560,
+     "y": 585,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n7",
+     "type": "action",
+     "x": 560,
+     "y": 690,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n8",
+     "type": "cond_img",
+     "x": 560,
+     "y": 795,
+     "title": "看图",
+     "template": "",
+     "threshold": 0.9,
+     "frames": 2,
+     "timeout_ms": 3000
+    }
+   ],
+   "edges": [
+    {
+     "from": "n1",
+     "port": "out",
+     "to": "n2"
+    }
+   ]
+  }
+ ]
+}

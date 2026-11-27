@@ -1,0 +1,41 @@
+diff --git a/roam_mod.py b/roam_mod.py
+index 4f5a6263..c7d958dc 100644
+--- a/roam_mod.py
++++ b/roam_mod.py
+@@ -265,6 +272,26 @@ class Descend(object):
+ 
+ # ===== 以下为从 dt_main 整段搬迁的巡路方法体(原文, 含注释; self=bot) =====
+ # ---- 巡路一帧(整体模块内部实现; 用户2026-11-12 定: 目标只能外部给) ----
++
++
++def _combat_act(b, word, key):
++    """★★[2026-11-13 用户「打怪那里只留[动作清单]」] 补出来的动作出口统一由此发,
++    1 秒限频, 走 _ulog('动作') → 打怪栏白名单; 不改任何判定/发键。"""
++    try:
++        b._ulog('动作', word, key='act|' + key, ttl_ms=1000)
++    except Exception:
++        pass
++
++def _state_coord_done(b):
++    """★★[2026-11-13 用户「开始坐标巡路 / 到达坐标」] 到达事件唯一出口:
++    只在【巡坐标】支线真正走完时写一条状态栏; 巡游/巡怪不写。"""
++    try:
++        _g = getattr(b, "_roam_goal_ext", None)
++        if _g and _g[0] == GOAL_DEST and "巡游" not in str(_g[2] or ""):
++            b._state_log("到达坐标")
++    except Exception:
++        pass
++
+ def _roam_goal_cat(self):
+     """★[2026-11-13 用户「一个是巡游 一个是巡坐标 还有一个是巡怪 三个」]
+     巡路只有三个目标类型, 判断只看目标本身:
+@@ -764,6 +792,9 @@ def _roam_exec_tick(self, now):
+                 self._roam_exec_release()
+                 self._roam_arrived_goal = _fp
+                 self._roam_seg = len(list(getattr(plan, 'acts', None) or [])) or 1
++                _state_coord_done(self)
++                # ★[2026-11-13 用户「可以」] 状态栏之外把到达日志补回: debug.log 里要能读到到达,
++                #   否则只剩状态栏一行, 事后无法对时间线。
+                 self._rlog_throttle('roam_arrived_single',
+                                     "巡路 到达目标(%d,%d): 目标已重合(单点规划)" % (
+                                         int(_fp[0]), int(_fp[1])), 2000, log='behavior')

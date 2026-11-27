@@ -1,0 +1,157 @@
+diff --git a/dt_main.py b/dt_main.py
+index 48826592..dafb1c02 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -1072,6 +1072,10 @@ ROLE_TRACK_DEFAULT = {
+     "rx": 180,         # 白框平常宽(基点没丢时白框显示宽)
+     "ry": 120,         # 白框平常高(基点没丢时白框显示高)
+     "maxmove": 48,     # 最大跳变:相邻帧锚点位移超此值判为瞬移到别人身上,丢弃
++    # ★[用户2026-11-18"按顺序对比每个位置的每一个字, 正确50%就算对"] 名字逐字核对正确率门槛(%):
++    #   把 name 模板自动切成每个字, 在整条命中位置按【顺序】逐字比; 对上的字数占比≥此值 → 认作同一个人名。
++    #   0 = 关闭逐字核对(退回"整条一个分"的老口径)。面板"名字正确率%"可调。
++    "name_hit_ratio": 50,
+     "faststep": 1.5,   # 白框搜索秒:基点丢失(非打怪)后白框内找几秒转寻怪(用户定1.5秒;支持小数)
+     "research": 200,   # 搜索频率ms:各阶段(白框/寻怪/全图)限频的最小间隔,每多少ms搜一次(用户2026-09-30:一秒5次采样,200ms=5次/秒)
+     "search_range_sec": 2.0,  # 寻怪范围秒:白框超时后进入寻怪搜索阶段的秒数,在最后基点±COMBAT_FAR_RANGE内搜人物基点(用户定2秒;不画蒙板框,只算搜索范围)
+@@ -1098,6 +1102,8 @@ MOVE_OFFSET_DEFAULT = 10
+ MOVE_OFFSET_MIN = 0
+ MOVE_OFFSET_MAX = 100
+ PERSON_MOVE_HOLD_MS = 800                   # 忙判定维持窗口:方向键/跳/攻击最近800ms内按下过即算忙(跳/攻击瞬时键覆盖空中/收招);超过800ms无任何按键=闲
++ROLE_NAME_CHAR_THR = 0.85                   # 逐字核对:单字匹配分≥此值算"这个字对"(二值mask同源;实测完整名字每字0.99+, 只有遮挡才按序掉分)
++ROLE_NAME_MIN_CHARS = 3                     # 切出的字数少于此值不做逐字核对(模板太短/切分失败时退回整条分数)
+ ROLE_TRACK_FIELDS = [  # (参数key,中文标签,是否小数) —— 顺序=面板显示顺序(分组见下方ROLE_TRACK_GROUPS)
+     # ① 框尺寸(二档:平常最小→丢失T/5后最大,宽高成对)
+     ("rx", "白框宽", False), ("ry", "白框高", False),
+@@ -1107,12 +1113,13 @@ ROLE_TRACK_FIELDS = [  # (参数key,中文标签,是否小数) —— 顺序=面
+     ("research", "搜索频率ms", False),
+     # ③ 判定阈值(什么算匹配/什么算瞬移)
+     ("thr", "匹配阈值", True), ("maxmove", "最大跳变", False),
++    ("name_hit_ratio", "名字正确率%", False),
+ ]
+ # [用户2026-10-02]面板按用途分三类:同类放一起、每组带小标题。渲染时未归类的字段会自动补成"其他"组,不丢字段。
+ ROLE_TRACK_GROUPS = [
+     ("框尺寸", ("rx", "ry", "fpx_wide_x", "fpx_wide_y")),
+     ("时间节奏", ("faststep", "search_range_sec", "research")),
+-    ("判定阈值", ("thr", "maxmove")),
++    ("判定阈值", ("thr", "maxmove", "name_hit_ratio")),
+ ]
+ ROLE_POLY_CLOSE_DIST = 14  # 描点采集:鼠标靠近顶点/边线的命中距离(px)
+ ROLE_MAX_CHARS = 10        # 角色方案最多保存10套(以角色为单位,每套内含该角色全部锚点),满了再建自动删最旧一套
+@@ -8328,6 +8335,79 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+             pass
+         return tw // 2, th // 2
+ 
++    # ══★[用户2026-11-18 名字逐字核对] 从 name 模板自动切字 → 在整条命中位置按【顺序】逐字比 → 正确率≥面板值才算同名 ══
++    def _name_split_chars(self, tpl):
++        """把 name 二值模板(黑底白字)按列投影切成每个字。结果按模板内容缓存,换模板自动失效。
++        返回 [(x0,x1,y0,y1), ...];切不出返回 []。不手调阈值——模板本身已是二值,直接按列有无像素切。"""
++        try:
++            _c = getattr(self, "_name_char_cache", None)
++            if not isinstance(_c, dict):
++                _c = {}
++                self._name_char_cache = _c
++            _sig = (tpl.shape, hash(tpl.tobytes()))
++            hit = _c.get("sig_obj")
++            if isinstance(hit, dict) and hit.get("sig") == _sig:
++                return hit.get("chars") or []
++            _m = (tpl > 0).astype(np.uint8)
++            _col = _m.sum(axis=0)
++            _segs, _s = [], None
++            for _x, _v in enumerate(_col):
++                if _v > 0 and _s is None:
++                    _s = _x
++                elif _v == 0 and _s is not None:
++                    _segs.append((_s, _x - 1)); _s = None
++            if _s is not None:
++                _segs.append((_s, len(_col) - 1))
++            _chars = []
++            for _x0, _x1 in _segs:
++                _rows = np.where(_m[:, _x0:_x1 + 1].sum(axis=1) > 0)[0]
++                if len(_rows):
++                    _chars.append((_x0, _x1, int(_rows[0]), int(_rows[-1])))
++            _c["sig_obj"] = {"sig": _sig, "chars": _chars}
++            return _chars
++        except Exception:
++            return []
++
++    def _name_hit_ratio_pct(self):
++        """面板"名字正确率%"(0~100):名字逐字正确率达到此值才算同一个人名。0=关闭逐字核对。"""
++        try:
++            _P = (self._role_rec or {}).get("params", {}) or {}
++            _v = int(_P.get("name_hit_ratio", 50))
++            return max(0, min(100, _v))
++        except Exception:
++            return 50
++
++    def _name_char_ratio(self, scene, tpl, tl=(0, 0)):
++        """按顺序逐字核对:用 tpl 自动切出的每个字,在 scene 的整条命中位置(tl=该整条左上角)按模板内偏移逐一裁窗比对。
++        返回 (对上字数, 总字数, 正确率0~1, 每字分列表)。scene/tpl 都是同源二值图(黑底白字)。
++        同尺寸窗口用归一化相关(NCC),等价 TM_CCOEFF_NORMED 的单点值;每字只做一次算术,9字≈几十微秒。"""
++        try:
++            _chars = self._name_split_chars(tpl)
++            if len(_chars) < ROLE_NAME_MIN_CHARS:
++                return 0, 0, 1.0, []          # 切不出来→不参与判定,退回整条分数
++            _H, _W = scene.shape[:2]
++            _tx, _ty = int(tl[0]), int(tl[1])
++            _scores = []
++            for _x0, _x1, _y0, _y1 in _chars:
++                _cw, _ch = _x1 - _x0 + 1, _y1 - _y0 + 1
++                _ct = tpl[_y0:_y1 + 1, _x0:_x1 + 1]
++                _sx, _sy = _tx + _x0, _ty + _y0
++                if _sx < 0 or _sy < 0 or _sx + _cw > _W or _sy + _ch > _H:
++                    _scores.append(0.0); continue
++                _crop = scene[_sy:_sy + _ch, _sx:_sx + _cw]
++                if _crop.shape != _ct.shape:
++                    _scores.append(0.0); continue
++                _a = _crop.astype(np.float32); _b = _ct.astype(np.float32)
++                _a -= _a.mean(); _b -= _b.mean()
++                _den = float(np.sqrt(float((_a * _a).sum()) * float((_b * _b).sum())))
++                _s = 0.0 if _den < 1e-6 else float((_a * _b).sum() / _den)
++                _scores.append(max(0.0, _s))
++            _ok = sum(1 for _s in _scores if _s >= ROLE_NAME_CHAR_THR)
++            _tot = len(_scores)
++            return _ok, _tot, (float(_ok) / _tot if _tot else 0.0), _scores
++        except Exception:
++            return 0, 0, 1.0, []
++
+     def _role_match_in(self, frame, key, box=None):
+         """在指定区域 box=(x0,y0,x1,y1)(None=整帧)内匹配单锚点→(score0~1, 锚点中心全局(x,y)或None, 朝向'L'/'R'/None)。
+         名字/宠物名:区域V通道自适应二值成黑底白字再比(和采集OTSU笔画同源,抗半透明底板/换背景);
+@@ -8368,6 +8448,7 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+             # 核心:搜索矩形几何扣除黑名单→只在剩余子矩形上滑窗比对(模板根本不扫黑名单那片),逐子矩形取全局最佳
+             subs = self._role_sub_rects((x0, y0, x1, y1), tw, th)
+             best_s, best_xy, best_face = -2.0, None, None
++            best_scene = None; best_tl = None   # ★名字逐字核对:记录最佳命中所在的二值场景(相对坐标)与其整条左上角
+             _binc = getattr(self, '_role_bin_cache', None)  # name/pet二值化按子矩形缓存,同帧复用
+             if not isinstance(_binc, dict):
+                 _binc = {}; self._role_bin_cache = _binc
+@@ -8386,6 +8467,7 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+                     _, mv, _, ml = cv2.minMaxLoc(cv2.matchTemplate(scene, tpl, cv2.TM_CCOEFF_NORMED))
+                     if float(mv) > best_s:
+                         best_s, best_xy, best_face = float(mv), (gx0 + ml[0] + ox, gy0 + ml[1] + oy), None
++                        best_scene = scene; best_tl = (int(ml[0]), int(ml[1]))
+                 else:  # 脸/后脑:灰度比;脸再比镜像,谁高定朝向
+                     gray = cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY)
+                     _, sr, _, sl = cv2.minMaxLoc(cv2.matchTemplate(gray, tpl, cv2.TM_CCOEFF_NORMED))
+@@ -8398,6 +8480,21 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+                         best_s, best_xy, best_face = ss, (gx0 + ll[0] + ox, gy0 + ll[1] + oy), ff
+             if best_xy is None:  # 搜索区被黑名单全部扣除/都放不下模板
+                 return 0.0, None, None
++            # ★[用户2026-11-18"按顺序对比每个位置的每一个字, 正确50%就算对"]
++            #   只在 name 锚点上做:把模板自动切出的字, 按顺序在整条命中位置逐字比;
++            #   正确率 < 面板"名字正确率%" → 压到 0.4 硬门槛以下(上游当没找到), 防止"相似但不同名"的假基点。
++            if key == "name" and best_scene is not None and best_tl is not None:
++                try:
++                    _need = self._name_hit_ratio_pct()
++                    if _need > 0:
++                        _ok, _tot, _r, _sc = self._name_char_ratio(best_scene, tpl, best_tl)
++                        if _tot and (_r * 100.0) < _need:
++                            # 诊断:只在"分数本够但逐字不够"时记一条,日常不刷屏(限频交给 _debug_log 自身)
++                            _debug_log("[名字逐字] 整条分=%.2f 逐字=%d/%d(%.2f) < 面板%d%% → 判非同名 (loc=%s)" % (
++                                best_s, _ok, _tot, _r, _need, str(best_xy)))
++                            best_s = min(best_s, 0.39)
++                except Exception as _ne:
++                    _debug_log("[名字逐字] 异常(按整条分数放行): %r" % (_ne,))
+             if self._role_blocked(best_xy[0], best_xy[1]):  # 双保险(几何扣除后理论不会命中框内)
+                 return 0.0, None, None
+             return best_s, best_xy, best_face

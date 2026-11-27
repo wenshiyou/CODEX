@@ -1,0 +1,108 @@
+diff --git a/ui_common.py b/ui_common.py
+index 1efd67c1..c3b93d9b 100644
+--- a/ui_common.py
++++ b/ui_common.py
+@@ -2418,6 +2418,9 @@ def learn_dialog(rec, ctx=None):
+     vl.setSpacing(6)
+     val_edits = {}
+     val_labels = {}
++    # ★[2026-11-11] 每个可编辑框的"用户最后一次真实敲键时刻"(textEdited 打戳):
++    #   轮询刷新只回填 1.5 秒没被动过的框,彻底杜绝"打完字半秒跳回旧数字"。
++    _edit_guard = {}
+ 
+     # ★[2026-10-30 09:47 修「手动学习还是点不开」]09:34 布局重排把本函数 `_item_click`
+     #   定义与 `items` 列表一起删掉了→构建弹窗时 `for ... in items` NameError→弹窗崩→按钮槽异常被吞→点开毫无反应
+@@ -2465,6 +2468,18 @@ def learn_dialog(rec, ctx=None):
+                     rec._purple_k_learned = True
+                 except Exception:
+                     pass
++            # ★[2026-11-11 修「瞬移手填了但实际还用旧值」]老 tk 学习窗 _on_commit_learn_val 会同步
++            #   战斗/预测真正读的面板字段 teleport_distance(_y) 并落盘;新 PyQt 学习窗漏了这一步
++            #   →只写 _pred_learn_tp,面板 teleport_distance 不动 → 打怪瞬移距离还是旧值。
++            #   口径与老窗完全一致:只对 X/Y 瞬移回写,写后立刻 _save_fight_config 落盘。
++            if f in ('_pred_learn_tp', '_pred_learn_tp_y'):
++                try:
++                    _key = 'teleport_distance' if f == '_pred_learn_tp' else 'teleport_distance_y'
++                    _fc = rec._get_fight_config() or {}
++                    _fc[_key] = _v
++                    rec._save_fight_config()
++                except Exception:
++                    pass
+             rec._tp_dist_save()
+             print("[学习窗] 打字即存 %s=%s" % (f, _v), flush=True)
+         except Exception:
+@@ -2481,6 +2496,24 @@ def learn_dialog(rec, ctx=None):
+         _le.setAlignment(Qt.AlignmentFlag.AlignCenter)
+         _row.addWidget(_le)
+         val_edits[fld] = _le
++        # ★[2026-11-11 用户「学不进去值/打完字半秒内自己跳回旧数字」]
++        #   真凶①：_refresh 每500ms 用 hasFocus() 判断"用户是否在编辑"→焦点判定不可靠
++        #     (中文输入法候选窗/弹窗刚开/鼠标点过别处 都会让 hasFocus() 为假)，
++        #     于是用户敲完最后一个字的瞬间，轮询把后端旧值 setText 回框 = 肉眼看到"自己跳回去"。
++        #   真凶②：轮询间隔500ms 与打字防抖500ms 同周期，两者抢同一时刻，轮询常常先到。
++        #   修法：改用"用户真实编辑"信号 textEdited(只有人手敲才触发, setText 不触发)打时间戳，
++        #     最近 1.5 秒内被用户编辑过的框，轮询一律不碰；回填时 blockSignals 防止
++        #     误触发 textChanged→防抖→再存一次。
++        _et = {'t': 0.0}
++
++        def _on_user_edit(_t=''):
++            try:
++                _et['t'] = time.time()
++            except Exception:
++                pass
++
++        _le.textEdited.connect(_on_user_edit)
++        _edit_guard[fld] = _et
+         # ★打字即存(用户13:15定稿):每敲一下重启500ms防抖,停手即存,不依赖回车/学习键
+         _tst = QTimer(_le)
+         _tst.setSingleShot(True)
+@@ -2579,6 +2612,15 @@ def learn_dialog(rec, ctx=None):
+                     rec._purple_k_learned = True
+                 except Exception:
+                     pass
++            # ★[2026-11-11] 瞬移值同步战斗真正读的面板字段(与 _typing_save / 老tk窗同口径)
++            if fld in ('_pred_learn_tp', '_pred_learn_tp_y'):
++                try:
++                    _key = 'teleport_distance' if fld == '_pred_learn_tp' else 'teleport_distance_y'
++                    _fc = rec._get_fight_config() or {}
++                    _fc[_key] = _v
++                    rec._save_fight_config()
++                except Exception:
++                    pass
+             rec._tp_dist_save()
+             # ★探针:下次用户测"改不了",console必有一行=写回链路走到了哪
+             print("[学习窗] 写回OK %s=%s 后端现值=%s" % (fld, _v, getattr(rec, fld, None)), flush=True)
+@@ -2612,15 +2654,28 @@ def learn_dialog(rec, ctx=None):
+             _act = _amap.get(_act_raw, _act_raw or '—')
+             act_lb.setText("当前动作：%s" % _act)
+ 
+-            # 学习值（有焦点的输入框不覆盖，让用户能手动改）
++            # 学习值（★[2026-11-11]用户编辑过的框不回填,见 _mk_edit_row 里的 _edit_guard 说明）
++            _now_s = time.time()
+             for fld, le in val_edits.items():
+                 _v = getattr(rec, fld, None)
+                 _sv = str(int(_v)) if _v is not None else ""
+-                # 输入框有焦点时，说明用户正在编辑，不要覆盖
+-                if not le.hasFocus():
+-                    _s = le.text()
+-                    if _s != _sv:
++                _g = _edit_guard.get(fld) or {}
++                # 用户最近1.5秒内敲过这个框 → 绝不覆盖(他在改,回填就是"自己跳回旧数字")
++                if _now_s - float(_g.get('t', 0) or 0) < 1.5:
++                    continue
++                # 有焦点也视为在编辑(双保险,焦点判定不可靠但聊胜于无)
++                try:
++                    if le.hasFocus():
++                        continue
++                except Exception:
++                    pass
++                _s = le.text()
++                if _s != _sv:
++                    le.blockSignals(True)      # 防误触发 textChanged→防抖→重复存
++                    try:
+                         le.setText(_sv)
++                    finally:
++                        le.blockSignals(False)
+             for fld, lb in val_labels.items():
+                 _v = getattr(rec, fld, None)
+                 lb.setText(str(int(_v)) if _v is not None else "—")

@@ -1,0 +1,91 @@
+{
+  "src": "DeskTools控制面板设计.html",
+  "url": "file:///E:/DeskTools_src/ui-design/DeskTools%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9D%BF%E8%AE%BE%E8%AE%A1.html",
+  "outdir": "E:\\DeskTools_src\\ui-design\\_shots\\potion",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "desktop": {
+      "screenshot": "E:\\DeskTools_src\\ui-design\\_shots\\potion\\DeskTools控制面板设计_desktop.jpg",
+      "screenshotBytes": 51689,
+      "truncated": false,
+      "structure": {
+        "title": "DeskTools 控制面板 · Win10 设计稿",
+        "firstH1": "",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "fullpage": {
+          "w": 1440,
+          "h": 1210
+        },
+        "counts": {
+          "section": 0,
+          "h1": 0,
+          "h2": 0,
+          "img": 0,
+          "canvas": 0,
+          "svg": 61,
+          "links": 0,
+          "buttons": 31
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "reportSource": "cdp"
+    }
+  },
+  "engine": "chrome_cli",
+  "chromiumExec": "C:\\Users\\wenwen/AppData/Local/ms-playwright\\chromium_headless_shell-1223\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "evalIgnored": "chrome_cli 降级模式不支持 --eval 注入，本次已忽略；如需注入 JS，请装 playwright。",
+  "engineDegraded": true,
+  "engineDegradedReason": "playwright 未装",
+  "elapsedSec": 3.68,
+  "schemaVersion": 2,
+  "status": "pass",
+  "engineInfo": {
+    "name": "chrome_cli",
+    "degraded": true,
+    "degradedReasons": [
+      "playwright 未装"
+    ]
+  },
+  "input": {
+    "original": "DeskTools控制面板设计.html",
+    "resolvedPath": "E:\\DeskTools_src\\ui-design\\DeskTools控制面板设计.html",
+    "baseUrl": "file:///E:/DeskTools_src/ui-design/DeskTools%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9D%BF%E8%AE%BE%E8%AE%A1.html",
+    "protocol": "file",
+    "cwd": "E:\\DeskTools_src\\ui-design",
+    "mediaMode": {
+      "reducedMotion": true
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "desktop",
+        "path": "E:\\DeskTools_src\\ui-design\\_shots\\potion\\DeskTools控制面板设计_desktop.jpg",
+        "size": 51689,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "findings": [],
+  "prioritizedActions": [],
+  "reportPath": "E:\\DeskTools_src\\ui-design\\_shots\\potion\\report.json"
+}

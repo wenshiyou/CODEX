@@ -1,0 +1,23 @@
+{
+  "_v": 3,
+  "_note": "两个开关：启动(打怪+回位) / 捡物。改一个不影响另一个。",
+  "run": {
+    "enabled": false,
+    "range_x": 350,
+    "range_y_up": 70,
+    "range_y_down": 70,
+    "atk_key": "x",
+    "cast_gap_min_s": 0.5,
+    "cast_gap_max_s": 1.2,
+    "back_tol_px": 14,
+    "back_gap_min_s": 1.0,
+    "back_gap_max_s": 2.0
+  },
+  "pickup": {
+    "enabled": true,
+    "key": "z",
+    "every_min_s": 3.0,
+    "every_max_s": 6.0,
+    "max_per_round": 6
+  }
+}

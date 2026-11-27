@@ -1,0 +1,396 @@
+diff --git a/dt_main.py b/dt_main.py
+index dd7e3d8b..0197a28d 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -352,6 +352,8 @@ def _debug_log(msg, force=False):
+ 
+ 
+ # ★★[2026-11-11 用户「把日志保留15分钟，全部，不要清空了」] 日志保留口径(唯一一处):
++ROAM_ARRIVE_MAP_PX = 1.5   # 巡路: 光点与下一落脚点 |dx|<=此值(小地图px) = 到点, 推进下一段
++
+ LOG_KEEP_MINUTES = 15
+ LOG_MAX_BYTES = 20 * 1024 * 1024     # 超过这个大小做一次按时间裁剪(不整份改名)
+ _LOG_PRUNED = {'done': False}         # 启动首次写日志时裁一次旧行
+@@ -3558,6 +3560,9 @@ class MinimapRouteRecorder:
+         self._random_state = "idle"  # idle/moving/attacking/returning/climbing
+         self._random_attack_start = 0
+         self._random_move_keys = set()  # 当前按住的移动键
++        # ★[2026-11-11 用户「抬四方要写 巡路结束,打怪开始」] 每个键按下去时登记"谁按的",
++        #   抬起时用它写【结束】, 当前机制写【开始】。值是 (机制名, 按下时刻秒)。
++        self._key_owner = {}
+         # 梯子攀爬状态机
+         self._climb_state = "none"  # none/to_ladder/climbing/jump_down/jump_up/teleport/descend
+         self._ladder_precise_mode = False  # 上梯屏幕精对齐高频档标志(用户2026-09-10方案B):进屏幕对位True→检测线程30Hz跳YOLO/血条;_reset_climb复位
+@@ -9066,6 +9071,28 @@ class MinimapRouteRecorder:
+         except Exception:
+             pass
+ 
++    def _lift_four_log(self, vk, why_now=None):
++        """★[2026-11-11 用户「抬四方 原因：巡路结束,打怪开始」] 抬四方向日志【唯一出口】。
++        结束=按下这个键时登记的机制(_key_owner), 开始=当前机制(why_now/_mv_auto_src);
++        两边相同或没有归属 → 只写一个机制名, 不写"X结束,X开始"这种假交接。"""
++        try:
++            _end = ""
++            try:
++                _end = str((self._key_owner.pop(int(vk), ("", 0))[0]) or "")
++            except Exception:
++                _end = ""
++            _now = str(why_now or getattr(self, '_mv_reason', '') or
++                       self._mv_auto_src() or '')
++            if _end and _now and _end != _now:
++                _why = "%s结束,%s开始" % (_end, _now)
++            else:
++                _why = _now or _end or "无"
++            self._ulog('动作', "抬四方", key='act|liftfour', ttl_ms=500)
++            self._ulog('行为', "抬四方 原因：%s" % _why,
++                       key='liftfourwhy|' + _why, ttl_ms=500)
++        except Exception:
++            pass
++
+     def _key_up(self, vk):
+         self._inject_key(vk, up=True)    # ★统一注入出口
+         self._random_move_keys.discard(vk)
+@@ -9080,9 +9107,7 @@ class MinimapRouteRecorder:
+                 # ★★[2026-11-11 用户「不用搞四个,就一起叫抬四方」] 四个方向键本来就是一起抬的:
+                 #   不再分 抬起左/右/上/下(一次换机制刷四条), 合并一条「抬四方 原因=驱动机制」;
+                 #   同一机制 500ms 内只写一条, 换机制才再出一条。
+-                self._ulog('动作', "抬四方", key='act|liftfour', ttl_ms=500)
+-                self._ulog('行为', "抬四方 原因：%s" % _why,
+-                           key='liftfourwhy|' + _why, ttl_ms=500)
++                self._lift_four_log(vk, _why)
+                 self._loghub.intent('h', 0, mechanism=_why)
+         except Exception:
+             pass
+@@ -9125,9 +9150,7 @@ class MinimapRouteRecorder:
+         #   只有没传时才沿调用栈自动查, 绝不再拿动作名「停止松键」当原因。
+         _why_rel = str(why or '').strip() or (self._mv_auto_src() or '未知')
+         try:
+-            self._ulog('动作', "抬四方", key='act|liftfour', ttl_ms=500)
+-            self._ulog('行为', "抬四方 原因：%s" % _why_rel,
+-                       key='liftfourwhy|' + _why_rel, ttl_ms=500)
++            self._lift_four_log(None, _why_rel)
+         except Exception:
+             pass
+         try:
+@@ -10612,6 +10635,11 @@ class MinimapRouteRecorder:
+             self._inplace_mv = None
+             _debug_log("[原地打怪] 挪动后退失败: %r" % (_e,))
+             return
++        try:
++            self._add_log("原地打怪：%s，向%s后退%dms，停后再原路回到原位"
++                          % (_why_tag or "小范围移动", "左" if _dir < 0 else "右", _dur))
++        except Exception:
++            pass
+         _debug_log("[原地打怪] %s: 向%s按%dms→停→原路跟回" % (
+             _why_tag, "左" if _dir < 0 else "右", _dur))
+ 
+@@ -10671,6 +10699,11 @@ class MinimapRouteRecorder:
+             _mv["phase"] = "pause"
+             _mv["pause_s"] = random.uniform(*INPLACE_MV_PAUSE_S)
+             _mv["next_t"] = now + _mv["pause_s"]
++            try:
++                self._add_log("原地打怪：后退%dms已完成并松键，停%.0fms后再原路回位"
++                              % (int(_mv["dur"]), _mv["pause_s"] * 1000.0))
++            except Exception:
++                pass
+             _debug_log("[原地打怪] 后退%dms已完成并松键→停%.0fms再原路回位"
+                        % (int(_mv["dur"]), _mv["pause_s"] * 1000.0))
+             return
+@@ -10722,6 +10755,12 @@ class MinimapRouteRecorder:
+         self._inplace_last_mv_t = now
+         # ★[16:2x用户定稿]动了就重新计时(统一入口:重排80~92s + 解除无伤计时)
+         self._inplace_rearm_after_move(now, "挪动循环完成(%s)" % (_mv.get("why") or "?"))
++        try:
++            self._add_log("原地打怪：%s，已回到原位恢复出手"
++                          % ("走过头已停" if _overshoot
++                             else ("光点已对齐" if _aligned else "回程超时收工")))
++        except Exception:
++            pass
+         _debug_log("[原地打怪] 挪动循环完成(%s),恢复出手"
+                    % ("走过头已停" if _overshoot
+                       else ("光点已对齐" if _aligned else "超时强制收工")))
+@@ -11181,6 +11220,11 @@ class MinimapRouteRecorder:
+         self._inplace_next_pick_t = time.time() + self._inplace_rand_span("pickup")
+         self._inplace_rearm_after_move(time.time(), "定点捡物收工(%s)" % why,
+                                        push_move=False)   # 第4项:不推后挪动排期
++        try:
++            self._add_log("原地打怪：捡物完成，已回到起点（%s）；全松/端点拉回已开，下个捡物窗%.0f秒后"
++                          % (why, self._inplace_next_pick_t - time.time()))
++        except Exception:
++            pass
+         _debug_log("[原地打怪·捡物] 收工(%s):已全松/已跳/端点拉回已开/下窗%.0f秒后"
+                    % (why, self._inplace_next_pick_t - time.time()))
+ 
+@@ -11201,14 +11245,17 @@ class MinimapRouteRecorder:
+             _xmin, _xmax = float(_st["x_min"]), float(_st["x_max"])
+             _phase = _st.get("phase")
+             if _phase == "go":
+-                # ★★[22:4x 用户「要到台子前方的边界，不是离人物站的这一边的边界」
+-                #   「人物要向台子最远的地方的那个边界，再回来 往返」]
+-                #   去程目标 = 人物台【朝打怪台方向最远的那个端点】,留在台内 0.5px 不越出。
+-                #   旧口径越出台子 1px,把人带到台下(Y 63→67),收工同一秒就被判掉台。
+-                _target = _xmin + 0.5 if _dir < 0 else _xmax - 0.5
++                # ★★[23:4x 用户「没有走到头」]目标 = 【打怪台】朝行进方向最远的端点，
++                #   由 _inplace_start_pickup 算好存进来；不再是人物台自己的近端。
++                _target = float(_st.get("target_x", (_xmin + 0.5) if _dir < 0 else (_xmax - 0.5)))
+                 _hit = (_px is not None and (_px <= _target if _dir < 0 else _px >= _target))
+                 if not _hit:
+                     return
++                try:
++                    self._add_log("原地打怪：捡物走到头（光点x=%.0f，目标x=%.0f，从起点走了%.0fpx），全部松开准备回程"
++                                  % (_px, _target, abs(_px - float(_st.get("x0") or _px))))
++                except Exception:
++                    pass
+                 self._inplace_pk_release_all("去程到边界点(光点x=%s)" % _px)
+                 # ★回程也要【重新压】:先压反方向键,捡物键等 100ms 后再后压
+                 _back = -_dir
+@@ -11228,7 +11275,12 @@ class MinimapRouteRecorder:
+                     return
+                 self._inplace_pk_pick_down(int(_st["vk_pick"]), "回程")
+                 _st["phase"] = "back"
+-                _st["due"] = _now + 3.0
++                _st["due"] = _now + 5.0
++                try:
++                    self._add_log("原地打怪：捡物回程（重新先压方向键、100ms后压捡物键保持，原路走回起点x=%.0f）"
++                                  % float(_st.get("x0") or 0))
++                except Exception:
++                    pass
+                 return
+             if _phase == "back":
+                 # ★[22:4x 用户「再回来 往返」]回程 = 原路回到【启动位置 x0】,
+@@ -11274,6 +11326,20 @@ class MinimapRouteRecorder:
+             self._inplace_next_pick_t = time.time() + self._inplace_rand_span("pickup")
+             _debug_log("[原地打怪·捡物] 捡物键没取到→本窗空过")
+             return
++        # ★★[23:4x 用户「走一点点远就回来了，没有走到头」] 目标端点取自【打怪台】，
++        #   不是人物台自己的端点。真机 route_022：人物台6号 X124~133(宽9)、
++        #   打怪台5号 X100~129(宽29，在人物台左下方)；起点 x=126，旧口径朝左走到
++        #   人物台左端 124.5 只走 2px 就全松回头，人刚踏上下方打怪台(Y67)就被叫回。
++        #   现在朝打怪台方向一路走到【打怪台最远的那个端点】(留 2px 不越出)。
++        _mon_num = _g.get("left_pf") if _dir < 0 else _g.get("right_pf")
++        _mpf = self._inplace_pf_by_num(_mon_num) if _mon_num else None
++        _mxs = [float(_p[0]) for _p in ((_mpf or {}).get("points") or []) if _p]
++        if len(_mxs) >= 2:
++            _tx = (min(_mxs) + 2.0) if _dir < 0 else (max(_mxs) - 2.0)
++            _tfrom = "打怪台%s号X[%.0f~%.0f]" % (_mon_num, min(_mxs), max(_mxs))
++        else:
++            _tx = (min(_xs) + 0.5) if _dir < 0 else (max(_xs) - 0.5)
++            _tfrom = "人物台(没读到怪台,退回)"
+         _now = time.time()
+         self._inplace_state = "pickup"
+         self._inplace_edge_off = True       # 捡物全程端点拉回让路,收工再打开
+@@ -11281,18 +11347,26 @@ class MinimapRouteRecorder:
+         self._inplace_pk = {
+             "phase": "go", "dir": _dir,
+             "x_min": min(_xs), "x_max": max(_xs),
++            "target_x": float(_tx), "target_from": _tfrom,
+             # ★[22:4x 用户]起点:回程要【原路回到这里】,不是横穿到另一端
+             "x0": float(_mmp0[0]) if (_mmp0 and _mmp0[0] is not None) else None,
+             "y0": float(_mmp0[1]) if (_mmp0 and len(_mmp0) > 1 and _mmp0[1] is not None) else None,
+-            "vk_pick": _vk, "t0": _now, "due": _now + 3.0,
++            "vk_pick": _vk, "t0": _now, "due": _now + 5.0,
+         }
++        # ★[23:4x 用户「去捡物了这些都没有写上」]面板运行日志(不是只有 debug.log)
++        _x0v = float(_mmp0[0]) if (_mmp0 and _mmp0[0] is not None) else -1.0
++        try:
++            self._add_log("原地打怪：去捡物了（起点x=%.0f，朝%s走到%s端点x=%.0f，约%.0fpx）"
++                          % (_x0v, "左" if _dir < 0 else "右", _tfrom, _tx, abs(_tx - _x0v)))
++        except Exception:
++            pass
+         # ★★顺序铁律:先压住方向键,再压捡物键(两个都按住不松)
+         self._mv_reason = "定点捡物·去程"
+         self._combat_move_dir = "left" if _dir < 0 else "right"
+         self._hold_combat_key(VK_LEFT if _dir < 0 else VK_RIGHT)
+         self._inplace_pk_pick_down(_vk, "去程")
+-        _debug_log("[原地打怪·捡物] 启动:朝%s打怪台,台X[%.0f~%.0f],顺序=方向键先→捡物键后"
+-                   % ("左" if _dir < 0 else "右", min(_xs), max(_xs)))
++        _debug_log("[原地打怪·捡物] 启动:朝%s打怪台,目标端点x=%.1f(%s),人物台X[%.0f~%.0f],顺序=方向键先→捡物键后"
++                   % ("左" if _dir < 0 else "右", _tx, _tfrom, min(_xs), max(_xs)))
+     # ================= 原地打怪块结束 =================
+ 
+     def _random_pick_route(self):
+@@ -21830,8 +21904,10 @@ class MinimapRouteRecorder:
+             #   只同步 behavior/exception 两类(打怪日志量大, 不进 UI 免得刷屏)。
+             try:
+                 self._logs.append("[%s] %s" % (t, msg))
+-                if len(self._logs) > 20:
+-                    self._logs = self._logs[-20:]
++                # ★[2026-11-11 用户「日志才几条/最少15分钟内的要留」] 原来硬截 20 条 → 面板只剩几条。
++                #   改成与三栏同上限 self._log_max(1200); 时间淘汰由 _trim_log_list 按 15 分钟管。
++                if len(self._logs) > self._log_max:
++                    self._logs = self._logs[-self._log_max:]
+             except Exception:
+                 pass
+         elif log == 'exception':
+@@ -21841,8 +21917,10 @@ class MinimapRouteRecorder:
+                 self._exception_scroll = 0  # 新异常日志回到顶部
+             try:
+                 self._logs.append("[%s] %s" % (t, msg))
+-                if len(self._logs) > 20:
+-                    self._logs = self._logs[-20:]
++                # ★[2026-11-11 用户「日志才几条/最少15分钟内的要留」] 原来硬截 20 条 → 面板只剩几条。
++                #   改成与三栏同上限 self._log_max(1200); 时间淘汰由 _trim_log_list 按 15 分钟管。
++                if len(self._logs) > self._log_max:
++                    self._logs = self._logs[-self._log_max:]
+             except Exception:
+                 pass
+         else:
+@@ -31268,6 +31346,22 @@ class MinimapRouteRecorder:
+                     self._role_dir.key_down(vk)
+             except Exception:
+                 pass
++        # ★[2026-11-11 用户「原因=巡路结束,打怪开始」] 唯一注入出口登记键归属:
++        #   按下记(机制,时刻), 抬起时由 _lift_four_log 取走写"结束"那一半。
++        try:
++            _kv = int(vk)
++            if not up:
++                self._key_owner[_kv] = (self._mv_auto_src()
++                                        or str(getattr(self, '_mv_reason', '') or ''),
++                                        time.time())
++                if len(self._key_owner) > 32:      # 兜底: 只留最近 32 个键
++                    _cut = time.time() - 10.0
++                    self._key_owner = {k: v for k, v in self._key_owner.items()
++                                       if float(v[1]) >= _cut}
++            elif _kv in self._key_owner:
++                pass           # 不在这里 pop: 抬键日志要用它写"结束", 由 _lift_four_log 取走
++        except Exception:
++            pass
+         # ★★[2026-11-04 03:18 用户「攻击没松开人就开始跑了…不只是跑,所有动作做之前都要先松开攻击键」]
+         #   收口在【唯一注入出口】:任何"动作键"(方向/跳/上梯/下跳/瞬移)按下之前,
+         #   先确认攻击键真抬起来了。原来的 _release_atk_hold() 只认 _atk_hold_vk,
+@@ -31392,9 +31486,7 @@ class MinimapRouteRecorder:
+                             # ★★[2026-11-11 用户「全部搜一下一起改了」] 四方向一律叫「抬四方」:
+                             #   点按定时抬起也可能是方向键, 不再写「抬起left/left」这种键名行。
+                             if _kn in ("left", "right", "up", "down"):
+-                                self._ulog('动作', "抬四方", key='act|liftfour', ttl_ms=500)
+-                                self._ulog('行为', "抬四方 原因：%s" % _why,
+-                                           key='liftfourwhy|' + _why, ttl_ms=500)
++                                self._lift_four_log(_vk, _why)
+                             else:
+                                 self._ulog('动作', "抬起%s" % _kn, key='act|krel|' + _kn, ttl_ms=0)
+                                 self._ulog('行为', "抬起%s 原因：%s/%s" % (
+@@ -35529,9 +35621,7 @@ class MinimapRouteRecorder:
+                 if _cn:
+                     # ★★[2026-11-11 用户「不用搞四个,就一起叫抬四方」] 战斗侧也合并成一条,
+                     #   不再写「抬起方向键左 原因：打怪/打怪」(一次换向刷两三条)。
+-                    self._ulog('动作', "抬四方", key='act|liftfour', ttl_ms=500)
+-                    self._ulog('行为', "抬四方 原因：%s" % _why,
+-                               key='liftfourwhy|' + _why, ttl_ms=500)
++                    self._lift_four_log(vk, _why)
+                 self._loghub.intent('h', 0, mechanism=_why)
+             except Exception:
+                 pass
+@@ -44174,6 +44264,103 @@ class MinimapRouteRecorder:
+         except Exception as _e:
+             _debug_log("[巡路影子] 异常: %r" % (_e,))
+ 
++    # ═══════════ 巡路执行(P1: 左右走) ═══════════
++    def _roam_exec_release(self, why=None):
++        """松开巡路执行按下的方向键【唯一出口】。"""
++        try:
++            _vk = getattr(self, '_roam_exec_vk', None)
++            if _vk:
++                self._inject_key(int(_vk), up=True)
++                try:
++                    self._key_owner.pop(int(_vk), None)
++                except Exception:
++                    pass
++            self._roam_exec_vk = None
++            if why:
++                self._rlog_throttle('roam_exec_rel', "巡路 松键 原因：%s" % why, 500, log='behavior')
++        except Exception:
++            pass
++
++    def _roam_exec_tick(self, now):
++        """★[2026-11-11 用户「把你的巡路完美一下 …上,下,左,右,上梯,跳,跨层,到达指定目标地」] P1:
++        只接 ACT_WALK 的【水平段→左/右键】; 上下/跳/上梯/下跳是 P2, 未接前遇到就停手, 不猜着按。
++        接管条件(全满足才发键): 有规划 && 有光点 && 无打怪目标(_b_lock 空 && 决策包 target 空)
++          && 不在爬梯/下跳/跨层/掉台/巡游。打怪一锁就立刻松手, 键权还给战斗。
++        到点判据: 光点与下一落脚点的 |dx| <= ROAM_ARRIVE_MAP_PX(小地图px) → 松键、段号+1。
++        卡住判据: 光点 800ms 内位移 < 0.5px → 松键并写异常栏(不推进段号, 等人自己发现卡点)。"""
++        try:
++            import roam as _rm
++            plan = getattr(self, '_roam_shadow_plan', None)
++            pm = getattr(self, '_player_map_pos', None)
++            if not plan or not getattr(plan, 'pts', None) or len(plan.pts) < 2 or not pm:
++                self._roam_exec_release()
++                return False
++            # 有打怪目标 → 松手还给战斗(单点闭环: 锁怪和巡路不同时抢键)
++            _pkt = getattr(self, '_combat_decision_packet', None) or {}
++            if getattr(self, '_b_lock', None) or _pkt.get('target'):
++                self._roam_exec_release()
++                return False
++            if getattr(self, '_climb_state', 'none') != 'none' or getattr(self, '_combat_transit', False) \
++                    or getattr(self, '_roam_active', False) or getattr(self, '_bound_pull', None) is not None:
++                self._roam_exec_release()
++                return False
++            seg = int(getattr(self, '_roam_seg', 1) or 1)
++            if seg >= len(plan.acts) or seg >= len(plan.pts):
++                self._roam_exec_release()
++                return False
++            act = plan.acts[seg]
++            tx, ty = float(plan.pts[seg][0]), float(plan.pts[seg][1])
++            dx, dy = tx - float(pm[0]), ty - float(pm[1])
++            if abs(dx) <= ROAM_ARRIVE_MAP_PX:
++                self._roam_exec_release()
++                self._roam_seg = seg + 1
++                self._rlog_throttle('roam_exec_arrive',
++                                    "巡路 到落脚点%d/%d(%d,%d) 剩下%d段" % (
++                                        seg, len(plan.acts) - 1, tx, ty,
++                                        max(0, len(plan.acts) - 1 - seg)), 400, log='behavior')
++                return True
++            if act != _rm.ACT_WALK:
++                # P2 未接: 上梯/跳/下跳/上下段一律停手, 只写一条日志说明卡在哪
++                self._roam_exec_release()
++                self._rlog_throttle('roam_exec_p2',
++                                    "巡路 停在%d段: 该段是%s(P2未接, 不按上下/跳/梯)" % (
++                                        seg, {_rm.ACT_JUMP: "跳", _rm.ACT_LADDER: "上梯",
++                                              _rm.ACT_DESCEND: "下跳"}.get(act, act)),
++                                    1000, log='behavior')
++                return False
++            if abs(dx) < 0.8 and abs(dy) > ROAM_ARRIVE_MAP_PX:
++                self._roam_exec_release()
++                self._rlog_throttle('roam_exec_vert',
++                                    "巡路 停在%d段: 水平段需垂直位移%.1fpx(P2未接)" % (seg, dy),
++                                    1000, log='behavior')
++                return False
++            _vk = 0x27 if dx > 0 else 0x25
++            if int(getattr(self, '_roam_exec_vk', 0) or 0) != _vk:
++                self._roam_exec_release()
++                self._inject_key(_vk, up=False)
++                self._roam_exec_vk = _vk
++                self._rlog_throttle('roam_exec_press',
++                                    "巡路 走%d段 按%s 目标(%d,%d) dx=%+.1f" % (
++                                        seg, "右" if _vk == 0x27 else "左", tx, ty, dx),
++                                    400, log='behavior')
++            # 卡住检测: 光点 800ms 没动 → 松键+异常栏
++            _lt = getattr(self, '_roam_exec_last', None)
++            if not isinstance(_lt, tuple) or _lt[2] != seg:
++                self._roam_exec_last = (float(pm[0]), float(pm[1]), seg, now)
++            else:
++                if now - float(_lt[3]) >= 800:
++                    if abs(float(pm[0]) - _lt[0]) < 0.5 and abs(float(pm[1]) - _lt[1]) < 0.5:
++                        self._roam_exec_release("卡住 光点800ms没动")
++                        self._loghub.exception("巡路卡住", "没走成",
++                                               "段%d 目标(%d,%d) dx=%+.1f 光点没动" % (seg, tx, ty, dx),
++                                               "检查前方有无墙/梯/掉台", key='roam|stuck')
++                        return False
++                    self._roam_exec_last = (float(pm[0]), float(pm[1]), seg, now)
++            return True
++        except Exception as _e:
++            _debug_log("[巡路执行] 异常: %r" % (_e,))
++            return False
++
+     def _combat_tick(self):
+         """人性化战斗：反应延迟→转身→走位→攻击，群攻3只起，带随机容错"""
+         now = time.time() * 1000
+@@ -44846,6 +45033,9 @@ class MinimapRouteRecorder:
+         # 非transit平地:移动权在战斗手里,继续 cast/pursue(打/追) 或 cross(首次启动跨层),互不重叠
+         # ★[2026-11-11 P2影子] 巡路内核每 1s 算一次「人到锁怪」的点级路径并上屏;不发键,键权还在下面。
+         self._roam_shadow_tick(now)
++        # ★[2026-11-11 用户「巡路要真的走」] P1 接左右走: 无打怪目标时按规划的水平段走,
++        #   一锁怪/爬梯/下跳/跨层/巡游就松键还给战斗(单独一处, 不跟下面打斗抢键权)。
++        self._roam_exec_tick(now)
+ 
+         if _dl['state'] in ('cast', 'pursue', 'slope') and _dl['target']:
+             # 有同平台怪:锁谁/判死/换锁全由B决策包定,这里只进入打/追执行(target已在上面解出)

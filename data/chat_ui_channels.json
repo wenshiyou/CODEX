@@ -1,0 +1,21 @@
+{
+  "channels": [
+    {
+      "name": "角色附近聊天",
+      "notes": "",
+      "show_range": true,
+      "enabled": false,
+      "alarm": false,
+      "kw_alarm": false,
+      "ai": false,
+      "custom": false,
+      "keywords": [
+        "",
+        "",
+        ""
+      ],
+      "range_x": "40",
+      "range_y": "40"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+diff --git a/dt_main.py b/dt_main.py
+index a27d65f6..c33d53aa 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -4216,6 +4216,18 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+         # ★[2026-11-20用户「把半秒去掉」] 原 _b_lock_last_seen_ms(脱检毫秒尺的时间戳)随该尺一并删除。
+         self._b_hp_confirmed = False         # B私有:当前锁是否已见血条
+         self._b_lock_time = 0                # B私有:当前锁锁定时刻ms
++        # ★★[2026-11-23 用户拍板#63「计数器和状态器单独放一个线程,完全独立,只发信号」] 战斗哨兵字段:
++        #   账本/门态只有哨兵线程会写(唯一记账方), 主线/B 只读快照; 时间=现钟ms, 与主线出手账同一把钟。
++        self._sn_thread = None               # 哨兵线程柄(随运行层起停)
++        self._sn_running = False             # 哨兵启停旗
++        self._sn_skip = None                 # 发布:一次性避让账(x,y,记账ms,第几发)或None——选怪过滤只读这
++        self._sn_kill_pos = None             # 发布:最近死点(与避让账同源同刻)——"重锁原点"异常检测只读这
++        self._sn_frozen = (False, '未启动', 0)  # 发布:状态器(门闭?/依据/戳ms)——_lock_frozen 只读这
++        self._sn_last_lock = None            # 哨兵私有:上一拍锁值(变迁检测, 别的线程勿读写)
++        self._sn_seq = 0                     # 哨兵私有:记账累计发数
++        self._sn_hb_t = 0.0                  # 哨兵私有:上次心跳时刻
++        self._sn_err_t = 0                   # 哨兵私有:异常日志限频(5秒一条, 不许静默)
++        self._sn_fb_t = 0                    # 门锁就地兜底告警限频
+         self._b_lock_enabled = True          # B锁怪总开关(用户2026-09-21):False=停锁怪决策并当场清已锁+不出包;识怪(YOLO/怪表/血条快照)在锁怪闸之前独立常跑、永不停(识怪与锁怪分开设置)
+         self._locked_box_cache = None       # 锁定怪最近检测框宽高(w,h):脱检帧红框用它补位,锁定在红框就在、不因YOLO漏帧消失
+         # 世界快照仓(识别线程唯一出口)。动作权仲裁器/范围迟滞门已按用户2026-09-15整套删除:打怪/巡路一条线直连,不再有第三方劝架。
+@@ -38303,6 +38315,82 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+         with self._wd_lock:
+             self._mv_intent.clear()
+ 
++    # ==================== ★★[2026-11-23 用户拍板#63] 战斗哨兵独立线程: 计数器+状态器(唯一记账方,只发信号) ====================
++    def _start_combat_sentinel(self):
++        if getattr(self, '_sn_thread', None) and self._sn_thread.is_alive():
++            return
++        self._sn_running = True
++        self._sn_last_lock = None    # 起线不承接跨轮锁(上一轮停止时锁已清, 首拍无变迁=不误记账)
++        self._sn_hb_t = time.time()
++        self._sn_thread = threading.Thread(target=self._sn_loop, daemon=True, name='combat_sentinel')
++        self._sn_thread.start()
++        _debug_log("[哨兵] 战斗哨兵线程已启动(计数器+状态器, 20ms一拍, 全工程唯一记账方)")
++
++    def _stop_combat_sentinel(self):
++        self._sn_running = False
++        _th = getattr(self, '_sn_thread', None)
++        if _th and _th.is_alive():
++            _th.join(timeout=0.2)    # 旗已落线程下拍自退, 不等满(停按钮不冻, 同P3口径)
++        self._sn_thread = None
++
++    def _sn_loop(self):
++        """战斗哨兵(20ms一拍): 全工程锁怪账本唯一写方, 主线/B线程只读快照。
++        ①计数器: 盯 _b_lock"从有到无"(清锁, 不问哪条路清的)→当拍记死点; 盯"从无到有"(新锁成立)
++           →当拍销账。一发一销、只限下一次、不拉黑不计时——11-22用户口径一字不变, 只是换了唯一管家。
++        ②状态器: 每拍打"已出手且未判死=门闭"结论(读现成 target_state, 不自算任何阈值), 发布给
++           锁冻结门; 本线程死掉也有兜底(读方见快照过期即就地自算+报警), 门永不会哑。
++        ③时间: 全部盖现钟 int(time.time()*1000), 与主线出手账同一把钟; 20ms一拍远快于B选怪轮
++           (≈300ms), 记账永远赶在下一轮选怪之前——根治旧D窗"记账赶不上重锁"的6次漏防。"""
++        while self._sn_running:
++            try:
++                _t = int(time.time() * 1000)
++                _lock = getattr(self, '_b_lock', None)
++                _prev = self._sn_last_lock
++                if _prev is not None and _lock is None:
++                    self._sn_seq += 1
++                    self._sn_skip = (int(_prev[0]), int(_prev[1]), _t, self._sn_seq)
++                    self._sn_kill_pos = self._sn_skip    # 异常检测原点与避让账同源同刻, 永不两本账对不上
++                    _debug_log("[哨兵] 记账#%d 死点=(%d,%d) t=%d → 下一次新锁避开关联窗宽" % (
++                        self._sn_seq, int(_prev[0]), int(_prev[1]), _t))
++                elif _prev is None and _lock is not None:
++                    _sk = self._sn_skip
++                    if _sk is not None:
++                        self._sn_skip = None
++                        _debug_log("[哨兵] 销账#%d 新锁=(%d,%d) (避让死点(%d,%d)使命完成) → 之后一切照常" % (
++                            _sk[3], int(_lock[0]), int(_lock[1]), _sk[0], _sk[1]))
++                self._sn_last_lock = _lock
++                try:
++                    _att = bool(self._target_state.attacking)
++                    _dead = bool(self._target_state.is_empty)
++                    _fr = _att and not _dead
++                    _why = '已出手未判死' if _fr else ('没在攻击' if not _att else '判死已出1')
++                    if self._sn_frozen[0] != _fr:
++                        _debug_log("[哨兵] 门=%s(%s) t=%d" % ('关:不换不清' if _fr else '开', _why, _t))
++                    self._sn_frozen = (_fr, _why, _t)
++                except Exception as _e:
++                    self._sn_frozen = (None, '读状态异常:%r' % (_e,), _t)
++                    if _t - self._sn_err_t >= 5000:
++                        self._sn_err_t = _t
++                        _debug_log("[哨兵] 状态器读取异常(直接受害者=锁冻结门, 门有就地兜底不会哑): %r" % (_e,))
++                _tw = time.time()
++                if _tw - self._sn_hb_t >= 10.0:
++                    self._sn_hb_t = _tw
++                    _sk = self._sn_skip
++                    _debug_log("[哨兵] 心跳10s: 账=%s 门=%s 累计记账%d发 锁=%s" % (
++                        ('#%d(%d,%d)龄%ds' % (_sk[3], _sk[0], _sk[1], int(_tw) - _sk[2] // 1000)) if _sk else '无',
++                        ('关' if self._sn_frozen[0] is True else ('开' if self._sn_frozen[0] is False else '异常')),
++                        self._sn_seq,
++                        '(%d,%d)' % (int(_lock[0]), int(_lock[1])) if _lock else '无'))
++            except Exception as _e:
++                try:
++                    _t2 = int(time.time() * 1000)
++                    if _t2 - self._sn_err_t >= 5000:
++                        self._sn_err_t = _t2
++                        _debug_log("[哨兵] 拍异常(限频留痕不静默, 直接受害者=记账/门态暂停更新, 读方有过期兜底): %r" % (_e,))
++                except Exception:
++                    pass
++            time.sleep(0.02)
++
+     # ==================== 打怪区域·边界守护独立线程(用户2026-09-11定稿) ====================
+     def _bound_guard_loop(self):
+         """独立线程:每BOUND_POLL_MS用小地图黄光点对照左右两条竖线判X越线,只发令、绝不直接发物理键
+@@ -40775,8 +40863,9 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+                     if _lk_prev is not None and _lk_now is None:
+                         self._d_state = '移动'; self._d_state_n = 0
+                         self._d_s_last_t = 0.0
+-                        self._drop_skip_pos = _lk_prev  # 一次性:下次选怪跳过刚drop这只,破"重锁同一只"循环
+-                        self._last_kill_pos = _lk_prev  # ★[2026-11-19] 记打死/丢锁原点,供"重锁原位置"异常检测
++                        # ★[2026-11-23 用户拍板#63] 原两行一次性记账已从这撤走(D窗慢采样漏账, 真机
++                        #   11:14轮6次"打死后第二次仍锁原位置"): 记账唯一归战斗哨兵线程(20ms一拍,
++                        #   dt_main._sn_loop), 本块只管检测窗自己的状态复位。
+                     self._d_prev_lock = _lk_now
+                     # ★[2026-11-20用户·删小窗残留] 唯一检测窗=大窗,每到期轮全量刷新;
+                     #   无S缓存/_d_s_table/_d_w_far/6:1/追远怪强制窗(每轮本就全窗)。
+@@ -41181,6 +41270,7 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+             self._monster_running = True
+             self._recognize_thread = threading.Thread(target=self._recognize_loop, daemon=True, name="detect_monster")
+             self._recognize_thread.start()
++            self._start_combat_sentinel()   # ★[2026-11-23 用户拍板#63] 战斗哨兵(计数器+状态器)随运行层同起
+         # ★[2026-11-01 新打怪逻辑⑤] 解卡独立线程:压键1秒+无攻击+光点<2px=卡住→三分支(①起跳/②下跳/③只走)
+         if not (getattr(self, '_unstick_thread', None) and self._unstick_thread.is_alive()):
+             self._unstick_thread = threading.Thread(target=self._unstick_loop, daemon=True, name="unstick_worker")
+@@ -41235,6 +41325,7 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+         self._stop_move_watchdog()
+         self._stop_bound_guard()
+         self._stop_platform_guard()
++        self._stop_combat_sentinel()        # ★[2026-11-23 用户拍板#63] 停哨兵(旗落0.2s封顶, 停按钮不冻)
+ 
+     def _stop_detection_thread(self):
+         # 全停(解绑窗口/彻底关闭用):先停运行层,再停常开层截图+人物
+@@ -41493,9 +41584,21 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+             #   间隔(300ms, 11-22 定稿「有没有攻击按每个300MS内来算」)内仍算在攻击。
+             #   开门条件仍只有判死 is_empty 一条(出1即结: 满贞当帧结算, 结论对外保持 300ms),
+             #   没有加任何超时/次数 —— "一切要等怪死后"照字面执行。
+-            if not self._target_state.attacking:
+-                return False          # 此刻没在攻击: 谈不上冻结, 正常选锁/换锁
+-            return not self._target_state.is_empty
++            # ★★[2026-11-23 用户拍板#63「攻击状态单独线程, 别被别的影響」→白话: 门态平时只读
++            #   战斗哨兵线程发布的快照(唯一状态器, 20ms一拍, 与选怪/主线彻底分开)。
++            #   快照异常(哨兵断拍>200ms或它自己读取报错)→同判据就地自算兜底+限频报警, 绝不哑门。
++            #   判据本身一字未动: attacking(出手中,300ms尺) 且 未判死 is_empty → 门闭。
++            _fr0, _why0, _t0 = self._sn_frozen
++            _age0 = int(time.time() * 1000) - int(_t0)
++            if _fr0 is not None and 0 <= _age0 <= 200:
++                return bool(_fr0)
++            _v = bool(self._target_state.attacking) and not bool(self._target_state.is_empty)
++            _tn = int(time.time() * 1000)
++            if _tn - getattr(self, '_sn_fb_t', 0) >= 5000:
++                self._sn_fb_t = _tn
++                _debug_log("[哨兵] 门就地兜底(快照值=%r 龄%dms 兜底现算=%s)" % (
++                    _fr0, _age0, '关:不换不清' if _v else '开'))
++            return _v
+         except Exception:
+             return False
+ 
+@@ -43774,7 +43883,7 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+             #   拉黑防不住它重锁; 反当真怪恰好出现在那组屏幕坐标会被错防。两头都不可靠=没用。
+             #   防重锁只留两层真机制: ①判死结论保持期(出1即结, 满贞当帧已就地清账, 结论对外再撑
+             #   一刀间隔300ms, 选怪闸在这段拦当贞——combat_core _roam_enemy_unhitable ③);
+-            #   ②清锁当贞检测线程记 _drop_skip_pos 一次性跳过。
++            #   ②清锁当拍战斗哨兵记账(_sn_skip, 唯一写方)一次性避开死点。
+             #   停手后又锁回假框=识别侧出了假框, 该修识别(用户定), 不在决策层用坐标补丁硬防。
+             if self._target_state.dead_kind == 'PHANTOM' \
+                     and getattr(self, '_b_lock', None) is not None:

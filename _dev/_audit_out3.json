@@ -1,0 +1,278 @@
+{
+ "unwired": [
+  {
+   "file": "action_records.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "auto_login_config.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "blue_box_config.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "char_capture_config.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "chat_ui_channels.json",
+   "owners": [
+    "__init__",
+    "_config_backup_items"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "combat_vital_templates.json",
+   "owners": [
+    "__init__"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "fight_potion_config.json",
+   "owners": [
+    "_load_match_sim"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "frame_calib.json",
+   "owners": [
+    "_f4_calib_load",
+    "_f4_calib_save",
+    "_f4_calib_apply",
+    "_f4_build_boxes",
+    "_f4_save_calib"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "hpmp_geo.json",
+   "owners": [
+    "_f4_build_boxes",
+    "_f4_draw",
+    "_f4_save_calib",
+    "_hpmp_geo_get",
+    "_hpmp_finish_sample",
+    "_hpmp_pick_color",
+    "_hpmp_geo_set_slot",
+    "_hpmp_geo_set_span",
+    "_hpmp_relearn",
+    "_pick_bar_slot",
+    "run"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "last_export_dir.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "lie_princess.json",
+   "owners": [
+    "__init__"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "map_valid.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "minimap_region.json",
+   "owners": [
+    "__init__",
+    "_f4_build_boxes",
+    "_f4_save_calib",
+    "_region_map_from_file"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "monster_hit_stat.json",
+   "owners": [],
+   "reachable": []
+  },
+  {
+   "file": "potion_gate.json",
+   "owners": [
+    "__init__"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "route_config.json",
+   "owners": [
+    "_load_route_config",
+    "_config_backup_items"
+   ],
+   "reachable": []
+  },
+  {
+   "file": "stall_ignored.json",
+   "owners": [
+    "__init__",
+    "_save_stall_ignored"
+   ],
+   "reachable": []
+  }
+ ],
+ "wired": [
+  {
+   "file": "bound_lines.json",
+   "owners": [
+    "__init__",
+    "_roam_tick",
+    "_get_bound_lines",
+    "_clamp_bound_lines",
+    "_save_bound_lines",
+    "_bound_toggle_edit",
+    "_bound_clear_group",
+    "draw",
+    "_bound_check_once",
+    "_bound_pull_tick",
+    "_bound_hit_line",
+    "_bound_drag_update",
+    "run"
+   ],
+   "reachable": [
+    "_get_bound_lines",
+    "_clamp_bound_lines",
+    "_bound_hit_line"
+   ]
+  },
+  {
+   "file": "chat_color_config.json",
+   "owners": [
+    "_f4_write_chat_config",
+    "_chat_pick_my_name",
+    "_chat_send_reply",
+    "_chat_ocr_on",
+    "_chat_cfg_path",
+    "_load_chat_colors",
+    "_config_backup_items",
+    "run"
+   ],
+   "reachable": [
+    "_chat_cfg_path"
+   ]
+  },
+  {
+   "file": "lie_alarm.json",
+   "owners": [
+    "_lie_alarm_cfg_path"
+   ],
+   "reachable": [
+    "_lie_alarm_cfg_path"
+   ]
+  },
+  {
+   "file": "minimap_tri_templates.json",
+   "owners": [
+    "_detect_minimap",
+    "_f4_build_boxes",
+    "_f4_save_calib",
+    "_tri_default_path"
+   ],
+   "reachable": [
+    "_detect_minimap"
+   ]
+  },
+  {
+   "file": "monster_offset.json",
+   "owners": [
+    "_load_mon_off",
+    "_save_monster_meta"
+   ],
+   "reachable": [
+    "_save_monster_meta"
+   ]
+  },
+  {
+   "file": "perf_config.json",
+   "owners": [
+    "__init__",
+    "_load_perf_level",
+    "_save_perf_level"
+   ],
+   "reachable": [
+    "_save_perf_level"
+   ]
+  },
+  {
+   "file": "plans.json",
+   "owners": [
+    "_load_route_config",
+    "_save_plans",
+    "_migrate_old_plans",
+    "_config_backup_items"
+   ],
+   "reachable": [
+    "_save_plans"
+   ]
+  },
+  {
+   "file": "rest_config.json",
+   "owners": [
+    "_rest_cfg_path"
+   ],
+   "reachable": [
+    "_rest_cfg_path"
+   ]
+  },
+  {
+   "file": "screen_region.json",
+   "owners": [
+    "__init__",
+    "_probe_game_window_once",
+    "_update_window_rect",
+    "SCREEN_REGION_FILE",
+    "_save_screen_region_rect",
+    "_game_is_foreground",
+    "_capture_role_anchor",
+    "_refresh_base_hpmp_rel",
+    "_rect_sync_30s",
+    "_af_anchor_base_pos"
+   ],
+   "reachable": [
+    "_update_window_rect",
+    "SCREEN_REGION_FILE",
+    "_game_is_foreground",
+    "_af_anchor_base_pos"
+   ]
+  },
+  {
+   "file": "state_speeds.json",
+   "owners": [
+    "_learn_toggle",
+    "_ml_compute_states"
+   ],
+   "reachable": [
+    "_learn_toggle",
+    "_ml_compute_states"
+   ]
+  },
+  {
+   "file": "yolo_config.json",
+   "owners": [
+    "__init__",
+    "_load_yolo_config",
+    "_save_yolo_config",
+    "_select_yolo_model"
+   ],
+   "reachable": [
+    "_save_yolo_config",
+    "_select_yolo_model"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+@echo off
+cd /d E://DeskTools_src/nE://conda//envs//yolo26//python.exe dt_ui_pyqt.py
+pause

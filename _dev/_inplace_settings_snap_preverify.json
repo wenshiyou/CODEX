@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "groups": [
+    {
+      "char_pf": 6,
+      "left_pf": 5,
+      "right_pf": null
+    }
+  ],
+  "pickup_min_s": 20,
+  "pickup_max_s": 30,
+  "fall_return": true,
+  "move_min_s": 80,
+  "move_max_s": 92,
+  "monster_src": "yolo"
+}

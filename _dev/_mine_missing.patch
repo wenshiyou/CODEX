@@ -1,0 +1,18 @@
+diff --git a/dt_main.py b/dt_main.py
+index 91e04f5e..1a75d8b1 100644
+@@ -35810,7 +35810,14 @@ class MinimapRouteRecorder(combat_core.CombatCoreMixin, roam_legacy.FallLegacy):
+         _tp_fp_active = self._tp_fp_state != 'idle'
+         if _tpv == 'idle':
+             _anchor_ok = (_sp is not None)     # 铁律:基点(主循环本帧采信)在=框必回归基点
+-            _now_missing = (_sp is None)
++            # ★[2026-11-23 用户定稿口径:升级是升级、预测是预测、两条线并行;找到真点才接替预测]
++            # 升级机"丢失没"只认仲裁模板命中的真锚点(本函数帧尾写_role_pos_src:任一锚命中=基点还在=不丢,
++            # 全不中才是'none')——不再看发布基点。旧判据_sp is None被11-18防拖走接管线堵死:接管每帧把
++            # 预测点写进_player_screen_pos→判据恒假→丢失时长永不走→白框→黄框→全屏永不升(实测
++            # debug.log[寻怪·丢点]0条vs接管22条;白框永跟预测点、真人名永在框外=基点偏了归不了位死锁)。
++            # 预测线一字未动:_anchor_ok/白框照贴发布基点、接管照推进;真点一中由仲裁36335+主循环37658
++            # "归位+解除接管"照常接替(该链本就有,本刀不碰)。defer/瞬移接管两分支的判据维持原样。
++            _now_missing = (str(getattr(self, '_role_pos_src', 'none') or 'none') == 'none')
+             _tp_fp_override = None
+         elif _tpv == 'defer':
+             _anchor_ok = True                  # 状态机active但真人在(前摇/撞墙/落地回现):白框贴真人

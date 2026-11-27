@@ -1,0 +1,92 @@
+{
+ "version": 4,
+ "segments": [],
+ "templates": [],
+ "flows": [
+  {
+   "id": "f1",
+   "name": "流程1",
+   "created": "2026-10-20 18:17:43",
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "start",
+     "x": 190,
+     "y": 60,
+     "title": "开始"
+    },
+    {
+     "id": "n2",
+     "type": "end",
+     "x": 193,
+     "y": 165,
+     "title": "结束"
+    },
+    {
+     "id": "n3",
+     "type": "cond_dist",
+     "x": 560,
+     "y": 270,
+     "title": "离多远",
+     "ref": {
+      "kind": "monster",
+      "id": null
+     },
+     "max_px": 150,
+     "frames": 2,
+     "timeout_ms": 0
+    },
+    {
+     "id": "n4",
+     "type": "action",
+     "x": 560,
+     "y": 375,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n5",
+     "type": "action",
+     "x": 560,
+     "y": 480,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n6",
+     "type": "action",
+     "x": 560,
+     "y": 585,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n7",
+     "type": "action",
+     "x": 560,
+     "y": 690,
+     "title": "动作",
+     "segment": ""
+    },
+    {
+     "id": "n8",
+     "type": "cond_img",
+     "x": 560,
+     "y": 795,
+     "title": "看图",
+     "template": "",
+     "threshold": 0.9,
+     "frames": 2,
+     "timeout_ms": 3000
+    }
+   ],
+   "edges": [
+    {
+     "from": "n1",
+     "port": "out",
+     "to": "n2"
+    }
+   ]
+  }
+ ]
+}

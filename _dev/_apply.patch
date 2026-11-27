@@ -1,0 +1,12 @@
+diff --git a/dt_main.py b/dt_main.py
+index 3e904c1..7838bfc 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -42072,6 +42137,7 @@ class MinimapRouteRecorder:
+                             _metric[(_bx1, _by1, _bx2, _by2)] = (_bcx, _bcy, abs(_bcx - _ch[0]), _bcy - _ch[1])
+                     self._raw_monsters = _merged
+                     self._raw_monster_packet = (list(_merged), _metric)
++                    self._monster_pkt_t = time.time()   # ★[2026-11-06]怪包发布时间(1Hz诊断:怪包龄)
+                     # ★★[2026-11-02 18:21 用户「跳高打不生效」定位]纯观测:每秒一条dy分布与跳高档判定窗
+                     if _metric and _ch is not None:
+                         _sdn = time.time() * 1000

@@ -1,0 +1,54 @@
+diff --git a/dt_main.py b/dt_main.py
+index e5f4323..e7a474a 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -1732,0 +1733,7 @@ ATTACK_FACE_REASSERT_MS = 0     # ★[2026-10-30 20:33 用户「这个不要」]
++# ★★[2026-11-11 用户定稿·锁怪统一]换锁不再按"单帧坐标差"判:怪框抖±20px 就 1秒17次换锁,
++#   每次换锁都把出手反馈/首刀时间清零 = 一直从头开打。改为【锁定锚点 + 连续2帧确认】:
++#   偏离锚点没到阈值 → 一律同一只(坐标照常更新,不重判);超阈值且连续2帧 → 才真换锁。
++LOCK_SWITCH_PX = 80             # 换锁:X 偏离锁定锚点 >此值(px)才计入确认
++LOCK_SWITCH_Y = 90              # 换锁:Y 偏离锁定锚点 >此值(px)才计入确认
++LOCK_SWITCH_CONFIRM_FRAMES = 2  # 连续这么多帧都超阈值才判新目标(单帧抖动忽略)
++LOCK_SAME_BAND_PX = 35          # 口径对照:带内(≤35px)视为同一只(观测/文档用,不参与阈值)
+@@ -35900 +35942,3 @@ class MinimapRouteRecorder:
+-        跨帧平滑可能短暂保留,故只低频提示;真正drop仍由空怪/列表规则负责。"""
++        跨帧平滑可能短暂保留,故只低频提示;真正drop仍由空怪/列表规则负责。
++        ★[2026-11-11 用户定稿]①容差 X45/Y55→X60/Y70(怪框抖动+池平滑本来就会差几十px);
++          ②不再写异常红字(它只读上一帧怪表,对不上是常态) → 落【战斗】栏当观测,不污染异常栏。"""
+@@ -35905 +35949 @@ class MinimapRouteRecorder:
+-                if abs((m[0] + m[2]) / 2 - cx) <= 45 and abs(m[3] - cy) <= 55:
++                if abs((m[0] + m[2]) / 2 - cx) <= 60 and abs(m[3] - cy) <= 70:
+@@ -35911,2 +35955,2 @@ class MinimapRouteRecorder:
+-            self._rlog("主攻已出手但锁定目标(%d,%d)不在当前怪列表(疑似打陈旧/空目标)" % (int(cx), int(cy)),
+-                       log='exception', color=LOG_RED)
++            self._rlog("[观测]主攻已出手但锁定目标(%d,%d)不在当前怪列表(可能是表差一帧)" % (int(cx), int(cy)),
++                       log='combat')
+@@ -41938,0 +41986,2 @@ class MinimapRouteRecorder:
++                self._b_lock_anchor = None
++                self._lock_switch_n = 0
+@@ -41942,2 +41991,20 @@ class MinimapRouteRecorder:
+-            if (_old is None or _drop or abs(_tgt[0] - _old[0]) > 40
+-                    or abs(_tgt[1] - _old[1]) > 50):
++            # ★★[2026-11-11 用户定稿·锁怪统一] 换锁判据:锚点 + 连续2帧确认(不再单帧比坐标)。
++            #   旧判据 abs(ΔX)>40 or abs(ΔY)>50 遇怪框抖动(±20px)天天越线 → 1秒17次换锁,
++            #   每次换锁清 _combat_target_attacked/_combat_first_strike_time → 一直从头开打+空打计数虚增。
++            _sw = False
++            if _old is None or _drop:
++                _sw = True
++            else:
++                _anc = getattr(self, '_b_lock_anchor', None)
++                if not _anc:
++                    _anc = (int(_old[0]), int(_old[1]))
++                    self._b_lock_anchor = _anc      # 首次锁/换锁后没锚点:以旧锁坐标当锚点
++                if (abs(int(_tgt[0]) - int(_anc[0])) > LOCK_SWITCH_PX
++                        or abs(int(_tgt[1]) - int(_anc[1])) > LOCK_SWITCH_Y):
++                    _n = int(getattr(self, '_lock_switch_n', 0) or 0) + 1
++                    self._lock_switch_n = _n
++                    if _n >= LOCK_SWITCH_CONFIRM_FRAMES:
++                        _sw = True
++                else:
++                    self._lock_switch_n = 0     # 带内=同一只:只更新坐标,不重判、不清出手反馈
++            if _sw:
+@@ -41944,0 +42012,2 @@ class MinimapRouteRecorder:
++                self._b_lock_anchor = (int(_tgt[0]), int(_tgt[1]))
++                self._lock_switch_n = 0

@@ -1,0 +1,63 @@
+diff --git a/combat_core.py b/combat_core.py
+index 06395aa8..c1fc0a69 100644
+--- a/combat_core.py
++++ b/combat_core.py
+@@ -279,10 +279,11 @@ class CombatCoreMixin:
+         #      =YOLO在背景上闪检假框), 候选全来自当贞检出——它不是锁"没有", 是锁了当贞假框;
+         #   ③故用户要的"消锁+消框+消怪池再锁"的等价实现=清锁(现成)+消池(池当贞自清, 无需动作)
+         #      +本过滤(选锁时把死点关联窗内的当贞候选排除掉——同贞把那只"消"给判锁看)。
+-        #   功能照旧: 判死/熔断清锁后记死怪坐标(_skip), 下一次新锁【排除】以它为中心、
++        #   功能照旧: 清锁后由战斗哨兵记账并发布(_sn_skip), 下一次新锁【排除】以死点为中心、
+         #   宽=面板关联窗(lock_tol唯一出口)的候选, 只压一次, 新锁一成立即销账。
+-        #   (熔断"锁点没怪框"、锁保持、窗内合并用的 lock_tol 与这段过滤各管各的。)
+-        _skip = getattr(self, '_drop_skip_pos', None)
++        #   ★[2026-11-23 用户拍板#63] 记账/销账唯一写方=dt_main._sn_loop 哨兵线程(20ms一拍,
++        #   看见锁从有到无当拍记账、从无到有当拍销账); 本文件【只读账不写账】, _sw 处手写销账同步退役。
++        _skip = getattr(self, '_sn_skip', None)   # 只读: 哨兵发布的账(x,y,记账ms,第几发)
+         if _skip is not None:
+             _swx, _swy = combat_logic.lock_tol()
+             _cand = [b for b in _cand
+@@ -573,9 +574,9 @@ class CombatCoreMixin:
+                 #     无条件执行(dt_main _release_all_attack_keys), 这里只做换怪侧收尾。
+                 if _dk == 'KILL':
+                     self._far_note_kill(now_ms)          # 打死→新一轮范围先回常规(巡游到停点仍无怪才放大)
+-                    # ★[2026-11-20用户·清怪池残留] 池已退场,remove_near删除;防"打死又锁同点"由_drop_skip_pos一次性跳过承担。
++                    # ★[2026-11-20用户·清怪池残留] 池已退场,remove_near删除;防"打死又锁同点"由哨兵账本(_sn_skip)一次性避让承担。
+                 elif _dk == 'PHANTOM':
+-                    # 空怪/假怪:换目标不回头(防重锁由_drop_skip_pos承担,池已退场不再remove_near)
++                    # 空怪/假怪:换目标不回头(防重锁由哨兵账本(_sn_skip)承担,池已退场不再remove_near)
+                     # ★[2026-11-20] 原 _ox2/_oy2=上一锁点(算完没人用)删除: 本块入场已不要求上一锁点。
+                     # ★★[2026-11-12 用户「拉黑没用他还在那里打一直打」「判死后重新锁怪还是锁到同一个」
+                     #   「这个空打的怪有没有入池」] 池是每轮检测无条件入池(monster_pipeline.py:164),
+@@ -662,13 +663,12 @@ class CombatCoreMixin:
+             # 其余情况一律不换锁: B 维持旧锁(钉死/脱检续锁/同侧延续) → 坐标照 B 的当帧值更新
+             if _sw:
+                 _new_target = True
+-                # ★[2026-11-22 用户定稿] 一次性避让在"真正发生新锁"的这一轮销账: 候选过滤已在
+-                #   上面按100PX执行完, 新锁一旦成立, 避让使命结束(只限下一次, 不拉黑不计时)。
+-                if getattr(self, '_drop_skip_pos', None) is not None:
+-                    self._drop_skip_pos = None
++                # ★[2026-11-22 用户定稿] 一次性避让在"真正发生新锁"的这一轮使命结束(只限下一次, 不拉黑不计时)。
++                # ★[2026-11-23 #63] 手写销账退役: 账本唯一写方=战斗哨兵(它看见锁从无到有当拍自销,
++                #   与本帧选锁先后无关), 本文件此处起只读账、不再动账。
+                 # ★[2026-11-19用户·锁怪异常检测] 打死/丢锁后第二次仍锁回原位置(容差内)→异常日志,
+-                #   抓"重锁原点死循环"。只读_last_kill_pos(drop时记),不干预决策。
+-                _lkp = getattr(self, '_last_kill_pos', None)
++                #   抓"重锁原点死循环"。只读哨兵发布的死点(_sn_kill_pos, 与避让账同源同刻), 不干预决策。
++                _lkp = getattr(self, '_sn_kill_pos', None)
+                 if _lkp is not None and _tgt is not None:
+                     _ttx, _tty = combat_logic.lock_tol()
+                     if abs(int(_tgt[0]) - int(_lkp[0])) <= _ttx and abs(int(_tgt[1]) - int(_lkp[1])) <= _tty:
+diff --git a/target_state.py b/target_state.py
+index cb99034d..f039605f 100644
+--- a/target_state.py
++++ b/target_state.py
+@@ -33,7 +33,7 @@
+ 【对外契约（用户2026-11-20定稿·11-21重大重定义补收势·11-22空打点退役修订）】dead() 出 1 = 攻击模块必须松手，出 10 次松 10 次，
+   不问有没有对象、不问按住还是点按；收势按【有没有锁着怪】分岔：
+   有锁=清框(锁一清框自然没了)+清锁(_b_lock_drop唯一出口)+清锁当贞检测线程记
+-  _drop_skip_pos 一次性跳过(现成机制；原"_empty_spot 位置标记"2026-11-22 用户拍板整套退役：
++  _sn_skip 一次性避让·战斗哨兵线程记账(2026-11-23 #63; 原"_drop_skip_pos"同语义; 原"_empty_spot 位置标记"2026-11-22 用户拍板整套退役：
+   钉屏幕坐标防不住漂移的假框、反会错防同坐标真怪)；没锁=纯松手。本模块自己不发键、不管移动、不判怪的真假。
+ 
+ 【单向数据流】

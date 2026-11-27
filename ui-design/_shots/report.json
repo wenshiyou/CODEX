@@ -1,0 +1,90 @@
+{
+  "src": "ui-design/index.html",
+  "url": "file:///E:/DeskTools_src/ui-design/index.html",
+  "outdir": "E:\\DeskTools_src\\ui-design\\_shots",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "desktop": {
+      "screenshot": "E:\\DeskTools_src\\ui-design\\_shots\\index_desktop.jpg",
+      "screenshotBytes": 48636,
+      "truncated": false,
+      "structure": {
+        "title": "DeskTools 控制面板 · Win10 设计稿",
+        "firstH1": "",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "fullpage": {
+          "w": 1440,
+          "h": 900
+        },
+        "counts": {
+          "section": 0,
+          "h1": 0,
+          "h2": 0,
+          "img": 0,
+          "canvas": 0,
+          "svg": 82,
+          "links": 0,
+          "buttons": 115
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "reportSource": "cdp"
+    }
+  },
+  "engine": "chrome_cli",
+  "chromiumExec": "C:\\Users\\wenwen/AppData/Local/ms-playwright\\chromium_headless_shell-1223\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "engineDegraded": true,
+  "engineDegradedReason": "playwright 未装",
+  "elapsedSec": 4.29,
+  "schemaVersion": 2,
+  "status": "pass",
+  "engineInfo": {
+    "name": "chrome_cli",
+    "degraded": true,
+    "degradedReasons": [
+      "playwright 未装"
+    ]
+  },
+  "input": {
+    "original": "ui-design/index.html",
+    "resolvedPath": "E:\\DeskTools_src\\ui-design\\index.html",
+    "baseUrl": "file:///E:/DeskTools_src/ui-design/index.html",
+    "protocol": "file",
+    "cwd": "E:\\DeskTools_src",
+    "mediaMode": {
+      "reducedMotion": true
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "desktop",
+        "path": "E:\\DeskTools_src\\ui-design\\_shots\\index_desktop.jpg",
+        "size": 48636,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "findings": [],
+  "prioritizedActions": [],
+  "reportPath": "E:\\DeskTools_src\\ui-design\\_shots\\report.json"
+}

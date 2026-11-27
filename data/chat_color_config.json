@@ -1,0 +1,51 @@
+{
+  "角色附近聊天": [],
+  "roi": [
+    247,
+    605,
+    792,
+    647
+  ],
+  "color_roi": [
+    698,
+    626,
+    777,
+    646
+  ],
+  "filter": [],
+  "my_name": "powerman0",
+  "bg_colors": {},
+  "send_enabled": false,
+  "send_test": true,
+  "reply_langs": {
+    "zh": true,
+    "en": true,
+    "tw": true
+  },
+  "chat_ocr_enabled": false,
+  "plr_x": 500,
+  "plr_y": 150,
+  "plr_alarm": false,
+  "player_dot_colors": [
+    [
+      221,
+      0,
+      0
+    ],
+    [
+      255,
+      0,
+      0
+    ]
+  ],
+  "role_dot_colors": [
+    [
+      255,
+      221,
+      68
+    ]
+  ],
+  "ai_url": "https://api.deepseek.com",
+  "ai_key": "DP1:AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA1z29yshEI0+Ai1pAjpP1tAAAAAAUAAAARABlAHMAawBUAG8AbwBsAHMAAAAQZgAAAAEAACAAAACX01fjuGH0c0q1TQ8R5HaR1L2uOO4r4Di5Y0Nx+/SfuwAAAAAOgAAAAAIAACAAAACASM2v4WvW4Q0RWzIpT+a6ByFr9Y6PQZ9hYKKLfJtxITAAAABqFH52e8BZXO1qjETDvdlEkFZt4hLfMMf9igMHBePZulH3jrRtHTtGxT9hUl6GS35AAAAAH5pIccEnkYkrxf1RQirDUUpi2MKbJDVyHdtXn4n4SblJtk03OxOmCgd7rZy3ZPBiaoBGh0QSozqkWkuv50Sgwg==",
+  "ai_prompt": "deepseek-v4-flash"
+}

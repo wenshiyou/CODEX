@@ -1,0 +1,19 @@
+{
+  "project_root": "C:\\DeskTools_src",
+  "source_files": [
+    "dt_main.py",
+    "roam_mod.py",
+    "roam.py",
+    "roam_legacy.py"
+  ],
+  "log_file": "debug.log",
+  "log_tail_lines": 20000,
+  "burst_window_sec": 2.0,
+  "burst_min_count": 3,
+  "llm": {
+    "base_url": "",
+    "api_key": "",
+    "model": "",
+    "timeout": 120
+  }
+}

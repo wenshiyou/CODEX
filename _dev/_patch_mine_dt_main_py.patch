@@ -1,0 +1,25 @@
+diff --git a/dt_main.py b/dt_main.py
+index cc502a35..8a83f73a 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -13486,8 +13514,19 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+         只读现成阶段变量, 不新算判定、不影响巡路与发键。"""
+         try:
+             if str(ph or "") != str(getattr(self, "_clear_phase_logged", None) or ""):
+-                self._clear_phase_logged = str(ph or "")
++                _prev_ph = str(getattr(self, "_clear_phase_logged", None) or "")
++                _cur_ph = str(ph or "")
++                self._clear_phase_logged = _cur_ph
+                 self._rlog("[巡游] 阶段=%s %s" % (ph or "无(待出发)", note), log='behavior')
++                # ★[2026-11-13 用户「你自己看下日志」] 同一句也进 debug.log: 行为面板与文件双写,
++                #   否则我只能在面板里看, debug.log 里读不到阶段 → 没法定位卡在哪一步。
++                _debug_log("[巡游] 阶段=%s %s" % (ph or "无(待出发)", note))
++                # ★★[2026-11-13 用户「状态栏加上 开始巡游 / 结束巡游」] 只在阶段从无到有、
++                #   从有到无那一刻各报一条, 阶段之间切换不重复报。
++                if _cur_ph and not _prev_ph:
++                    self._state_log("开始巡游")
++                elif not _cur_ph and _prev_ph:
++                    self._state_log("结束巡游")
+         except Exception:
+             pass
+ 

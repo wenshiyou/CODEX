@@ -1,0 +1,176 @@
+diff --git a/maple_route_ui.py b/maple_route_ui.py
+index b6e3ca5..4b8d86c 100644
+--- a/maple_route_ui.py
++++ b/maple_route_ui.py
+@@ -204,6 +204,9 @@ CHAT_OCR_LANG = ['ch_sim', 'en']  # OCR语言：简体中文+英文
+ # 频道分类判定：检测出来的颜色与录色距离<=此值才判该频道（用户2026-10-21"差不多才分类"；
+ # 实测消息红字检测色(170,44,88) vs 泡泡录色(130,21,83)=46，vs 第二名同频=148，60可分）
+ CHAT_COLOR_DIST = 60
++# 逐像素匹配命中数下限：行带内距某录色<=CHAT_COLOR_DIST的像素少于此数=噪声/误触，不分类
++# （用户2026-10-21 02:14定案"框内找不到录入值就不识别，找到就归类"；实测消息行命中几十~几百px）
++CHAT_COLOR_MIN_HITS = 3
+ # 聊天OCR门控（方案A，用户2026-10-21批准"门控回收"）：聊天ROI内变化像素占比>此值才跑OCR。
+ # 定标：实测空闲轮噪声≈0（聊天区静止，游戏动画都在ROI外）；单字消息抗锯齿halo约80-150px，
+ # 占当前ROI(735x24=17640px)的0.45-0.85%——旧估的1%会漏1-2字短消息，故取0.1%(≈18px)：
+@@ -13872,28 +13875,42 @@ class MinimapRouteRecorder:
+         return lmask
+ 
+     def _chat_classify_band(self, cframe, textpx, r1, r2, channel_map):
+-        """行带分类（用户2026-10-21：检测出来的颜色 vs 我录的颜色，差不多才分类）：
+-        取行带内文字像素的中位数色=检测出来的颜色，与各频道录色（两个槽都参与，
+-        用户2026-10-21确认"二个色一起对比"）按正确通道对算距离——配置按RGB存、帧是BGR，
+-        所以R对R/G对G/B对B（旧写法B/R对调，录的色匹配不上、杂点反而蒙对，已废）。
+-        返回(最近频道名, 距离)；无录色/无文字像素返回(None, None)。
+-        是否"差不多"由调用方按CHAT_COLOR_DIST判，本函数只负责找最近。"""
++        """行带分类（用户2026-10-21 02:14定案）：把录入色当样本，去行带内逐个像素找色，
++        有类似的就归入该类——不搞"先算一个检测色再比"（中位数会被抗锯齿晕染带偏，
++        实测消息行中位数距泡泡81>60全测不出，已废）。
++        做法：行带内每个文字像素 vs 各频道录色（两个槽都参与，用户确认"二个色一起对比"），
++        按正确通道对算距离（配置按RGB存、帧是BGR：R对R/G对G/B对B——旧写法B/R对调已废），
++        距<=CHAT_COLOR_DIST即算该频道命中一个像素（同一像素命中同频道多槽只计一次）。
++        命中数最多的频道且>=CHAT_COLOR_MIN_HITS才判该类；平局取最近像素距小者；
++        一个频道都不中→(None,None)不识别（调用方走过滤色逻辑：粉底行/无录色文字行不识字）。
++        返回(频道名, 命中px数)。"""
+         import numpy as np
+         px = cframe[r1:r2 + 1][textpx[r1:r2 + 1]]
+         if len(px) == 0:
+             return None, None
+-        med = np.median(px.astype(float), axis=0)  # BGR中位数
+-        best_ch, best_d = None, None
++        best_ch, best_hits, best_mind = None, 0, None
+         for clabel, ccolors in channel_map.items():
++            hitm = np.zeros(len(px), dtype=bool)
++            mind = None
+             for cc in ccolors or []:
+                 if not cc or len(cc) < 3:
+                     continue
+-                d = float(np.sqrt((med[2] - cc[0]) ** 2 +  # R对配置R
+-                                  (med[1] - cc[1]) ** 2 +  # G对配置G
+-                                  (med[0] - cc[2]) ** 2))  # B对配置B
+-                if best_d is None or d < best_d:
+-                    best_ch, best_d = clabel, d
+-        return best_ch, best_d
++                dd = np.sqrt((px[:, 2].astype(float) - cc[0]) ** 2 +  # R对配置R
++                             (px[:, 1].astype(float) - cc[1]) ** 2 +  # G对配置G
++                             (px[:, 0].astype(float) - cc[2]) ** 2)  # B对配置B
++                hitm |= (dd <= CHAT_COLOR_DIST)
++                dmin = float(dd.min())
++                if mind is None or dmin < mind:
++                    mind = dmin
++            hits = int(hitm.sum())
++            if hits <= 0:
++                continue
++            # 命中数多者胜；平局取最近像素距小者
++            if hits > best_hits or (hits == best_hits and (best_mind is None or mind < best_mind)):
++                best_ch, best_hits, best_mind = clabel, hits, mind
++        if best_ch is None or best_hits < CHAT_COLOR_MIN_HITS:
++            return None, None
++        return best_ch, best_hits
+ 
+     @staticmethod
+     def _chat_frame_change_ratio(cur, prev):
+@@ -13996,9 +14013,8 @@ class MinimapRouteRecorder:
+                                     cresults = []
+                                     # 过滤色mask：背景主色像素不当成识别行（先测色再测字，色滤掉字也不识别）
+                                     cfilter_mask = self._chat_filter_mask(cframe)
+-                                    # UI边框竖线排除：探针只检测原背景和文字，别把框和线检测进去（用户2026-10-21）
+-                                    # 不排除则边框色误命中频道配置→cresults永不为空→过滤色"背景行不识别"不生效
+-                                    ui_line = self._chat_ui_line_mask(cframe, cfilter_mask)
++                                    # 用户2026-10-21：去掉UI竖线检测，框内全部识别
++                                    ui_line = np.zeros_like(cfilter_mask, dtype=bool)
+                                     _nline = int(ui_line[0].sum())
+                                     if _nline != getattr(self, '_chat_line_cols', -1):
+                                         self._chat_line_cols = _nline
+@@ -14006,17 +14022,22 @@
+                                             _debug_log("[色框] 排除UI竖线%d/%d列(面板边框)，只检测原背景和文字" % (_nline, cw))
+                                         else:
+                                             _debug_log("[色框] UI竖线消失，恢复全列检测")
+-                                    # === 频道判定（用户2026-10-21：检测色比录色，差不多才分类）===
++                                    # === 频道判定（用户2026-10-21 02:14定案：录入色当样本，框内逐像素找色）===
+                                     # 旧写法=BGR帧vs RGB配置B/R对调着比+阈值120：录的色匹配不上、
+                                     # 抗锯齿杂点反而蒙进同频→标签全错（已废）。
+-                                    # 新写法：①文字像素=非过滤色且非UI竖线；②按行带聚合；
+-                                    # ③行带取中位数色=检测出来的颜色；④与各频道录色(两个槽都参与，
+-                                    # 用户确认"二个色一起对比")按正确通道对比距离，最近且<=CHAT_COLOR_DIST
+-                                    # 才判该频道；⑤无一接近→不分类（不识字不乱标；过滤色背景行交给下面过滤逻辑）
++                                    # 中位数法（01:05版）=行带取中位数色再比录色：晕染把中位数拉偏，
++                                    # 实测消息行距泡泡81>60→全测不出"当前:无"（已废）。
++                                    # 现写法：①文字像素=非过滤色且非UI竖线；②按行带聚合；
++                                    # ③行带内每个像素 vs 各频道录色（两个槽都参与，用户确认
++                                    # "二个色一起对比"）按正确通道对比距离，距<=CHAT_COLOR_DIST算命中；
++                                    # ④命中数最多的频道且>=CHAT_COLOR_MIN_HITS才判该类；
++                                    # ⑤无一命中→不分类（不识字不乱标；过滤色背景行交给下面过滤逻辑）
+                                     textpx = (~cfilter_mask) & ~ui_line
++                                    _tp = int(textpx.sum())
++                                    _debug_log('[色框] textpx=%d 过滤色=%.0f%% UI竖线=%d列' % (_tp, float(cfilter_mask.sum())/(ch*cw)*100, int(ui_line[0].sum())))
+                                         _rowcnt = textpx.sum(axis=1)
+                                         _in_band = False
+                                         _b1 = _b2 = 0
+                                         for _cy in range(ch):
+                                             if _rowcnt[_cy] >= 2 and not _in_band:
+                                                 _b1 = _cy
+@@ -14026,12 +14048,15 @@ class MinimapRouteRecorder:
+                                                 _b2 = _cy - 1
+                                                 _in_band = False
+                                                 if _b2 - _b1 >= 3:
+-                                                    _ch, _dist = self._chat_classify_band(cframe, textpx, _b1, _b2, channel_map)
+-                                                    if _ch is not None and _dist <= CHAT_COLOR_DIST:
++                                                    _band_cnt += 1
++                                                    _ch, _hits = self._chat_classify_band(cframe, textpx, _b1, _b2, channel_map)
++                                                    _debug_log('[色框] 行带(%d-%d) 分类=%s 命中=%d 下限=%d' % (_b1, _b2, _ch, _hits or -1, CHAT_COLOR_MIN_HITS))
++                                                    if _ch is not None and _hits >= CHAT_COLOR_MIN_HITS:
+                                                         cresults.append((_b1, _b2, _ch))
+                                         if _in_band and ch - 1 - _b1 >= 3:
+-                                            _ch, _dist = self._chat_classify_band(cframe, textpx, _b1, ch - 1, channel_map)
+-                                            if _ch is not None and _dist <= CHAT_COLOR_DIST:
++                                            _ch, _hits = self._chat_classify_band(cframe, textpx, _b1, ch - 1, channel_map)
++                                            _debug_log('[色框] 尾行带(%d-%d) 分类=%s 命中=%d 下限=%d' % (_b1, ch-1, _ch, _hits or -1, CHAT_COLOR_MIN_HITS))
++                                            if _ch is not None and _hits >= CHAT_COLOR_MIN_HITS:
+                                                 cresults.append((_b1, ch - 1, _ch))
+                                     # === 过滤色对接（用户2026-10-21：色框检测到过滤色=背景行，这一句不识别）===
+                                     # 行带级：检出的行带若92%以上都是过滤色（背景），是误命中噪声行，丢弃
+@@ -14576,6 +14601,9 @@
+                         elif ch == "系统":
+                             msg_color = (255, 165, 0)
+                             text_fill = (255, 165, 0)
++                        # 普通频道：整句黑色
++                        elif ch == "普通":
++                            text_fill = (0, 0, 0)
+                         break
+                 # 逐字符累加，超过框宽就折行
+                 cur = ""
+@@ -14599,7 +14627,9 @@
+                     # 第一行：频道名加彩色背景块+白字，内容默认黑字（泡泡为红字）
+                     prefix_w = draw.textlength(prefix, font=font_text)
+                     draw.rectangle([x1 + 6, ly - 1, x1 + 6 + prefix_w - 2, ly + line_h - 2], fill=color)
+-                    draw.text((x1 + 6, ly), prefix, fill=(255, 255, 255), font=font_text)
++                    # 普通频道：背景块上的字也改黑（其他频道白字）
++                    _pf_color = (0, 0, 0) if ch == "普通" else (255, 255, 255)
++                    draw.text((x1 + 6, ly), prefix, fill=_pf_color, font=font_text)
+                     content_text = text[len(prefix):]
+                     if content_text:
+                         draw.text((x1 + 6 + prefix_w, ly), content_text, fill=text_fill, font=font_text)
+@@ -14642,19 +14672,19 @@
+             for ch, slot_idx, bx, by, bw, bh in self._chat_color_boxes:
+                 _debug_log("[色框] %s第%d格 位置=(%d,%d) 大小=%dx%d" % (ch, slot_idx+1, bx, by, bw, bh))
+             self._chat_boxes_logged = True
+-        # === 检测结果：一行一检不是多行——直接提示当前颜色是什么、哪个分类 ===
++        # === 检测结果：实时显示当前颜色和分类 ===
+         if self._chat_color_results:
+-            _clabel = self._chat_color_results[0][2]  # 当前行的命中频道
++            _clabel = self._chat_color_results[0][2]
+             _cs = self._chat_colors.get(_clabel, [])
+             if _cs and _cs[0] and len(_cs[0]) >= 3:
+-                # 带配置色RGB，直接回答"当前颜色是什么"；分类=频道名
+                 _ctip = "当前:%s (%d,%d,%d)" % (_clabel, int(_cs[0][0]), int(_cs[0][1]), int(_cs[0][2]))
+             else:
+                 _ctip = "当前:%s" % _clabel
+             draw.text((cur_x + 2, below_y + 1), _ctip, fill=(80, 80, 180), font=font_text)
+         elif getattr(self, '_chat_filter_hit', False):
+-            # 过滤色命中（当前行是背景/过滤色）：本行不识别，结果行直接提示（用户2026-10-21要求的对接显示）
+             draw.text((cur_x + 2, below_y + 1), "当前:过滤色(背景)", fill=(150, 60, 160), font=font_text)
++        else:
++            draw.text((cur_x + 2, below_y + 1), "当前:无", fill=(150, 150, 150), font=font_text)
+         # 转回OpenCV
+         frame[:] = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+ 

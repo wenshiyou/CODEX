@@ -1,0 +1,11 @@
+{
+  "templates": [],
+  "count": 0,
+  "sim": 0.7,
+  "jump": {
+    "rj_l": 5,
+    "rj_r": 5,
+    "vl_l": 1,
+    "vl_r": 1
+  }
+}

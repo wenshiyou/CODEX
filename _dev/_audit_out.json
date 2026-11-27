@@ -1,0 +1,864 @@
+{
+ "counts": {
+  "methods": 973,
+  "old_ui_cmd_targets": 21,
+  "old_ui_cmd_targets_are_methods": 21,
+  "new_ui_referenced_attrs": 155,
+  "missing": 19
+ },
+ "missing": [
+  {
+   "method": "_add_empty_plan_to_map",
+   "def_line": 5967,
+   "old_ui_call_lines": [
+    6064
+   ]
+  },
+  {
+   "method": "_al_alive_capture",
+   "def_line": 40576,
+   "old_ui_call_lines": [
+    38581
+   ]
+  },
+  {
+   "method": "_al_alive_dlg_confirm",
+   "def_line": 40777,
+   "old_ui_call_lines": [
+    40739
+   ]
+  },
+  {
+   "method": "_al_close_account_manager",
+   "def_line": 38225,
+   "old_ui_call_lines": [
+    38213
+   ]
+  },
+  {
+   "method": "_al_open_recipe_manager",
+   "def_line": 40209,
+   "old_ui_call_lines": [
+    38573
+   ]
+  },
+  {
+   "method": "_al_rec_capture_now",
+   "def_line": 39433,
+   "old_ui_call_lines": [
+    38630
+   ]
+  },
+  {
+   "method": "_al_rec_close",
+   "def_line": 40512,
+   "old_ui_call_lines": [
+    38633
+   ]
+  },
+  {
+   "method": "_al_rec_on_box_button",
+   "def_line": 39144,
+   "old_ui_call_lines": [
+    38622
+   ]
+  },
+  {
+   "method": "_al_rec_save",
+   "def_line": 40344,
+   "old_ui_call_lines": [
+    38632
+   ]
+  },
+  {
+   "method": "_al_recipe_export_dialog",
+   "def_line": 40189,
+   "old_ui_call_lines": [
+    38578
+   ]
+  },
+  {
+   "method": "_al_recipe_import_dialog",
+   "def_line": 40161,
+   "old_ui_call_lines": [
+    38576
+   ]
+  },
+  {
+   "method": "_anchor_score_check",
+   "def_line": 7309,
+   "old_ui_call_lines": [
+    7863
+   ]
+  },
+  {
+   "method": "_capture_role_anchor",
+   "def_line": 6578,
+   "old_ui_call_lines": [
+    7846,
+    7848
+   ]
+  },
+  {
+   "method": "_close_ignore_win",
+   "def_line": 5890,
+   "old_ui_call_lines": [
+    5888
+   ]
+  },
+  {
+   "method": "_close_window",
+   "def_line": 8611,
+   "old_ui_call_lines": [
+    5942,
+    6017,
+    8608
+   ]
+  },
+  {
+   "method": "_export_plan_dialog",
+   "def_line": 6161,
+   "old_ui_call_lines": [
+    6015
+   ]
+  },
+  {
+   "method": "_import_plan_menu",
+   "def_line": 5327,
+   "old_ui_call_lines": [
+    6016
+   ]
+  },
+  {
+   "method": "_learn_item_toggle",
+   "def_line": 29266,
+   "old_ui_call_lines": [
+    29083
+   ]
+  },
+  {
+   "method": "_show_new_map_input",
+   "def_line": 5898,
+   "old_ui_call_lines": [
+    6014
+   ]
+  }
+ ],
+ "new_refs": {
+  "_add_log": [
+   "ui_common.py",
+   "ui_pages\\chat.py",
+   "ui_pages\\feature.py",
+   "ui_pages\\home.py"
+  ],
+  "_af_open_manage": [
+   "ui_pages\\home.py"
+  ],
+  "_af_play_selected": [
+   "ui_pages\\home.py"
+  ],
+  "_af_sel": [
+   "ui_pages\\home.py"
+  ],
+  "_af_store": [
+   "ui_pages\\home.py"
+  ],
+  "_af_toast": [
+   "ui_pages\\chat.py",
+   "ui_pages\\home.py"
+  ],
+  "_al_accounts": [
+   "ui_pages\\home.py"
+  ],
+  "_al_cfg": [
+   "ui_pages\\home.py"
+  ],
+  "_al_encrypt_pwd": [
+   "ui_pages\\home.py"
+  ],
+  "_al_open_rec_req": [
+   "ui_pages\\home.py"
+  ],
+  "_al_pick_game_req": [
+   "ui_pages\\home.py"
+  ],
+  "_al_save_accounts": [
+   "ui_pages\\home.py"
+  ],
+  "_al_save_config": [
+   "ui_pages\\home.py"
+  ],
+  "_ask_export_dir": [
+   "ui_common.py"
+  ],
+  "_auto_potion_enabled": [
+   "ui_pages\\potion.py"
+  ],
+  "_bound_hit_line": [
+   "ui_pages\\home.py"
+  ],
+  "_capture_map": [
+   "ui_common.py"
+  ],
+  "_capture_monster_feature": [
+   "ui_pages\\feature.py"
+  ],
+  "_chat_ai_prompt": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_ai_reply_checked": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_ai_url": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_all_messages": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_colors": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_history": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_kw_cfg": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_my_name": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_ocr_toggle_req": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_reply_langs": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_send_test": [
+   "ui_pages\\chat.py"
+  ],
+  "_chat_start_pick_color": [
+   "ui_pages\\chat.py"
+  ],
+  "_clamp_ladder_jump_cfg": [
+   "ui_pages\\home.py"
+  ],
+  "_clear_monster_features": [
+   "ui_pages\\feature.py"
+  ],
+  "_create_plan": [
+   "ui_common.py"
+  ],
+  "_dedup_monster_templates": [
+   "ui_pages\\feature.py"
+  ],
+  "_delete_map": [
+   "ui_common.py"
+  ],
+  "_delete_monster_template": [
+   "ui_pages\\feature.py"
+  ],
+  "_delete_plan": [
+   "ui_common.py"
+  ],
+  "_delete_vital_template": [
+   "ui_pages\\feature.py"
+  ],
+  "_detect_minimap": [
+   "ui_pages\\home.py"
+  ],
+  "_dmg_templates": [
+   "ui_pages\\feature.py"
+  ],
+  "_f4_x_answer": [
+   "dt_ui_pyqt.py"
+  ],
+  "_f4_x_ask": [
+   "dt_ui_pyqt.py"
+  ],
+  "_field_values": [
+   "ui_common.py",
+   "ui_pages\\fight.py"
+  ],
+  "_find_map": [
+   "ui_common.py"
+  ],
+  "_flash_hint": [
+   "ui_pages\\feature.py",
+   "ui_pages\\home.py",
+   "ui_pages\\potion.py"
+  ],
+  "_focused_field": [
+   "ui_pages\\potion.py"
+  ],
+  "_get_bound_lines": [
+   "ui_common.py"
+  ],
+  "_get_fight_config": [
+   "ui_pages\\fight.py"
+  ],
+  "_handle_dropdown_item": [
+   "ui_pages\\home.py"
+  ],
+  "_handle_hotkey": [
+   "ui_pages\\home.py"
+  ],
+  "_hpbar_templates": [
+   "ui_pages\\feature.py"
+  ],
+  "_import_plan_file": [
+   "ui_common.py"
+  ],
+  "_import_plan_folder": [
+   "ui_common.py"
+  ],
+  "_key_inject_mode": [
+   "ui_pages\\potion.py"
+  ],
+  "_ladder_jump_cfg": [
+   "ui_pages\\home.py"
+  ],
+  "_last_input_change": [
+   "ui_pages\\potion.py"
+  ],
+  "_learn_toggle": [
+   "ui_common.py"
+  ],
+  "_lie_alarm_clear_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_enabled": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_pick_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_poly_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_rm_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_save": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_shot_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_lie_alarm_snd_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_logs": [
+   "dt_ui_pyqt.py"
+  ],
+  "_lp_mode_req": [
+   "ui_pages\\lie.py"
+  ],
+  "_map_display_ui": [
+   "ui_common.py"
+  ],
+  "_mon_off_x": [
+   "ui_pages\\feature.py"
+  ],
+  "_mon_off_y": [
+   "ui_pages\\feature.py"
+  ],
+  "_monster_feature_matches": [
+   "ui_pages\\feature.py"
+  ],
+  "_monster_quick_add": [
+   "ui_pages\\feature.py"
+  ],
+  "_monster_templates": [
+   "ui_pages\\feature.py"
+  ],
+  "_monsters": [
+   "ui_pages\\feature.py"
+  ],
+  "_no_cv_hint_win": [
+   "dt_ui_pyqt.py"
+  ],
+  "_num_field_replace": [
+   "ui_pages\\potion.py"
+  ],
+  "_open_monster_feature_window": [
+   "ui_pages\\feature.py"
+  ],
+  "_open_perf_dialog": [
+   "dt_ui_pyqt.py"
+  ],
+  "_panel_restore_req": [
+   "dt_ui_pyqt.py"
+  ],
+  "_plan_collapsed": [
+   "ui_common.py"
+  ],
+  "_pop_platform": [
+   "ui_pages\\home.py"
+  ],
+  "_prev_key_states": [
+   "ui_pages\\potion.py"
+  ],
+  "_prev_num_states": [
+   "ui_pages\\potion.py"
+  ],
+  "_qt_overlay": [
+   "dt_ui_pyqt.py"
+  ],
+  "_qt_sel": [
+   "dt_ui_pyqt.py",
+   "ui_common.py"
+  ],
+  "_quick_add_save_req": [
+   "ui_pages\\feature.py"
+  ],
+  "_rec": [
+   "ui_pages\\home.py"
+  ],
+  "_relocate_now": [
+   "ui_pages\\home.py"
+  ],
+  "_rename_map": [
+   "ui_common.py"
+  ],
+  "_rename_plan": [
+   "ui_common.py"
+  ],
+  "_rest_enabled": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_fight_elapsed": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_fight_platform_id": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_goto_request": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_goto_result": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_goto_sent_at": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_phase": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_phase_start": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_rest_platform_id": [
+   "ui_pages\\fight.py"
+  ],
+  "_rest_save_cfg": [
+   "ui_pages\\fight.py"
+  ],
+  "_restore_qt_panel": [
+   "ui_pages\\chat.py"
+  ],
+  "_rlog": [
+   "ui_pages\\home.py"
+  ],
+  "_role_char_dir": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_delete_character": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_has_anchor": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_new_character": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_pick_blocklist_region": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_rec": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_remove_anchor": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_rename_character": [
+   "ui_pages\\feature.py"
+  ],
+  "_role_select_character": [
+   "ui_pages\\feature.py"
+  ],
+  "_save_chat_colors": [
+   "ui_pages\\chat.py"
+  ],
+  "_save_input_config": [
+   "ui_pages\\fight.py",
+   "ui_pages\\potion.py"
+  ],
+  "_save_ladder_templates": [
+   "ui_pages\\home.py"
+  ],
+  "_save_match_sim": [
+   "ui_pages\\feature.py"
+  ],
+  "_save_minimap_tri_templates": [
+   "ui_common.py"
+  ],
+  "_save_mon_off": [
+   "ui_pages\\feature.py"
+  ],
+  "_save_monster_meta": [
+   "ui_pages\\feature.py"
+  ],
+  "_save_role_recognize": [
+   "ui_pages\\feature.py"
+  ],
+  "_save_to_route": [
+   "ui_common.py"
+  ],
+  "_save_vital_templates": [
+   "ui_pages\\feature.py"
+  ],
+  "_select_yolo_model": [
+   "ui_pages\\feature.py"
+  ],
+  "_selected_platforms": [
+   "ui_common.py"
+  ],
+  "_set_perf_level": [
+   "ui_common.py"
+  ],
+  "_set_plan_selected": [
+   "ui_common.py"
+  ],
+  "_start_random": [
+   "dt_ui_pyqt.py"
+  ],
+  "_stop_alert": [
+   "ui_pages\\lie.py"
+  ],
+  "_stop_random": [
+   "dt_ui_pyqt.py"
+  ],
+  "_switch_route": [
+   "ui_common.py"
+  ],
+  "_tri_cap_req": [
+   "ui_common.py"
+  ],
+  "_tri_capture": [
+   "ui_common.py"
+  ],
+  "_tri_default_img": [
+   "ui_common.py"
+  ],
+  "_tri_get_slot": [
+   "ui_common.py"
+  ],
+  "_tri_set_slot": [
+   "ui_common.py"
+  ],
+  "_tri_sync_offsets_from_fields": [
+   "ui_common.py"
+  ],
+  "_ui_map_frame": [
+   "ui_pages\\home.py"
+  ],
+  "_vital_decode_items": [
+   "ui_pages\\feature.py"
+  ],
+  "_vital_export_items": [
+   "ui_pages\\feature.py"
+  ],
+  "_vital_list": [
+   "ui_pages\\feature.py"
+  ],
+  "_vital_tpl_sim": [
+   "ui_pages\\feature.py"
+  ],
+  "addStretch": [
+   "ui_pages\\chat.py",
+   "ui_pages\\feature.py"
+  ],
+  "addWidget": [
+   "ui_pages\\chat.py",
+   "ui_pages\\feature.py",
+   "ui_pages\\fight.py",
+   "ui_pages\\potion.py"
+  ],
+  "adjusted": [
+   "ui_common.py"
+  ],
+  "bottom": [
+   "ui_common.py"
+  ],
+  "get": [
+   "ui_common.py"
+  ],
+  "height": [
+   "ui_common.py"
+  ],
+  "left": [
+   "ui_common.py"
+  ],
+  "render": [
+   "dt_ui_pyqt.py",
+   "ui_common.py"
+  ],
+  "right": [
+   "ui_common.py"
+  ],
+  "run": [
+   "dt_ui_pyqt.py"
+  ],
+  "setSpacing": [
+   "ui_pages\\fight.py"
+  ],
+  "tick": [
+   "ui_pages\\home.py"
+  ],
+  "top": [
+   "ui_common.py"
+  ],
+  "width": [
+   "ui_common.py"
+  ],
+  "xxx": [
+   "dt_ui_pyqt.py"
+  ]
+ },
+ "tk_button_texts": [
+  "选择导入方式",
+  "按文件夹全部导入",
+  "按单文件导入",
+  "取消",
+  "是",
+  "否",
+  "确定",
+  "哨兵报警",
+  "确认",
+  "忽略",
+  "忽略管理",
+  "上传",
+  "已忽略的异常(双击选中一条,再点确认删除)",
+  "清空全部",
+  "确认删除",
+  "取消",
+  "请输入当前地图名",
+  "保存",
+  "取消",
+  "新建地图",
+  "导出方案",
+  "导入方案",
+  "关闭",
+  "+",
+  "还没有方案，先保存一个再导出",
+  "勾选要导出的方案（没勾的不导出）",
+  "%s / %s  (方案%d)",
+  "确定导出",
+  "取消",
+  "未采",
+  "已采(待测)",
+  "%.2f %s",
+  "角色识别（小锚点多冗余 · 局部半径跟踪）",
+  "当前角色",
+  "新建",
+  "改名",
+  "删除",
+  "基点采集",
+  "图标采集",
+  "测",
+  "白框跟踪参数（融合预测·光点影子版）",
+  "【%s】",
+  "跟手帧率",
+  "走路/上梯时生效,静止自动省电",
+  "✓已保存:%s(重启保持)",
+  "采集",
+  "移除",
+  "已采 %dx%d",
+  "--%",
+  "试%d%%",
+  "--%",
+  "%d%%",
+  "（暂无·点左侧在游戏画面框选要屏蔽的区域）",
+  "#%d  x%d y%d %d×%d",
+  "删除",
+  "在画面框选添加",
+  "清空全部",
+  "对怪物也生效",
+  "对血条/伤害数字也生效",
+  "保存并关闭",
+  "怪物特征列表（每个特征独立偏移到怪物中心）",
+  "暂无怪物特征，点击右边按钮添加",
+  "左",
+  "#%d",
+  "X:",
+  "Y:",
+  "%dx%d",
+  "删",
+  "  暂无，点右侧按钮添加",
+  "%s#%d",
+  "%dx%d",
+  "删",
+  "添加向左特征",
+  "添加向右特征",
+  "添加怪物血条",
+  "添加伤害数字",
+  "全部删除",
+  "相似度",
+  "0.7默认，识别不到可调0.6",
+  "血伤相似",
+  "0.8默认，血条/伤害通用",
+  "保存并关闭",
+  "上梯起跳定位(小地图单位)",
+  "跑跳",
+  "直跳",
+  "列: 左 / 右",
+  "保存并关闭",
+  "双击地图名删地图，双击方案删方案",
+  "关闭",
+  "怪物特征",
+  "OK",
+  "Cancel",
+  "OK",
+  "Cancel",
+  "关键词（包含这个词就回复）：",
+  "回复内容：",
+  "保存",
+  "瞬移学习成功",
+  "学习",
+  "学习",
+  "(自动)",
+  " 取样结果 ",
+  "保存",
+  "保存",
+  "取样已保存",
+  "%s学习失败\\n原因：%s",
+  "账号管理（最多保存%d个账号，密码不明文显示）",
+  "（暂无账号，请在下方新增）",
+  "******",
+  "设为当前",
+  "修改",
+  "复制",
+  "删除",
+  "账号:",
+  "密码:",
+  "新增保存",
+  "关闭",
+  "方案:",
+  "方案管理",
+  "导入",
+  "导出",
+  "重登检测录制",
+  "存活点:未设置",
+  "存活点:已设置(%dx%d)",
+  "等待:",
+  "ms",
+  "操作说明",
+  "加框/动作",
+  "步骤/保存",
+  "刷新",
+  "保存",
+  "关闭",
+  "步骤列表",
+  "第 %d 步 / 共 %d 步%s",
+  "第 %d 步 / 共 %d 步%s",
+  "第 %d 步 / 共 %d 步%s",
+  "特征框%d",
+  "点击%d",
+  "等待框%d",
+  "角色%d",
+  "已删除第 %d 步",
+  "画面已清空；可重新录框，或点左侧步骤查看其它步",
+  "共 %d / %d 套",
+  "存活点:已设置",
+  "存活点:已设置(%dx%d)",
+  "确认保存",
+  "取消",
+  "游戏正常运行特征点检测不到了",
+  "疑是需要重启，10 秒后进入重登机制",
+  "10",
+  "确认（不重登，停止脚本）",
+  "OK",
+  "Cancel",
+  "确定",
+  "取消",
+  "改名",
+  "删除",
+  "上移",
+  "下移",
+  "关闭",
+  "确定",
+  "取消",
+  "● 开始录制",
+  "bot 正在跑，先回主页点停止再录",
+  "■ 结束录制",
+  "正在把游戏窗口激活到前台…"
+ ],
+ "old_cmd_all": {
+  "_add_empty_plan_to_map": [
+   6064
+  ],
+  "_al_alive_capture": [
+   38581
+  ],
+  "_al_alive_dlg_confirm": [
+   40739
+  ],
+  "_al_close_account_manager": [
+   38213
+  ],
+  "_al_open_recipe_manager": [
+   38573
+  ],
+  "_al_rec_capture_now": [
+   38630
+  ],
+  "_al_rec_close": [
+   38633
+  ],
+  "_al_rec_on_box_button": [
+   38622
+  ],
+  "_al_rec_save": [
+   38632
+  ],
+  "_al_recipe_export_dialog": [
+   38578
+  ],
+  "_al_recipe_import_dialog": [
+   38576
+  ],
+  "_anchor_score_check": [
+   7863
+  ],
+  "_capture_role_anchor": [
+   7846,
+   7848
+  ],
+  "_close_ignore_win": [
+   5888
+  ],
+  "_close_window": [
+   5942,
+   6017,
+   8608
+  ],
+  "_export_plan_dialog": [
+   6015
+  ],
+  "_import_plan_menu": [
+   6016
+  ],
+  "_learn_item_toggle": [
+   29083
+  ],
+  "_learn_toggle": [
+   29019
+  ],
+  "_role_pick_blocklist_region": [
+   8161
+  ],
+  "_show_new_map_input": [
+   6014
+  ]
+ }
+}

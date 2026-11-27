@@ -1,0 +1,164 @@
+diff --git a/dt_main.py b/dt_main.py
+index 9836de4a..3501d515 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -9915,12 +9915,21 @@ class MinimapRouteRecorder:
+         self._inplace_gi = 0
+         _mmp = getattr(self, "_player_map_pos", None)
+         self._inplace_anchor_map = (float(_mmp[0]), float(_mmp[1])) if (_mmp and _mmp[1] is not None) else None
+         _sp = getattr(self, "_player_screen_pos", None)
+         self._inplace_anchor_scr = (float(_sp[0]), float(_sp[1])) if (_sp and _sp[0] is not None) else None
+         self._inplace_blog_was = bool(getattr(self, "_b_lock_enabled", False))
++        # ★★[2026-11-11 用户「看下哪些断了的,重新续上」]运行层【显式】起,不再靠主循环 54080 隐式补:
++        #   原来只置 _running=True,靠主循环 `if self._running: _start_runtime_detection()` 兜底;
++        #   主循环怪表同步整段被 _screen_locked 罩住,画面没锁定时 self._monsters 不刷新=识别"看着在跑其实没数"。
++        #   ★位置必须在读 _inplace_blog_was【之后】、关B锁【之前】:该函数内部有 _b_lock_enabled=True(F10复位),
++        #   放前面会把"进独占前的原状态"记成True,退出时恢复错。幂等,主循环再调一次无副作用。
++        try:
++            self._start_runtime_detection()
++        except Exception:
++            pass
+         try:    # 关B锁怪决策(检测照跑)——照捡物 _pickup_enter 的现成做法
+             self._set_b_lock_enabled(False, "原地打怪·独占")
+         except Exception:
+             pass
+         self._inplace_fall_was = bool(getattr(self, "_aux_enable_fall", True))
+         self._aux_enable_fall = False    # 独占期间关被动掉台归位(防两家抢);掉台回归由本功能按组台发goto
+@@ -39580,12 +39589,16 @@ class MinimapRouteRecorder:
+         self._combat_decision_packet = None; self._combat_exec_feedback = None
+         self._set_b_lock_enabled(True, '到顶/新平台重锁')   # 建锁上梯关了B锁,到顶开回、新层热表重锁
+         self._clear_locked_ladder('登顶/到新平台')   # 锁定梯到此自然终点,解绑回主线重锁本层怪(用户2026-09-11:到顶就开主线自由发挥)
+         self._combat_target_attacked = False
+         self._combat_first_strike_time = 0
+         self._combat_had_target = False
++        try:
++            self._role_dir.abort_turn()   # 用户「换目标重置计数」: 旧目标的转身失败次数不得带进新目标
++        except Exception:
++            pass
+         # 【用户2026-09-19】识别线程在爬梯硬态也全程不停(硬冻只清锁定、不清怪表),到顶时self._monsters已是新层热表,
+         # 不再清空怪表/血条、不再强制等整轮重扫(旧逻辑清表→空站等YOLO=到顶发呆数秒的根因)。
+         # 用户2026-09-23:到顶/落地立刻开锁重锁,不等任何保护窗(B锁上方15554已开)。
+         _debug_log("[跨层] 到达新平台(来源=%s):清旧锁定+寻怪范围立刻重扫重锁" % (source or '?'))
+         self._rlog("到达新平台(%s):清旧锁定+寻怪范围重扫重锁" % (source or '?'), log='behavior')
+         return True
+@@ -42357,14 +42370,13 @@ class MinimapRouteRecorder:
+         """【2026-11-11 用户定稿·转向只认角色方向模块】
+         判定全部由 role_direction.should_turn 给，这里只执行：
+           'ok'   → 直接出手（不碰方向键）
+           'turn'(攻击中·强制) → 松攻击键 + 松左右方向键 → 按住目标方向，本帧不出手；
+                                 脸对上当帧成功 → 松转身键、当帧可出手
+           'turn'(soft·非攻击) → 同样松键按住，但不重试、不停脚本，超时放手
+-          'wait' → 没脸没键（背对/梯子上）或冷却中：不出手、不转身，等
+-          'stop' → 三次转向失败：异常红字 + 停止脚本
++          'wait' → 没脸没键（背对/梯子上）、冷却中、或转身次数用尽：不出手、不转身，等（永不停运行）
+         返回True=本帧不出手；False=可直接出手。"""
+         if now < getattr(self, '_post_turn_hold_until', 0):
+             return True
+         if now < getattr(self, '_post_strike_hold_until', 0):
+             return False
+         self._role_dir.set_target(t_cx, px)
+@@ -42372,23 +42384,12 @@ class MinimapRouteRecorder:
+         if _st == 'ok':
+             _vk0 = getattr(self, '_turn_key_vk', 0)
+             if _vk0:
+                 self._send_win_key(_vk0, keyup=True)      # 转成功:松转身键
+                 self._turn_key_vk = 0
+             return False
+-        if _st == 'stop':
+-            try:
+-                self._rlog("[异常] 转向3次失败(左右均未成功) 脚本已停止", LOG_RED, log='exception')
+-            except Exception:
+-                pass
+-            _debug_log("[面向] 转向3次失败 → 停止脚本")
+-            try:
+-                self._stop_random()
+-            except Exception:
+-                pass
+-            return True
+         if _st == 'wait':
+             return True
+         _vk = self._role_dir.vk_of(_need)
+         if not _vk:
+             return True
+         if getattr(self, '_turn_key_vk', 0) != _vk:
+@@ -43554,12 +43555,65 @@ class MinimapRouteRecorder:
+     def _dt_rng(self):
+         try:
+             return max(30, int((self._get_fight_config() or {}).get("atk1_distance", 70) or 70))
+         except Exception:
+             return 70
+ 
++    def _roam_shadow_tick(self, now):
++        """★[2026-11-11 用户「归位直接被巡路取代」]巡路内核【影子模式】: 只算规划、不发任何键。
++
++        目的: 接线前先用真机日志验证「点级绿线图算出的路」和现有打怪走位是否一致/更好。
++        口径: 人=光点 _player_map_pos; 怪=_b_lock 屏幕坐标 → _get_monster_map_pos_verified 映射;
++              图=当前方案 route_%03d_platforms/ladders; 跳跃容差=_gap_jump_map_d()(面板跳跃值÷k)。
++        开销: 1000ms 一次, 单次规划 ~0.3ms(77节点实测); 键权仍 100% 在 _combat_tick, 本方法不 press/release。
++        """
++        try:
++            if now - float(getattr(self, "_roam_shadow_t", 0) or 0) < 1000:
++                return
++            self._roam_shadow_t = now
++            import roam as _rm
++            pm = getattr(self, "_player_map_pos", None)
++            lock = getattr(self, "_b_lock", None)
++            if not pm or not lock:
++                return
++            eng = getattr(self, "_roam_engine", None)
++            if eng is None:
++                _pf, _ld = route_files(int(getattr(self, "current_route", 1) or 1))
++                if not (os.path.exists(_pf) and os.path.exists(_ld)):
++                    return
++                _lines = _rm.load_lines(_pf)
++                if not _lines:
++                    return
++                eng = _rm.Roam(_lines, _rm.load_ladders(_ld), self._gap_jump_map_d())
++                self._roam_engine = eng
++                _debug_log("[巡路影子] 绿线图建好了：%d 个落脚点、%d 条连线；一步最远能跳 %.1f 像素(面板%d游戏px)"
++                           % (len(eng.nodes), sum(len(v) for v in eng.adj.values()),
++                              eng.jump_d, self._gap_jump_map_d()))
++            _gp = self._get_monster_map_pos_verified(lock[0], lock[1])
++            if not _gp:
++                return
++            plan = eng.plan((float(pm[0]), float(pm[1])), (float(_gp[0]), float(_gp[1])))
++            _cnt = {}
++            for _a in plan.acts[1:]:
++                _cnt[_a] = _cnt.get(_a, 0) + 1
++            _WORD = {_rm.ACT_WALK: "直走", _rm.ACT_JUMP: "跳",
++                     _rm.ACT_LADDER: "上梯", _rm.ACT_DESCEND: "下跳"}
++            _seg = "、".join("%s%d段" % (_WORD.get(k, k), v) for k, v in sorted(_cnt.items())) or "没有"
++            if plan.pts:
++                self._rlog_throttle('roam_shadow',
++                                    "[巡路影子] 人在(%.0f,%.0f)、怪在(%.0f,%.0f)：有路，共 %d 个落脚点，总代价 %.0f；%s；第一步：%s"
++                                    % (pm[0], pm[1], _gp[0], _gp[1], len(plan.pts), plan.cost,
++                                       _seg, _WORD.get(plan.action_at(1), plan.action_at(1))),
++                                    1200, log='behavior')
++            else:
++                self._rlog_throttle('roam_shadow',
++                                    "[巡路影子] 人在(%.0f,%.0f)、怪在(%.0f,%.0f)：找不到路。原因：%s"
++                                    % (pm[0], pm[1], _gp[0], _gp[1], plan.reason), 1200, log='behavior')
++        except Exception as _e:
++            _debug_log("[巡路影子] 异常: %r" % (_e,))
++
+     def _combat_tick(self):
+         """人性化战斗：反应延迟→转身→走位→攻击，群攻3只起，带随机容错"""
+         now = time.time() * 1000
+         # ★★[2026-11-07 用户「角色方向独立线程,别的只引用结果」]
+         #   模块线程懒启动 + 每帧喂两样原始数据:按键方向、是否攻击中。
+         #   记忆由模块自己维护(脸有效→记忆=脸;键被采纳→记忆=键),这里不再喂旧记忆。
+@@ -44191,12 +44245,14 @@ class MinimapRouteRecorder:
+                 self._transit_step()
+                 return
+             # state=cast:近身站定怪先打(移动中游戏发不出技能,先物理松开左右键站定);打完下帧B若无cast自然回此分支继续去梯
+             self._key_up(VK_LEFT)
+             self._key_up(VK_RIGHT)
+         # 非transit平地:移动权在战斗手里,继续 cast/pursue(打/追) 或 cross(首次启动跨层),互不重叠
++        # ★[2026-11-11 P2影子] 巡路内核每 1s 算一次「人到锁怪」的点级路径并上屏;不发键,键权还在下面。
++        self._roam_shadow_tick(now)
+ 
+         if _dl['state'] in ('cast', 'pursue', 'slope') and _dl['target']:
+             # 有同平台怪:锁谁/判死/换锁全由B决策包定,这里只进入打/追执行(target已在上面解出)
+             self._combat_active = True
+             # ★[2026-11-04] 每次动作都带解释(方位+原因)
+             if _dl['state'] == 'cast':

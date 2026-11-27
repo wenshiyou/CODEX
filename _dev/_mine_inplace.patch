@@ -1,0 +1,141 @@
+diff --git a/dt_main.py b/dt_main.py
+index dd7e3d8b..0197a28d 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -10612,6 +10635,11 @@ class MinimapRouteRecorder:
+             self._inplace_mv = None
+             _debug_log("[原地打怪] 挪动后退失败: %r" % (_e,))
+             return
++        try:
++            self._add_log("原地打怪：%s，向%s后退%dms，停后再原路回到原位"
++                          % (_why_tag or "小范围移动", "左" if _dir < 0 else "右", _dur))
++        except Exception:
++            pass
+         _debug_log("[原地打怪] %s: 向%s按%dms→停→原路跟回" % (
+             _why_tag, "左" if _dir < 0 else "右", _dur))
+ 
+@@ -10671,6 +10699,11 @@ class MinimapRouteRecorder:
+             _mv["phase"] = "pause"
+             _mv["pause_s"] = random.uniform(*INPLACE_MV_PAUSE_S)
+             _mv["next_t"] = now + _mv["pause_s"]
++            try:
++                self._add_log("原地打怪：后退%dms已完成并松键，停%.0fms后再原路回位"
++                              % (int(_mv["dur"]), _mv["pause_s"] * 1000.0))
++            except Exception:
++                pass
+             _debug_log("[原地打怪] 后退%dms已完成并松键→停%.0fms再原路回位"
+                        % (int(_mv["dur"]), _mv["pause_s"] * 1000.0))
+             return
+@@ -10722,6 +10755,12 @@ class MinimapRouteRecorder:
+         self._inplace_last_mv_t = now
+         # ★[16:2x用户定稿]动了就重新计时(统一入口:重排80~92s + 解除无伤计时)
+         self._inplace_rearm_after_move(now, "挪动循环完成(%s)" % (_mv.get("why") or "?"))
++        try:
++            self._add_log("原地打怪：%s，已回到原位恢复出手"
++                          % ("走过头已停" if _overshoot
++                             else ("光点已对齐" if _aligned else "回程超时收工")))
++        except Exception:
++            pass
+         _debug_log("[原地打怪] 挪动循环完成(%s),恢复出手"
+                    % ("走过头已停" if _overshoot
+                       else ("光点已对齐" if _aligned else "超时强制收工")))
+@@ -11181,6 +11220,11 @@ class MinimapRouteRecorder:
+         self._inplace_next_pick_t = time.time() + self._inplace_rand_span("pickup")
+         self._inplace_rearm_after_move(time.time(), "定点捡物收工(%s)" % why,
+                                        push_move=False)   # 第4项:不推后挪动排期
++        try:
++            self._add_log("原地打怪：捡物完成，已回到起点（%s）；全松/端点拉回已开，下个捡物窗%.0f秒后"
++                          % (why, self._inplace_next_pick_t - time.time()))
++        except Exception:
++            pass
+         _debug_log("[原地打怪·捡物] 收工(%s):已全松/已跳/端点拉回已开/下窗%.0f秒后"
+                    % (why, self._inplace_next_pick_t - time.time()))
+ 
+@@ -11201,14 +11245,17 @@ class MinimapRouteRecorder:
+             _xmin, _xmax = float(_st["x_min"]), float(_st["x_max"])
+             _phase = _st.get("phase")
+             if _phase == "go":
+-                # ★★[22:4x 用户「要到台子前方的边界，不是离人物站的这一边的边界」
+-                #   「人物要向台子最远的地方的那个边界，再回来 往返」]
+-                #   去程目标 = 人物台【朝打怪台方向最远的那个端点】,留在台内 0.5px 不越出。
+-                #   旧口径越出台子 1px,把人带到台下(Y 63→67),收工同一秒就被判掉台。
+-                _target = _xmin + 0.5 if _dir < 0 else _xmax - 0.5
++                # ★★[23:4x 用户「没有走到头」]目标 = 【打怪台】朝行进方向最远的端点，
++                #   由 _inplace_start_pickup 算好存进来；不再是人物台自己的近端。
++                _target = float(_st.get("target_x", (_xmin + 0.5) if _dir < 0 else (_xmax - 0.5)))
+                 _hit = (_px is not None and (_px <= _target if _dir < 0 else _px >= _target))
+                 if not _hit:
+                     return
++                try:
++                    self._add_log("原地打怪：捡物走到头（光点x=%.0f，目标x=%.0f，从起点走了%.0fpx），全部松开准备回程"
++                                  % (_px, _target, abs(_px - float(_st.get("x0") or _px))))
++                except Exception:
++                    pass
+                 self._inplace_pk_release_all("去程到边界点(光点x=%s)" % _px)
+                 # ★回程也要【重新压】:先压反方向键,捡物键等 100ms 后再后压
+                 _back = -_dir
+@@ -11228,7 +11275,12 @@ class MinimapRouteRecorder:
+                     return
+                 self._inplace_pk_pick_down(int(_st["vk_pick"]), "回程")
+                 _st["phase"] = "back"
+-                _st["due"] = _now + 3.0
++                _st["due"] = _now + 5.0
++                try:
++                    self._add_log("原地打怪：捡物回程（重新先压方向键、100ms后压捡物键保持，原路走回起点x=%.0f）"
++                                  % float(_st.get("x0") or 0))
++                except Exception:
++                    pass
+                 return
+             if _phase == "back":
+                 # ★[22:4x 用户「再回来 往返」]回程 = 原路回到【启动位置 x0】,
+@@ -11274,6 +11326,20 @@ class MinimapRouteRecorder:
+             self._inplace_next_pick_t = time.time() + self._inplace_rand_span("pickup")
+             _debug_log("[原地打怪·捡物] 捡物键没取到→本窗空过")
+             return
++        # ★★[23:4x 用户「走一点点远就回来了，没有走到头」] 目标端点取自【打怪台】，
++        #   不是人物台自己的端点。真机 route_022：人物台6号 X124~133(宽9)、
++        #   打怪台5号 X100~129(宽29，在人物台左下方)；起点 x=126，旧口径朝左走到
++        #   人物台左端 124.5 只走 2px 就全松回头，人刚踏上下方打怪台(Y67)就被叫回。
++        #   现在朝打怪台方向一路走到【打怪台最远的那个端点】(留 2px 不越出)。
++        _mon_num = _g.get("left_pf") if _dir < 0 else _g.get("right_pf")
++        _mpf = self._inplace_pf_by_num(_mon_num) if _mon_num else None
++        _mxs = [float(_p[0]) for _p in ((_mpf or {}).get("points") or []) if _p]
++        if len(_mxs) >= 2:
++            _tx = (min(_mxs) + 2.0) if _dir < 0 else (max(_mxs) - 2.0)
++            _tfrom = "打怪台%s号X[%.0f~%.0f]" % (_mon_num, min(_mxs), max(_mxs))
++        else:
++            _tx = (min(_xs) + 0.5) if _dir < 0 else (max(_xs) - 0.5)
++            _tfrom = "人物台(没读到怪台,退回)"
+         _now = time.time()
+         self._inplace_state = "pickup"
+         self._inplace_edge_off = True       # 捡物全程端点拉回让路,收工再打开
+@@ -11281,18 +11347,26 @@ class MinimapRouteRecorder:
+         self._inplace_pk = {
+             "phase": "go", "dir": _dir,
+             "x_min": min(_xs), "x_max": max(_xs),
++            "target_x": float(_tx), "target_from": _tfrom,
+             # ★[22:4x 用户]起点:回程要【原路回到这里】,不是横穿到另一端
+             "x0": float(_mmp0[0]) if (_mmp0 and _mmp0[0] is not None) else None,
+             "y0": float(_mmp0[1]) if (_mmp0 and len(_mmp0) > 1 and _mmp0[1] is not None) else None,
+-            "vk_pick": _vk, "t0": _now, "due": _now + 3.0,
++            "vk_pick": _vk, "t0": _now, "due": _now + 5.0,
+         }
++        # ★[23:4x 用户「去捡物了这些都没有写上」]面板运行日志(不是只有 debug.log)
++        _x0v = float(_mmp0[0]) if (_mmp0 and _mmp0[0] is not None) else -1.0
++        try:
++            self._add_log("原地打怪：去捡物了（起点x=%.0f，朝%s走到%s端点x=%.0f，约%.0fpx）"
++                          % (_x0v, "左" if _dir < 0 else "右", _tfrom, _tx, abs(_tx - _x0v)))
++        except Exception:
++            pass
+         # ★★顺序铁律:先压住方向键,再压捡物键(两个都按住不松)
+         self._mv_reason = "定点捡物·去程"
+         self._combat_move_dir = "left" if _dir < 0 else "right"
+         self._hold_combat_key(VK_LEFT if _dir < 0 else VK_RIGHT)
+         self._inplace_pk_pick_down(_vk, "去程")
+-        _debug_log("[原地打怪·捡物] 启动:朝%s打怪台,台X[%.0f~%.0f],顺序=方向键先→捡物键后"
+-                   % ("左" if _dir < 0 else "右", min(_xs), max(_xs)))
++        _debug_log("[原地打怪·捡物] 启动:朝%s打怪台,目标端点x=%.1f(%s),人物台X[%.0f~%.0f],顺序=方向键先→捡物键后"
++                   % ("左" if _dir < 0 else "右", _tx, _tfrom, min(_xs), max(_xs)))
+     # ================= 原地打怪块结束 =================
+ 
+     def _random_pick_route(self):

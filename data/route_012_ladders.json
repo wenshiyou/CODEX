@@ -1,0 +1,40 @@
+{
+  "ladders": [
+    {
+      "id": 0,
+      "x": 68.0,
+      "y_top": 87.0,
+      "y_bottom": 106.0,
+      "duration_sec": 2.63
+    },
+    {
+      "id": 1,
+      "x": 77.0,
+      "y_top": 74.0,
+      "y_bottom": 87.0,
+      "duration_sec": 1.97
+    },
+    {
+      "id": 2,
+      "x": 157.0,
+      "y_top": 82.0,
+      "y_bottom": 96.0,
+      "duration_sec": 1.98
+    },
+    {
+      "id": 3,
+      "x": 145.0,
+      "y_top": 72.0,
+      "y_bottom": 82.0,
+      "duration_sec": 2.01
+    },
+    {
+      "id": 4,
+      "x": 102.5,
+      "y_top": 72.0,
+      "y_bottom": 100.0,
+      "duration_sec": 6.63
+    }
+  ],
+  "count": 5
+}

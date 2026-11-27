@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "fight_minutes": "2",
+  "rest_minutes": "1",
+  "fight_platform_id": 2,
+  "rest_platform_id": 1
+}

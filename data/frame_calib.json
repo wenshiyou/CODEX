@@ -1,0 +1,32 @@
+{
+  "base_point": [
+    0,
+    0
+  ],
+  "frame_size": [
+    1280,
+    720
+  ],
+  "fixed": {
+    "chat_roi": [
+      247,
+      605,
+      792,
+      647
+    ],
+    "chat_color_roi": [
+      698,
+      626,
+      777,
+      646
+    ],
+    "tri_search": [
+      0,
+      0,
+      329,
+      276
+    ],
+    "hp_marker": null,
+    "mp_marker": null
+  }
+}

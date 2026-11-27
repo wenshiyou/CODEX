@@ -1,0 +1,33 @@
+{
+  "hp_templates": [
+    {
+      "id": 0,
+      "width": 4,
+      "height": 6,
+      "img_b64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAGCAIAAABrW6giAAAAIElEQVQIHU3BsQ0AMBCEMNh/aFLl9LYcVnxySIzESMwDBWkGAdn5YMsAAAAASUVORK5CYII="
+    },
+    {
+      "id": 1,
+      "width": 11,
+      "height": 7,
+      "img_b64": "iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAIAAABRDCAKAAAALElEQVQIHYXBsREAIBDDMHtJhmTJUKZ4DiT5kVAySSiZJJRMbmpxIT8m4ekAvTgHBS2UmrQAAAAASUVORK5CYII="
+    },
+    {
+      "id": 2,
+      "width": 9,
+      "height": 9,
+      "img_b64": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAIAAABv85FHAAAAIUlEQVQIHXXBAQEAAACCIP0/uhYI0txGkCZNmjRp0txGOOseBgS4SVU1AAAAAElFTkSuQmCC"
+    }
+  ],
+  "dmg_templates": [
+    {
+      "id": 0,
+      "width": 8,
+      "height": 11,
+      "img_b64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAAAWklEQVQYGW3BAQ3CUBBEwbcO/lk4C4eEVgIW8FQNtYCFr6UStmlDSAg3I9t05Dn5ymQMbnIlB5fgI5PHKlfCAcEvuYKOXEFHrqAjL0FHXoKO/Aw68ntne/HnBCLQFqZLVUC5AAAAAElFTkSuQmCC"
+    }
+  ],
+  "hp_count": 3,
+  "dmg_count": 1,
+  "sim": 0.9
+}

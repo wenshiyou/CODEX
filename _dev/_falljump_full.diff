@@ -1,0 +1,440 @@
+diff --git a/dt_main.py b/dt_main.py
+index 94959ae5..867de52b 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -1803,8 +1803,10 @@ FALL_JUMP_MAX_TRIES = 3           # 最多三次(22:40用户定)
+ #   → ① 中心优先: 光点x 对齐人物台【正中间】(±FALL_ALIGN_TOL) → 停 FALL_ALIGN_SETTLE_S → 原地直跳(起跳不按方向键)
+ #     ② 中心对不上(超时/走不到) → 才退回下面这套【端点跑跳】(按住方向键0.5s + 最近端点±1px起跳),原来的口径只做兜底
+ FALL_ALIGN_TOL = 2.0              # ★[用户「可以1-2PX误差」]中心对齐容差(小地图px)
+-FALL_ALIGN_SETTLE_S = (0.18, 0.24)  # ★[用户「停200MS再原地直跳」]对齐后停顿(带随机容错,不会每趟一模一样)
++FALL_ALIGN_SETTLE_S = (0.19, 0.21)  # ★[用户「停200MS再原地直跳」]对齐后停顿约200ms(留±10ms随机,不会每趟一模一样)
+ FALL_ALIGN_DEADLINE_S = 2.5       # 对齐阶段时限:到点还没对上中心=中间对不上 → 转端点跑跳
++FALL_ALIGN_STUCK_S = 0.7          # 对中途中光点这么久没位移=走不动(墙/高低差) → 转端点跑跳
++FALL_ALIGN_MAX_FLIPS = 3          # 对中时左右来回翻超过这么多次=对不上(会来回抖) → 转端点跑跳
+ FALL_JUMP_END_DX = 1.0            # 【端点跑跳·兜底】起跳位置:光点离人物台【最近的端点】水平≤1px
+ FALL_JUMP_END_DY = 7.0            # ★[23:31用户]【端点跑跳·兜底】起跳位置:光点与端点 Y 差 ≤7px(原 <7,7也触发)
+ INPLACE_FALL_FAR_DIST = 30        # ★[2026-11-06]光点离人物台>此值(小地图px)=掉远/掉层:助跑等不到端点,直接交goto链路
+@@ -9713,20 +9715,12 @@ class MinimapRouteRecorder:
+         return None
+ 
+     def _inplace_falljump_start(self, now, pf):
+-        """掉台→启动跑跳归位:朝人物台方向按住移动键0.5秒(不松)。
++        """掉台→启动归位。★★[2026-11-12 00:1x 用户定稿]先【对齐人物台正中间】,不是先去端点:
++          中心对齐(±1~2px) → 停200ms → 原地直跳(起跳不带方向键);
++          中心对不上(超时/走不动) → 才转【最近端点跑跳】(按住0.5s+端点±1px起跳)兜底。
+         ★[22:40用户]归位期间端点回位让路(_inplace_edge_off=True),重合上台后立刻打开。"""
+         self._inplace_edge_off = True
+-        _cx = None
+-        try:
+-            _c = self._fall_pf_center(pf)
+-            if _c:
+-                _cx = float(_c[0])
+-        except Exception:
+-            pass
+         _mmp = getattr(self, "_player_map_pos", None)
+-        _px = float(_mmp[0]) if (_mmp and _mmp[0] is not None) else None
+-        _vk = VK_RIGHT if (_cx is not None and _px is not None and _cx > _px) else VK_LEFT
+-        self._mv_reason = "掉台归位·助跑"
+         _d0 = None
+         try:                                    # ★[2026-11-06]掉远了/掉下层:先判距离,别助跑死等
+             _pts0 = self._platform_points(pf)
+@@ -9746,20 +9740,25 @@ class MinimapRouteRecorder:
+             _debug_log("[掉台归位] 掉台距%.0fpx>%d(掉远/掉层)→不助跑,直接交goto链路"
+                        % (_d0, INPLACE_FALL_FAR_DIST))
+             return
+-        try:
+-            self._hold_combat_key(_vk)
+-            self._combat_move_dir = "right" if _vk == VK_RIGHT else "left"
+-        except Exception:
+-            pass
+         self._inplace_falljump = {
+-            'phase': 'run', 'due': now + FALL_JUMP_RUN_S, 'release_at': 0.0,
++            'phase': 'align', 'due': 0.0, 'release_at': 0.0,
+             'check_at': 0.0, 'tries': 0,
+-            'run_deadline': now + FALL_RUN_DEADLINE_S,
++            'align_deadline': now + FALL_ALIGN_DEADLINE_S,
++            'align_last': None,
++            'run_deadline': 0.0,
+             'pf_no': int(pf.get('id', 0)) + 1,      # 显示编号(1基),与 _inplace_pf_by_num 同口径
+         }
+-        _debug_log("[掉台归位] 开始跑跳归位:向%s按住%.1f秒→起跳→%dms松键→%dms验重合"
+-                   % ("右" if _vk == VK_RIGHT else "左", FALL_JUMP_RUN_S,
+-                      FALL_JUMP_RELEASE_MS, int(round(FALL_JUMP_CHECK_S * 1000))))
++        try:
++            _c0 = self._fall_pf_center(pf)
++            _cx0 = float(_c0[0]) if _c0 else None
++            _px0 = float(_mmp[0]) if (_mmp and _mmp[0] is not None) else None
++            _debug_log("[掉台归位] 开始归位:先对齐台中心(光点x=%s 中心x=%s 容差%.0fpx)"
++                       " → 停%dms原地直跳;中心对不上→最近端点跑跳"
++                       % ("?" if _px0 is None else "%.0f" % _px0,
++                          "?" if _cx0 is None else "%.0f" % _cx0,
++                          FALL_ALIGN_TOL, int(FALL_ALIGN_SETTLE_S[1] * 1000)))
++        except Exception:
++            pass
+ 
+     def _inplace_falljump_giveup(self, why):
+         """★[2026-11-06]跑跳归位收尾兜底:跑跳/助跑走不通(掉远、掉层、超时、三次未重合)时,
+@@ -9804,12 +9803,60 @@ class MinimapRouteRecorder:
+         self._inplace_post_turn_at = now + random.uniform(*INPLACE_POST_TURN_DELAY_S)
+         self._inplace_rearm_after_move(now, why, push_move=False)   # 第4项:掉台归位不推后挪动排期
+ 
++    def _inplace_falljump_to_run(self, now, pf, why):
++        """★[2026-11-12 00:1x 用户「如果中间部分对不上，就在离人物台子的最近的端点跑跳上去」]
++        对中失败 → 转【端点跑跳】兜底:先松键,朝最近端点按住方向键0.5秒,到端点±1px再起跳。
++        唯一入口:对中阶段的三种失败(超时/走不动/来回翻)都走这里,口径只此一处。"""
++        _fj = getattr(self, "_inplace_falljump", None)
++        if _fj is None:
++            return
++        try:
++            self._release_combat_move("掉台归位·对中失败", force=True)
++        except Exception:
++            pass
++        _cx = None
++        try:
++            _c = self._fall_pf_center(pf)
++            # 对不上中心 → 走最近的端点(不是中间)
++            _pts = sorted([(float(p[0]), float(p[1])) for p in (self._platform_points(pf) or [])],
++                          key=lambda p: p[0])
++            _mmp = getattr(self, "_player_map_pos", None)
++            if _mmp and _mmp[0] is not None and len(_pts) >= 2:
++                _px = float(_mmp[0])
++                _cx = _pts[0][0] if abs(_px - _pts[0][0]) <= abs(_px - _pts[-1][0]) else _pts[-1][0]
++            elif _c:
++                _cx = float(_c[0])
++        except Exception:
++            _cx = None
++        _mmp = getattr(self, "_player_map_pos", None)
++        _px = float(_mmp[0]) if (_mmp and _mmp[0] is not None) else None
++        if _cx is not None and _px is not None:
++            _vk = VK_RIGHT if _cx > _px else VK_LEFT
++        else:
++            _vk = VK_RIGHT
++        self._mv_reason = "掉台归位·端点跑跳"
++        try:
++            self._hold_combat_key(_vk)
++            self._combat_move_dir = "right" if _vk == VK_RIGHT else "left"
++        except Exception:
++            pass
++        _fj['phase'] = 'run'
++        _fj['due'] = now + FALL_JUMP_RUN_S
++        _fj['run_deadline'] = now + FALL_RUN_DEADLINE_S
++        _fj['release_at'] = 0.0
++        _fj['align_held'] = False
++        _debug_log("[掉台归位] 中心对不上(%s)→改走最近端点跑跳:朝%s按住%.1f秒→端点±%.0fpx起跳"
++                   % (why, "右" if _vk == VK_RIGHT else "左", FALL_JUMP_RUN_S, FALL_JUMP_END_DX))
++
+     def _inplace_falljump_tick(self, now):
+-        """掉台归位跑跳状态机。返回 True=本帧归位独占(不出手)。
+-        run(按住0.5s助跑→还要等光点离人物台【最近端点】水平≤1px且Y差<7 才起跳,不是定时乱跳)
+-        →起跳(600ms后松移动键)→air(起跳后900ms=落地后,验光点芯与人物台绿线重合)
++        """掉台归位状态机。返回 True=本帧归位独占(不出手)。
++        ★★[2026-11-12 00:1x 用户定稿]阶段顺序改了,中心优先:
++        align(走到人物台【正中间】±1~2px)
++        →settle(对上中心先【松开方向键】,停200ms)
++        →起跳=【原地直跳,不带方向键】→air(起跳后900ms=落地后,验光点芯与人物台绿线重合)
+         →重合=归位结束(不回中心:开端点回位 + 向怪的方向转身 → 开始打怪)
+-        →没上去 retry_wait(等500ms再跳,最多三次)。
++        →没上去 retry_wait(等500ms)→run=【最近端点跑跳】兜底(按住0.5s+端点±1px起跳)。
++        中心对不上(超时/走不动/来回翻)→ 立刻 _inplace_falljump_to_run() 转端点跑跳。
+         ★★[2026-11-11 19:40]两处时间都改过:800→600松键(太长,落地后还横向推着跑出台);
+           0.5→0.9验重合(原验时人还在空中,光点Y偏4px,台上容差1px→必判没上去)。"""
+         _fj = getattr(self, "_inplace_falljump", None)
+@@ -9833,6 +9880,124 @@ class MinimapRouteRecorder:
+             except Exception:
+                 pass
+         _ph = str(_fj.get('phase', 'run'))
++        if _ph == 'align':
++            # ★★[2026-11-12 00:1x 用户定稿]第一优先:【对齐人物台正中间】再原地直跳。
++            #   「你如果能对齐正台子中间的范围可以1-2PX误差，就原地起跳，不要带方向键起跳」
++            #   「对上中间部分后，停 200MS再原地直跳」
++            #   → 对上中心(±FALL_ALIGN_TOL) 那一刻立刻【松开所有方向键】,停 FALL_ALIGN_SETTLE_S,
++            #     再按跳跃键(起跳时手里没有任何方向键)。
++            #   对不上(超时 / 光点走不动 / 左右来回翻) → 转 _inplace_falljump_to_run() 走端点跑跳兜底。
++            _mmp = getattr(self, "_player_map_pos", None)
++            try:
++                _c = self._fall_pf_center(_pf)
++                _cx = float(_c[0]) if _c else None
++            except Exception:
++                _cx = None
++            if not _mmp or _mmp[0] is None or _cx is None:
++                _fj['due'] = now + 0.1          # 丢点/没中心:等一帧再看,不瞎走
++                return True
++            _px = float(_mmp[0])
++            _dxc = _cx - _px
++            if abs(_dxc) <= FALL_ALIGN_TOL:
++                # 已对上中心 → 松手停一下,再原地直跳
++                try:
++                    # ★force=True:用户明确「不要带方向键起跳」,不能被靠近免松键窗挡下
++                    self._release_combat_move("掉台归位·对中完成", force=True)
++                except Exception:
++                    pass
++                _fj['align_dx'] = _dxc
++                _fj['settle_s'] = random.uniform(*FALL_ALIGN_SETTLE_S)
++                _fj['due'] = now + _fj['settle_s']
++                _fj['phase'] = 'settle'
++                _debug_log("[掉台归位] 已对齐台中心(光点x=%.1f 中心x=%.1f Δx=%+.1f≤%.0f)"
++                           "→先松开方向键,停%dms再原地直跳"
++                           % (_px, _cx, _dxc, FALL_ALIGN_TOL,
++                              int(_fj['settle_s'] * 1000)))
++                return True
++            _adl = float(_fj.get('align_deadline', 0) or 0)
++            if _adl > 0 and now >= _adl:
++                self._inplace_falljump_to_run(now, _pf,
++                                              "对中%.1fs没对上(光点x=%.1f 中心x=%.1f Δx=%+.1f>%.0f)"
++                                              % (FALL_ALIGN_DEADLINE_S, _px, _cx, _dxc, FALL_ALIGN_TOL))
++                return True
++            _vk = VK_RIGHT if _dxc > 0 else VK_LEFT
++            # 走不动 / 来回翻 → 中间对不上,改走最近端点跑跳
++            _al = _fj.get('align_last')
++            if not isinstance(_al, tuple) or _al[2] != _vk:
++                if isinstance(_al, tuple):
++                    # ★换向了:先把旧方向键松开,否则左右同时按住=人站着不动(对中永远对不上)
++                    try:
++                        self._release_combat_move("掉台归位·对中换向")
++                    except Exception:
++                        pass
++                    # 只有"真换向"才计一次翻,首帧首次定向不算
++                    _fj['align_flips'] = int(_fj.get('align_flips', 0) or 0) + 1
++                _fj['align_last'] = (float(_mmp[0]), float(_mmp[1]), _vk, now)
++                _fj['align_held'] = False
++            else:
++                if now - float(_al[3]) >= FALL_ALIGN_STUCK_S:
++                    if abs(float(_mmp[0]) - _al[0]) < 0.5 and abs(float(_mmp[1]) - _al[1]) < 0.5:
++                        self._inplace_falljump_to_run(
++                            now, _pf, "对中走不动(光点%.0fms没动)" % int(FALL_ALIGN_STUCK_S * 1000))
++                        return True
++                    _fj['align_last'] = (float(_mmp[0]), float(_mmp[1]), _vk, now)
++            if int(_fj.get('align_flips', 0) or 0) > FALL_ALIGN_MAX_FLIPS:
++                self._inplace_falljump_to_run(now, _pf, "对中左右来回翻%d次" % int(_fj.get('align_flips', 0)))
++                return True
++            _held = getattr(self, '_combat_held_keys', None) or set()
++            if not _fj.get('align_held') or _vk not in _held:
++                # ★键被别处松掉(掉台让路/停止闸)或按错方向时这里要能重按/改按,
++                #   否则一直"以为在走"其实站着不动 → 对中永远对不上。
++                if _held and _vk not in _held:
++                    try:
++                        self._release_combat_move("掉台归位·对中纠正方向")
++                    except Exception:
++                        pass
++                self._mv_reason = "掉台归位·对中"
++                try:
++                    self._hold_combat_key(_vk)
++                    self._combat_move_dir = "right" if _vk == VK_RIGHT else "left"
++                except Exception:
++                    pass
++                _fj['align_held'] = True
++                try:
++                    _debug_log("[掉台归位] 对中:光点x=%.1f 中心x=%.1f Δx=%+.1f → 按%s走"
++                               % (_px, _cx, _dxc, "右" if _vk == VK_RIGHT else "左"))
++                except Exception:
++                    pass
++            return True
++        if _ph == 'settle':
++            # 已对中且已松键,等 FALL_ALIGN_SETTLE_S(200ms 左右)后原地直跳(手里不带方向键)
++            if now < float(_fj.get('due', 0) or 0):
++                return True
++            _mmp = getattr(self, "_player_map_pos", None)
++            try:
++                _c = self._fall_pf_center(_pf)
++                _cx = float(_c[0]) if _c else None
++            except Exception:
++                _cx = None
++            _px = float(_mmp[0]) if (_mmp and _mmp[0] is not None) else None
++            if _px is not None and _cx is not None and abs(_cx - _px) > FALL_ALIGN_TOL:
++                # 松手那一下滑出台中心范围 → 回到对中继续对(不带着方向键跳)
++                _fj['phase'] = 'align'
++                _fj['align_deadline'] = now + FALL_ALIGN_DEADLINE_S
++                _fj['align_last'] = None
++                _fj['align_held'] = False
++                return True
++            try:
++                # ★force=True:起跳前必须手里真的没有方向键(用户「不要带方向键起跳」)
++                self._release_combat_move("掉台归位·原地直跳前确认无方向键", force=True)
++            except Exception:
++                pass
++            self._inplace_jump_key()
++            _fj['phase'] = 'air'
++            _fj['jump_from'] = 'center'
++            _fj['check_at'] = now + FALL_JUMP_CHECK_S
++            _debug_log("[掉台归位] 原地直跳(已对中心%s,起跳不带方向键):光点x=%s 中心x=%s"
++                       % ("Δx=%+.1f" % float(_fj.get('align_dx', 0) or 0),
++                          "?" if _px is None else "%.1f" % _px,
++                          "?" if _cx is None else "%.1f" % _cx))
++            return True
+         if _ph == 'run':
+             _rdl = float(_fj.get('run_deadline', 0) or 0)
+             if _rdl > 0 and now >= _rdl:
+@@ -9894,25 +10059,13 @@ class MinimapRouteRecorder:
+         if _ph == 'retry_wait':
+             if now < float(_fj.get('due', 0) or 0):
+                 return True
+-            _mmp = getattr(self, "_player_map_pos", None)
+-            try:
+-                _c = self._fall_pf_center(_pf)
+-                _cx = float(_c[0]) if _c else None
+-            except Exception:
+-                _cx = None
+-            if _cx is not None and _mmp and _mmp[0] is not None:
+-                _vk = VK_RIGHT if _cx > float(_mmp[0]) else VK_LEFT
+-            else:
+-                _vk = VK_RIGHT
+-            self._mv_reason = "掉台归位·助跑(重跳)"
+-            try:
+-                self._hold_combat_key(_vk)
+-                self._combat_move_dir = "right" if _vk == VK_RIGHT else "left"
+-            except Exception:
+-                pass
+-            _fj['phase'] = 'run'
+-            _fj['due'] = now + FALL_JUMP_RUN_S
+-            _fj['run_deadline'] = now + FALL_RUN_DEADLINE_S
++            # ★[2026-11-12 00:1x 用户「中间对得上就原地直跳」]重跳也先回对中:
++            #   对得上→再原地直跳;对不上→由 align 内部的失败判据转端点跑跳。
++            _fj['phase'] = 'align'
++            _fj['align_deadline'] = now + FALL_ALIGN_DEADLINE_S
++            _fj['align_last'] = None
++            _fj['align_flips'] = 0
++            _fj['align_held'] = False
+             return True
+         if _ph == 'center':
+             # ★★[2026-11-06 用户]「向中心移的去掉,直接检测中心;检测完中心不够,再补移一次」
+@@ -44213,7 +44366,33 @@ class MinimapRouteRecorder:
+             import roam as _rm
+             pm = getattr(self, "_player_map_pos", None)
+             lock = getattr(self, "_b_lock", None)
+-            if not pm or not lock:
++            _offtable = None
++            if not lock and pm and self._platform_play():
++                # ★[2026-11-12 用户「打怪锁上就停下/目标在别台」] 台子模式无锁时, 最近的别台怪
++                #   (绿线 False)当巡路目标: 巡路把人走到那台, 到台后绿线转 True 由打怪接管。
++                #   只挑「明确别台」的, 判不出(None)不挑(不猜)。
++                try:
++                    _psx = getattr(self, '_player_screen_pos', None)
++                    _px0 = float(_psx[0]) if _psx else 0.0
++                    _bd = None
++                    _pwin = max(200, int(getattr(self, '_mon_pool_win', 60) or 60) * 4)
++                    for _mb in (getattr(self, '_monsters', None) or []):
++                        _mcx = (int(_mb[0]) + int(_mb[2])) // 2
++                        _mcy = (int(_mb[1]) + int(_mb[3])) // 2
++                        if abs(_mcx - _px0) > _pwin:
++                            continue
++                        if self._monster_same_greenline(_mcx, _mcy) is not False:
++                            continue
++                        _d = abs(_mcx - _px0)
++                        if _bd is None or _d < _bd:
++                            _bd, _offtable = _d, (_mcx, _mcy)
++                except Exception:
++                    _offtable = None
++                if _offtable:
++                    self._rlog_throttle('roam_offtable',
++                                        "巡路 目标在别台(绿线不同) 屏(%d,%d) → 先走过去" % (
++                                            _offtable[0], _offtable[1]), 1500, log='behavior')
++            if not pm or (not lock and not _offtable):
+                 self._roam_shadow_pts = []      # 无锁=清轨迹, 不留上一只怪的死线
+                 self._roam_shadow_goal = None
+                 return
+@@ -44230,7 +44409,8 @@ class MinimapRouteRecorder:
+                 _debug_log("[巡路影子] 绿线图建好了：%d 个落脚点、%d 条连线；一步最远能跳 %.1f 像素(面板%d游戏px)"
+                            % (len(eng.nodes), sum(len(v) for v in eng.adj.values()),
+                               eng.jump_d, self._gap_jump_map_d()))
+-            _gp = self._get_monster_map_pos_verified(lock[0], lock[1])
++            _src = lock or _offtable
++            _gp = self._get_monster_map_pos_verified(_src[0], _src[1])
+             if not _gp:
+                 return
+             # ★[2026-11-11 用户「路径要时时跟着锁怪来变动」] 目标动了就立刻重算, 不等节流:
+@@ -44311,11 +44491,20 @@ class MinimapRouteRecorder:
+                 self._roam_exec_release()
+                 return False
+             _pkt = getattr(self, '_combat_decision_packet', None) or {}
+-            if getattr(self, '_b_lock', None) or _pkt.get('target'):
++            _tgt0 = _pkt.get('target')
++            _offtable = False
++            if _tgt0:
++                try:
++                    _offtable = (self._monster_same_greenline(float(_tgt0[0]), float(_tgt0[1])) is not True)
++                except Exception:
++                    _offtable = False
++            if (getattr(self, '_b_lock', None) or _tgt0) and not _offtable:
+                 self._roam_exec_release()
+                 if int(getattr(self, '_roam_p2_seg', -1) or -1) >= 0:
+                     self._roam_p2_seg = -1            # 打怪接管: 放弃这一段巡路爬梯归属
+                 return False
++            # ★[2026-11-12 用户「打怪锁上就停下」] 目标怪在别台时打怪不会出手(只打同台),
++            #   巡路继续走过去; 到台后绿线转 True, 下一帧这里立刻交权给打怪。
+             if getattr(self, '_combat_transit', False) or getattr(self, '_roam_active', False) \
+                     or getattr(self, '_bound_pull', None) is not None:
+                 self._roam_exec_release()
+@@ -44399,7 +44588,35 @@ class MinimapRouteRecorder:
+                 self._roam_exec_release()
+                 self._roam_p2_seg = seg
+                 self._roam_p2_t = now
+-                self._enter_to_ladder_up(float(pm[0]), float(pm[1]), now)
++                # ★[2026-11-12 用户「选梯只按就近,可能选到路线外的梯」] 按这一段规划用的梯端点选梯:
++                #   梯边在 roam.py#172-179 由「梯(x,y_top)↔梯(x,y_bottom)」吸附建边, 这里反查同一把梯,
++                #   把它的端点换成屏幕坐标交给 _enter_to_ladder_up 当固定终点参照 → 不会被就近带到别的梯。
++                _sx = _sy = None
++                try:
++                    _p0 = plan.pts[seg - 1] if seg >= 1 else None
++                    _p1 = plan.pts[seg]
++                    _k0 = float(getattr(self, '_purple_k', 0) or PURPLE_K_DEFAULT)
++                    _pm0 = (float(pm[0]), float(pm[1]))
++                    _ps0 = getattr(self, '_player_screen_pos', None)
++                    if _ps0 and _p0 is not None:
++                        for _ld in (getattr(getattr(self, '_roam_engine', None), 'ladders', None) or []):
++                            _a = (float(_ld.get('x', 0)), float(_ld.get('y_top', 0)))
++                            _b = (float(_ld.get('x', 0)), float(_ld.get('y_bottom', 0)))
++                            _m1 = (abs(_a[0] - _p0[0]) <= 4 and abs(_a[1] - _p0[1]) <= 4
++                                   and abs(_b[0] - _p1[0]) <= 4 and abs(_b[1] - _p1[1]) <= 4)
++                            _m2 = (abs(_b[0] - _p0[0]) <= 4 and abs(_b[1] - _p0[1]) <= 4
++                                   and abs(_a[0] - _p1[0]) <= 4 and abs(_a[1] - _p1[1]) <= 4)
++                            if _m1 or _m2:
++                                _sx = float(_ps0[0]) + (_a[0] - _pm0[0]) * _k0
++                                _sy = float(_ps0[1]) + (_a[1] - _pm0[1]) * _k0
++                                self._rlog_throttle('roam_lad_pick',
++                                                    "巡路 第%d段 按规划选梯 id%s 屏(%.0f,%.0f)" % (
++                                                        seg, _ld.get('id'), _sx, _sy), 500, log='behavior')
++                                break
++                except Exception:
++                    _sx = _sy = None
++                self._enter_to_ladder_up(float(pm[0]), float(pm[1]), now,
++                                         monster_screen_x=_sx, monster_screen_y=_sy)
+                 self._rlog_throttle('roam_p2_lad', "巡路 第%d段 上梯 起(按光点就近选梯)" % seg,
+                                     500, log='behavior')
+                 return True
+@@ -44424,19 +44641,23 @@ class MinimapRouteRecorder:
+                                         "巡路 第%d段 跳 到点(%d,%d), 接着走第%d段" % (
+                                             seg, tx, ty, seg + 1), 500, log='behavior')
+                     return True
+-                # 跳是带方向的: X 差超容差就按住左/右对准, 对准了才起跳(不带方向跳=原地蹦)
+-                _vk = 0x27 if dx > ROAM_ARRIVE_MAP_PX else (0x25 if dx < -ROAM_ARRIVE_MAP_PX else 0)
+-                if _vk:
+-                    if int(getattr(self, '_roam_exec_vk', 0) or 0) != _vk:
+-                        self._roam_exec_release()
+-                        self._inject_key(_vk, up=False)
+-                        self._roam_exec_vk = _vk
+-                        self._rlog_throttle('roam_jump_align',
+-                                            "巡路 第%d段 跳:先对准 按%s dx=%+.1f" % (
+-                                                seg, "右" if _vk == 0x27 else "左", dx),
+-                                            500, log='behavior')
+-                    return True
+-                self._roam_exec_release()
++                # ★[2026-11-12 用户「跳段落不上另一条绿线,原地蹦」] 跳是带方向的:
++                #   对准容差放宽到 jump_d*0.5(缺口跳要留助跑), 起跳【不松方向键】(松了就原地蹦),
++                #   落地双轴进容差才松; 重试也保持方向按住再跳。
++                try:
++                    _jtol = max(ROAM_ARRIVE_MAP_PX,
++                                float(getattr(getattr(self, '_roam_engine', None), 'jump_d', 0) or 0) * 0.5)
++                except Exception:
++                    _jtol = ROAM_ARRIVE_MAP_PX
++                _vk = 0x27 if dx > _jtol else (0x25 if dx < -_jtol else 0)
++                if _vk and int(getattr(self, '_roam_exec_vk', 0) or 0) != _vk:
++                    self._roam_exec_release()
++                    self._inject_key(_vk, up=False)
++                    self._roam_exec_vk = _vk
++                    self._rlog_throttle('roam_jump_align',
++                                        "巡路 第%d段 跳:对准 按%s dx=%+.1f" % (
++                                            seg, "右" if _vk == 0x27 else "左", dx),
++                                        500, log='behavior')
+                 _js = getattr(self, '_roam_jump_seg', -1)
+                 if _js != seg:
+                     self._roam_jump_seg = seg

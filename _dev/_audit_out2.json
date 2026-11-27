@@ -1,0 +1,1793 @@
+{
+ "candidates": {
+  "_save_screen_region_rect": {
+   "line": 3755,
+   "dialog": false
+  },
+  "_set_screen_locked": {
+   "line": 3818,
+   "dialog": false
+  },
+  "_show_lost_banner": {
+   "line": 4218,
+   "dialog": false
+  },
+  "_banner_tick": {
+   "line": 4229,
+   "dialog": true
+  },
+  "_save_perf_level": {
+   "line": 4370,
+   "dialog": false
+  },
+  "_perf_val": {
+   "line": 4385,
+   "dialog": false
+  },
+  "_perf_onnx_threads": {
+   "line": 4388,
+   "dialog": false
+  },
+  "_open_y_range_dialog": {
+   "line": 4493,
+   "dialog": false
+  },
+  "_open_search_range_dialog": {
+   "line": 4559,
+   "dialog": false
+  },
+  "_open_tp_dialog": {
+   "line": 4622,
+   "dialog": false
+  },
+  "_tri_debug_geometry": {
+   "line": 4959,
+   "dialog": false
+  },
+  "_save_region": {
+   "line": 4998,
+   "dialog": false
+  },
+  "_save_route_config": {
+   "line": 5039,
+   "dialog": false
+  },
+  "_save_plans": {
+   "line": 5045,
+   "dialog": false
+  },
+  "_import_plan_menu": {
+   "line": 5327,
+   "dialog": true
+  },
+  "_show_msg": {
+   "line": 5660,
+   "dialog": true
+  },
+  "_show_sentinel_alert": {
+   "line": 5707,
+   "dialog": true
+  },
+  "_save_stall_ignored": {
+   "line": 5773,
+   "dialog": false
+  },
+  "_open_stall_ignore_win": {
+   "line": 5817,
+   "dialog": true
+  },
+  "_show_new_map_input": {
+   "line": 5898,
+   "dialog": true
+  },
+  "_save_current_confirm": {
+   "line": 5945,
+   "dialog": false
+  },
+  "_add_empty_plan_to_map": {
+   "line": 5967,
+   "dialog": false
+  },
+  "_open_plan_window": {
+   "line": 5990,
+   "dialog": true
+  },
+  "_export_plan_dialog": {
+   "line": 6161,
+   "dialog": true
+  },
+  "_export_plans_multi": {
+   "line": 6229,
+   "dialog": false
+  },
+  "_capture_role_anchor": {
+   "line": 6578,
+   "dialog": false
+  },
+  "_open_role_recognize_window": {
+   "line": 7761,
+   "dialog": true
+  },
+  "_open_ladder_feature_window": {
+   "line": 8484,
+   "dialog": true
+  },
+  "_open_clear_window": {
+   "line": 8546,
+   "dialog": true
+  },
+  "_pick_ladder_minimap": {
+   "line": 8863,
+   "dialog": false
+  },
+  "_reset_climb": {
+   "line": 8971,
+   "dialog": false
+  },
+  "_pick_desc_side": {
+   "line": 10078,
+   "dialog": false
+  },
+  "_capture_window": {
+   "line": 10953,
+   "dialog": false
+  },
+  "_capture_window_forced": {
+   "line": 10971,
+   "dialog": false
+  },
+  "_save_bound_lines": {
+   "line": 11196,
+   "dialog": false
+  },
+  "_calib_fail": {
+   "line": 11999,
+   "dialog": false
+  },
+  "_reset_calib_state": {
+   "line": 12009,
+   "dialog": false
+  },
+  "_calib_finish_keep_dot": {
+   "line": 12024,
+   "dialog": false
+  },
+  "_start_auto_calibration": {
+   "line": 12038,
+   "dialog": false
+  },
+  "_capture_calib_template": {
+   "line": 12198,
+   "dialog": false
+  },
+  "_save_calib": {
+   "line": 12260,
+   "dialog": false
+  },
+  "_start_hotkey_listener": {
+   "line": 12974,
+   "dialog": false
+  },
+  "_start_main_mouse_listener": {
+   "line": 13027,
+   "dialog": false
+  },
+  "_start_abort_kb_listener": {
+   "line": 13080,
+   "dialog": false
+  },
+  "_check_hotkeys": {
+   "line": 13186,
+   "dialog": false
+  },
+  "_check_file_cmd": {
+   "line": 13266,
+   "dialog": false
+  },
+  "_toggle_debug_overlay": {
+   "line": 13302,
+   "dialog": false
+  },
+  "_tri_search_rect": {
+   "line": 13387,
+   "dialog": false
+  },
+  "_start_by_hotkey": {
+   "line": 15332,
+   "dialog": false
+  },
+  "_stop_by_hotkey": {
+   "line": 15356,
+   "dialog": false
+  },
+  "_save_whole_set": {
+   "line": 18354,
+   "dialog": false
+  },
+  "_stop_select_listener": {
+   "line": 18439,
+   "dialog": false
+  },
+  "_al_log_route": {
+   "line": 18628,
+   "dialog": false
+  },
+  "_save_char_meta": {
+   "line": 18853,
+   "dialog": false
+  },
+  "_capture_character_feature": {
+   "line": 19686,
+   "dialog": false
+  },
+  "_clear_character_features": {
+   "line": 19775,
+   "dialog": false
+  },
+  "_save_mon_hit_stat": {
+   "line": 19958,
+   "dialog": false
+  },
+  "_capture_ladder_feature": {
+   "line": 21042,
+   "dialog": false
+  },
+  "_reset_ladder_display_cache": {
+   "line": 21073,
+   "dialog": false
+  },
+  "_clear_ladder_templates": {
+   "line": 21099,
+   "dialog": false
+  },
+  "_capture_vital_feature": {
+   "line": 21184,
+   "dialog": false
+  },
+  "_tri_encode": {
+   "line": 21366,
+   "dialog": false
+  },
+  "_tri_decode": {
+   "line": 21379,
+   "dialog": false
+  },
+  "_tri_clamp_offsets": {
+   "line": 21390,
+   "dialog": false
+  },
+  "_tri_clear_cache": {
+   "line": 21409,
+   "dialog": false
+  },
+  "_tri_default_path": {
+   "line": 21431,
+   "dialog": false
+  },
+  "_tri_export_payload": {
+   "line": 21607,
+   "dialog": false
+  },
+  "_tri_open_dialog": {
+   "line": 21635,
+   "dialog": false
+  },
+  "_tri_field_pairs": {
+   "line": 21646,
+   "dialog": false
+  },
+  "_tri_check_pending_refresh": {
+   "line": 21686,
+   "dialog": false
+  },
+  "_tri_capture_impl": {
+   "line": 21857,
+   "dialog": false
+  },
+  "_pick_climb_boxes": {
+   "line": 21901,
+   "dialog": false
+  },
+  "_show_offset_feedback": {
+   "line": 22512,
+   "dialog": false
+  },
+  "_chat_pick_my_name": {
+   "line": 22796,
+   "dialog": true
+  },
+  "_chat_ai_edit_field": {
+   "line": 22866,
+   "dialog": true
+  },
+  "_start_bubble_ocr": {
+   "line": 24436,
+   "dialog": false
+  },
+  "_start_chat_ocr": {
+   "line": 24460,
+   "dialog": false
+  },
+  "_stop_chat_ocr": {
+   "line": 24476,
+   "dialog": false
+  },
+  "_start_chat_ai_worker": {
+   "line": 24514,
+   "dialog": false
+  },
+  "_stop_chat_ai_worker": {
+   "line": 24527,
+   "dialog": false
+  },
+  "_chat_pick_capture": {
+   "line": 24983,
+   "dialog": true
+  },
+  "_open_rule_reply_dialog": {
+   "line": 25592,
+   "dialog": true
+  },
+  "_save_yolo_config": {
+   "line": 25806,
+   "dialog": false
+  },
+  "_draw_y_range_btn": {
+   "line": 26492,
+   "dialog": false
+  },
+  "_draw_tp_setting_btn": {
+   "line": 26650,
+   "dialog": false
+  },
+  "_draw_search_range_btn": {
+   "line": 26676,
+   "dialog": false
+  },
+  "_pick_bar_slot": {
+   "line": 27621,
+   "dialog": false
+  },
+  "_set_tp_predict_box": {
+   "line": 28425,
+   "dialog": false
+  },
+  "_learn_field_ok": {
+   "line": 28631,
+   "dialog": false
+  },
+  "_open_learn_window": {
+   "line": 28982,
+   "dialog": true
+  },
+  "_learn_item_toggle": {
+   "line": 29266,
+   "dialog": false
+  },
+  "_learn_auto_toggle": {
+   "line": 29326,
+   "dialog": false
+  },
+  "_learn_backtrack_tick": {
+   "line": 29399,
+   "dialog": false
+  },
+  "_learn_fail": {
+   "line": 29598,
+   "dialog": false
+  },
+  "_check_auto_potion": {
+   "line": 30942,
+   "dialog": false
+  },
+  "_check_timed_potions": {
+   "line": 31181,
+   "dialog": false
+  },
+  "_clear_locked_ladder": {
+   "line": 31224,
+   "dialog": false
+  },
+  "_set_b_lock_enabled": {
+   "line": 31248,
+   "dialog": false
+  },
+  "_set_combat_move": {
+   "line": 31268,
+   "dialog": false
+  },
+  "_save_bg_regions": {
+   "line": 31824,
+   "dialog": false
+  },
+  "_start_move_watchdog": {
+   "line": 32822,
+   "dialog": false
+  },
+  "_stop_move_watchdog": {
+   "line": 32830,
+   "dialog": false
+  },
+  "_start_bound_guard": {
+   "line": 32881,
+   "dialog": false
+  },
+  "_stop_bound_guard": {
+   "line": 32889,
+   "dialog": false
+  },
+  "_start_platform_guard": {
+   "line": 32902,
+   "dialog": false
+  },
+  "_stop_platform_guard": {
+   "line": 32910,
+   "dialog": false
+  },
+  "_tri_drag_tick": {
+   "line": 33218,
+   "dialog": false
+  },
+  "_perf_drag_tick": {
+   "line": 33240,
+   "dialog": false
+  },
+  "_check_move_blocked": {
+   "line": 33266,
+   "dialog": false
+  },
+  "_check_combat_teleport": {
+   "line": 33302,
+   "dialog": false
+  },
+  "_start_unblock": {
+   "line": 33355,
+   "dialog": false
+  },
+  "_start_fall_detect": {
+   "line": 33619,
+   "dialog": false
+  },
+  "_stop_fall_detect": {
+   "line": 33627,
+   "dialog": false
+  },
+  "_reset_lock_after_arrival": {
+   "line": 34568,
+   "dialog": false
+  },
+  "_capture_loop": {
+   "line": 35350,
+   "dialog": false
+  },
+  "_start_detection_thread": {
+   "line": 36363,
+   "dialog": false
+  },
+  "_start_runtime_detection": {
+   "line": 36382,
+   "dialog": false
+  },
+  "_stop_runtime_detection": {
+   "line": 36395,
+   "dialog": false
+  },
+  "_stop_detection_thread": {
+   "line": 36410,
+   "dialog": false
+  },
+  "_al_load_config": {
+   "line": 37635,
+   "dialog": false
+  },
+  "_al_load_accounts": {
+   "line": 37660,
+   "dialog": false
+  },
+  "_al_decrypt_pwd": {
+   "line": 37724,
+   "dialog": false
+  },
+  "_al_scan_recipes": {
+   "line": 37729,
+   "dialog": false
+  },
+  "_al_recipe_path": {
+   "line": 37745,
+   "dialog": false
+  },
+  "_al_recipe_dir": {
+   "line": 37749,
+   "dialog": false
+  },
+  "_al_pick_account_file": {
+   "line": 37758,
+   "dialog": false
+  },
+  "_al_current_account": {
+   "line": 37794,
+   "dialog": false
+  },
+  "_al_draw_role_choice": {
+   "line": 37822,
+   "dialog": false
+  },
+  "_al_draw_input_box": {
+   "line": 37860,
+   "dialog": false
+  },
+  "_al_handle_mouse": {
+   "line": 37874,
+   "dialog": false
+  },
+  "_al_pick_game_path": {
+   "line": 37916,
+   "dialog": false
+  },
+  "_save_al_text_focus": {
+   "line": 37942,
+   "dialog": false
+  },
+  "_al_set_enabled": {
+   "line": 37960,
+   "dialog": false
+  },
+  "_al_role_choice": {
+   "line": 37974,
+   "dialog": false
+  },
+  "_al_set_role_choice": {
+   "line": 37981,
+   "dialog": false
+  },
+  "_al_toggle_role_dropdown": {
+   "line": 37992,
+   "dialog": false
+  },
+  "_al_pick_role_choice": {
+   "line": 37999,
+   "dialog": false
+  },
+  "_al_close_role_dropdown": {
+   "line": 38007,
+   "dialog": false
+  },
+  "_al_sync_text_to_cfg": {
+   "line": 38053,
+   "dialog": false
+  },
+  "_al_vk_to_char": {
+   "line": 38064,
+   "dialog": false
+  },
+  "_al_open_account_manager": {
+   "line": 38081,
+   "dialog": true
+  },
+  "_al_close_account_manager": {
+   "line": 38227,
+   "dialog": false
+  },
+  "_al_launch_game": {
+   "line": 38238,
+   "dialog": false
+  },
+  "_al_own_proc_alive": {
+   "line": 38296,
+   "dialog": false
+  },
+  "_al_offline_decision": {
+   "line": 38313,
+   "dialog": false
+  },
+  "_al_game_alive": {
+   "line": 38320,
+   "dialog": false
+  },
+  "_al_wait_game_window": {
+   "line": 38334,
+   "dialog": false
+  },
+  "_al_game_exe_name": {
+   "line": 38365,
+   "dialog": false
+  },
+  "_al_game_pids": {
+   "line": 38374,
+   "dialog": false
+  },
+  "_al_game_hung": {
+   "line": 38407,
+   "dialog": false
+  },
+  "_al_game_window_up": {
+   "line": 38419,
+   "dialog": false
+  },
+  "_al_kill_game_procs": {
+   "line": 38426,
+   "dialog": false
+  },
+  "_al_startup": {
+   "line": 38450,
+   "dialog": false
+  },
+  "_al_open_rec_window": {
+   "line": 38473,
+   "dialog": true
+  },
+  "_al_screen_bounds": {
+   "line": 38682,
+   "dialog": false
+  },
+  "_al_rec_plan_window": {
+   "line": 38690,
+   "dialog": false
+  },
+  "_al_rec_window_rect": {
+   "line": 38719,
+   "dialog": false
+  },
+  "_al_rec_overlaps_game": {
+   "line": 38732,
+   "dialog": false
+  },
+  "_al_rec_layer_hide": {
+   "line": 38750,
+   "dialog": false
+  },
+  "_al_rec_layer_restore": {
+   "line": 38773,
+   "dialog": false
+  },
+  "_al_win_toplevel_hwnd": {
+   "line": 38786,
+   "dialog": false
+  },
+  "_al_dbg_draw": {
+   "line": 38803,
+   "dialog": false
+  },
+  "_al_rec_drawing_now": {
+   "line": 38814,
+   "dialog": false
+  },
+  "_al_alive_cap_drawing_now": {
+   "line": 38853,
+   "dialog": false
+  },
+  "_al_rec_capture_hidden": {
+   "line": 38879,
+   "dialog": false
+  },
+  "_al_new_recipe_data": {
+   "line": 38891,
+   "dialog": false
+  },
+  "_al_load_recipe": {
+   "line": 38897,
+   "dialog": false
+  },
+  "_al_rec_refresh_combo": {
+   "line": 38913,
+   "dialog": false
+  },
+  "_al_rec_on_pick_combo": {
+   "line": 38923,
+   "dialog": false
+  },
+  "_al_rec_default_boxes": {
+   "line": 38946,
+   "dialog": false
+  },
+  "_al_rec_new_box_rect": {
+   "line": 38952,
+   "dialog": false
+  },
+  "_al_rec_game_size": {
+   "line": 38979,
+   "dialog": false
+  },
+  "_al_step_actions": {
+   "line": 38987,
+   "dialog": false
+  },
+  "_al_rec_load_cur": {
+   "line": 39025,
+   "dialog": false
+  },
+  "_al_rec_sync_ui": {
+   "line": 39067,
+   "dialog": false
+  },
+  "_al_rec_on_pick_step": {
+   "line": 39135,
+   "dialog": false
+  },
+  "_al_rec_on_box_button": {
+   "line": 39146,
+   "dialog": false
+  },
+  "_al_rec_on_wait_change": {
+   "line": 39167,
+   "dialog": false
+  },
+  "_al_rec_show_hint": {
+   "line": 39176,
+   "dialog": false
+  },
+  "_al_rec_frame_changed": {
+   "line": 39192,
+   "dialog": false
+  },
+  "_al_rec_mouse_states": {
+   "line": 39206,
+   "dialog": false
+  },
+  "_al_rec_poll": {
+   "line": 39210,
+   "dialog": false
+  },
+  "_al_rec_draw_bg": {
+   "line": 39238,
+   "dialog": false
+  },
+  "_al_rec_update_step_label": {
+   "line": 39261,
+   "dialog": false
+  },
+  "_al_rec_has_content": {
+   "line": 39274,
+   "dialog": false
+  },
+  "_al_rec_save_current": {
+   "line": 39280,
+   "dialog": false
+  },
+  "_al_rec_show_step_shot": {
+   "line": 39375,
+   "dialog": false
+  },
+  "_al_rec_landing_cur": {
+   "line": 39406,
+   "dialog": false
+  },
+  "_al_rec_boxes_match_step": {
+   "line": 39411,
+   "dialog": false
+  },
+  "_al_rec_render_current": {
+   "line": 39426,
+   "dialog": false
+  },
+  "_al_rec_capture_now": {
+   "line": 39435,
+   "dialog": false
+  },
+  "_al_rec_box_canvas_rect": {
+   "line": 39492,
+   "dialog": false
+  },
+  "_al_rec_canvas_to_game": {
+   "line": 39498,
+   "dialog": false
+  },
+  "_al_rec_get_box": {
+   "line": 39503,
+   "dialog": false
+  },
+  "_al_rec_draw_boxes": {
+   "line": 39510,
+   "dialog": false
+  },
+  "_al_rec_hit_box": {
+   "line": 39569,
+   "dialog": false
+  },
+  "_al_rec_on_press": {
+   "line": 39623,
+   "dialog": false
+  },
+  "_al_rec_on_arrow": {
+   "line": 39643,
+   "dialog": false
+  },
+  "_al_rec_on_drag": {
+   "line": 39666,
+   "dialog": false
+  },
+  "_al_rec_on_release": {
+   "line": 39698,
+   "dialog": false
+  },
+  "_al_rec_on_right_click": {
+   "line": 39751,
+   "dialog": false
+  },
+  "_al_rec_crop_tpl": {
+   "line": 39786,
+   "dialog": false
+  },
+  "_al_save_tpl": {
+   "line": 39796,
+   "dialog": false
+  },
+  "_al_rec_record_current": {
+   "line": 39812,
+   "dialog": false
+  },
+  "_al_rec_next": {
+   "line": 39852,
+   "dialog": false
+  },
+  "_al_rec_prev": {
+   "line": 39868,
+   "dialog": false
+  },
+  "_al_rec_show_deleted": {
+   "line": 39884,
+   "dialog": false
+  },
+  "_al_rec_delete": {
+   "line": 39905,
+   "dialog": false
+  },
+  "_al_set_current_recipe": {
+   "line": 39940,
+   "dialog": false
+  },
+  "_al_recipe_tpl_files": {
+   "line": 39946,
+   "dialog": false
+  },
+  "_al_build_export_payload": {
+   "line": 39969,
+   "dialog": false
+  },
+  "_al_apply_import_payload": {
+   "line": 39986,
+   "dialog": false
+  },
+  "_al_delete_recipe": {
+   "line": 40014,
+   "dialog": false
+  },
+  "_al_rename_recipe": {
+   "line": 40029,
+   "dialog": false
+  },
+  "_al_sync_rec_combo": {
+   "line": 40052,
+   "dialog": false
+  },
+  "_al_toast": {
+   "line": 40060,
+   "dialog": true
+  },
+  "_al_recipe_import_dialog": {
+   "line": 40163,
+   "dialog": false
+  },
+  "_al_recipe_export_dialog": {
+   "line": 40191,
+   "dialog": false
+  },
+  "_al_open_recipe_manager": {
+   "line": 40211,
+   "dialog": true
+  },
+  "_al_rec_save": {
+   "line": 40346,
+   "dialog": false
+  },
+  "_al_move_tpl": {
+   "line": 40388,
+   "dialog": false
+  },
+  "_al_rec_do_save": {
+   "line": 40403,
+   "dialog": false
+  },
+  "_al_rec_close": {
+   "line": 40514,
+   "dialog": false
+  },
+  "_al_rec_cleanup": {
+   "line": 40529,
+   "dialog": false
+  },
+  "_al_start_detect": {
+   "line": 40544,
+   "dialog": false
+  },
+  "_al_stop_detect": {
+   "line": 40556,
+   "dialog": false
+  },
+  "_al_alive_load": {
+   "line": 40563,
+   "dialog": false
+  },
+  "_al_alive_capture": {
+   "line": 40578,
+   "dialog": false
+  },
+  "_al_alive_open_capture_dlg": {
+   "line": 40594,
+   "dialog": true
+  },
+  "_al_alive_check_once": {
+   "line": 40688,
+   "dialog": false
+  },
+  "_al_alive_open_dlg": {
+   "line": 40716,
+   "dialog": true
+  },
+  "_al_alive_dlg_tick": {
+   "line": 40751,
+   "dialog": false
+  },
+  "_al_alive_dlg_confirm": {
+   "line": 40779,
+   "dialog": false
+  },
+  "_al_alive_dlg_close": {
+   "line": 40789,
+   "dialog": false
+  },
+  "_al_detect_loop": {
+   "line": 40798,
+   "dialog": false
+  },
+  "_al_start_playback": {
+   "line": 40865,
+   "dialog": false
+  },
+  "_al_playback_loop": {
+   "line": 40883,
+   "dialog": false
+  },
+  "_al_match_screens": {
+   "line": 40910,
+   "dialog": false
+  },
+  "_al_playback_once": {
+   "line": 40960,
+   "dialog": false
+  },
+  "_al_check_abort": {
+   "line": 41177,
+   "dialog": false
+  },
+  "_al_match_feature": {
+   "line": 41218,
+   "dialog": false
+  },
+  "_al_click_point_for": {
+   "line": 41238,
+   "dialog": false
+  },
+  "_al_ensure_foreground": {
+   "line": 41256,
+   "dialog": false
+  },
+  "_al_click_at": {
+   "line": 41293,
+   "dialog": false
+  },
+  "_af_load_entry_images": {
+   "line": 41365,
+   "dialog": false
+  },
+  "_af_draw_entry_button": {
+   "line": 41379,
+   "dialog": false
+  },
+  "_af_load_btn_images": {
+   "line": 41402,
+   "dialog": false
+  },
+  "_af_draw_play_button": {
+   "line": 41419,
+   "dialog": false
+  },
+  "_af_toplevel_hwnd": {
+   "line": 41461,
+   "dialog": false
+  },
+  "_af_raise_front": {
+   "line": 41476,
+   "dialog": false
+  },
+  "_af_handle_mouse": {
+   "line": 41516,
+   "dialog": false
+  },
+  "_af_mouse_click_edge": {
+   "line": 41580,
+   "dialog": false
+  },
+  "_af_click_rows_play": {
+   "line": 41598,
+   "dialog": false
+  },
+  "_af_draw_panel": {
+   "line": 41654,
+   "dialog": false
+  },
+  "_af_replay_actions": {
+   "line": 41763,
+   "dialog": false
+  },
+  "_af_send_key": {
+   "line": 41815,
+   "dialog": false
+  },
+  "_af_send_mouse": {
+   "line": 41821,
+   "dialog": false
+  },
+  "_af_send_wheel": {
+   "line": 41843,
+   "dialog": false
+  },
+  "_af_anchor_base_pos": {
+   "line": 41848,
+   "dialog": false
+  },
+  "_af_anchor_offset_const": {
+   "line": 41871,
+   "dialog": false
+  },
+  "_af_activate_game": {
+   "line": 41891,
+   "dialog": false
+  },
+  "_af_match_tpl_score": {
+   "line": 41917,
+   "dialog": false
+  },
+  "_af_match_tpl": {
+   "line": 41952,
+   "dialog": false
+  },
+  "_af_find_eval": {
+   "line": 41957,
+   "dialog": false
+  },
+  "_af_find_near_eval": {
+   "line": 41991,
+   "dialog": false
+  },
+  "_af_origin_xy": {
+   "line": 42031,
+   "dialog": false
+  },
+  "_af_person_xy": {
+   "line": 42060,
+   "dialog": false
+  },
+  "_af_do_action": {
+   "line": 42071,
+   "dialog": false
+  },
+  "_af_do_climb": {
+   "line": 42107,
+   "dialog": false
+  },
+  "_af_save_tpl_from_frame": {
+   "line": 42143,
+   "dialog": false
+  },
+  "_af_type_name": {
+   "line": 42170,
+   "dialog": false
+  },
+  "_af_node_size": {
+   "line": 42177,
+   "dialog": false
+  },
+  "_af_node_ports": {
+   "line": 42184,
+   "dialog": false
+  },
+  "_af_port_xy": {
+   "line": 42191,
+   "dialog": false
+  },
+  "_af_node_sub": {
+   "line": 42202,
+   "dialog": false
+  },
+  "_af_next": {
+   "line": 42245,
+   "dialog": false
+  },
+  "_af_auto_layout": {
+   "line": 42253,
+   "dialog": false
+  },
+  "_af_ask_text": {
+   "line": 42284,
+   "dialog": true
+  },
+  "_af_ask_multi": {
+   "line": 42586,
+   "dialog": true
+  },
+  "_af_ask_yes": {
+   "line": 42761,
+   "dialog": true
+  },
+  "_af_measure_dist": {
+   "line": 42841,
+   "dialog": false
+  },
+  "_af_open_node_dialog": {
+   "line": 42876,
+   "dialog": false
+  },
+  "_af_auto_title": {
+   "line": 42994,
+   "dialog": false
+  },
+  "_af_props_draw": {
+   "line": 43017,
+   "dialog": false
+  },
+  "_af_open_node_props": {
+   "line": 43366,
+   "dialog": false
+  },
+  "_af_toggle_record": {
+   "line": 43481,
+   "dialog": false
+  },
+  "_af_request_stop": {
+   "line": 43521,
+   "dialog": false
+  },
+  "_af_hint_post": {
+   "line": 43540,
+   "dialog": false
+  },
+  "_af_hint_build": {
+   "line": 43552,
+   "dialog": false
+  },
+  "_af_hint_win_ensure": {
+   "line": 43565,
+   "dialog": false
+  },
+  "_af_draw_hint_banner": {
+   "line": 43636,
+   "dialog": false
+  },
+  "_af_hint_clear": {
+   "line": 43713,
+   "dialog": false
+  },
+  "_af_start_record": {
+   "line": 43717,
+   "dialog": false
+  },
+  "_af_poll_record_result": {
+   "line": 43757,
+   "dialog": false
+  },
+  "_af_tk_thread_start": {
+   "line": 43786,
+   "dialog": false
+  },
+  "_af_tk_loop": {
+   "line": 43795,
+   "dialog": true
+  },
+  "_af_start_simple_record": {
+   "line": 43878,
+   "dialog": false
+  },
+  "_af_start_simple_record_legacy": {
+   "line": 43890,
+   "dialog": false
+  },
+  "_af_simple_win_thread": {
+   "line": 43912,
+   "dialog": false
+  },
+  "_af_simple_pump_thread": {
+   "line": 44090,
+   "dialog": false
+  },
+  "_af_simple_feed": {
+   "line": 44164,
+   "dialog": false
+  },
+  "_af_simple_finish": {
+   "line": 44178,
+   "dialog": false
+  },
+  "_af_rec_start": {
+   "line": 44250,
+   "dialog": false
+  },
+  "_af_rec_stop": {
+   "line": 44282,
+   "dialog": false
+  },
+  "_af_rec_pump": {
+   "line": 44308,
+   "dialog": false
+  },
+  "_af_ref_point": {
+   "line": 44325,
+   "dialog": false
+  },
+  "_af_cond_raw": {
+   "line": 44353,
+   "dialog": false
+  },
+  "_af_eval_cond": {
+   "line": 44385,
+   "dialog": false
+  },
+  "_af_reset_cond_state": {
+   "line": 44407,
+   "dialog": false
+  },
+  "_af_run_flow": {
+   "line": 44411,
+   "dialog": false
+  },
+  "_af_draw_node": {
+   "line": 44507,
+   "dialog": false
+  },
+  "_af_draw_editor": {
+   "line": 44543,
+   "dialog": false
+  },
+  "_af_editor_save": {
+   "line": 44673,
+   "dialog": false
+  },
+  "_af_editor_rec_tpl": {
+   "line": 44681,
+   "dialog": false
+  },
+  "_af_new_node": {
+   "line": 44691,
+   "dialog": false
+  },
+  "_af_editor_palette_click": {
+   "line": 44717,
+   "dialog": false
+  },
+  "_af_editor_palette_drop": {
+   "line": 44727,
+   "dialog": false
+  },
+  "_af_editor_list_click": {
+   "line": 44734,
+   "dialog": false
+  },
+  "_af_normalize_nodes": {
+   "line": 44775,
+   "dialog": false
+  },
+  "_open_action_flow_editor": {
+   "line": 44791,
+   "dialog": false
+  },
+  "_al_type_char": {
+   "line": 45004,
+   "dialog": false
+  },
+  "_al_type_text": {
+   "line": 45025,
+   "dialog": false
+  },
+  "_al_press_enter": {
+   "line": 45035,
+   "dialog": false
+  },
+  "_al_rebind_window": {
+   "line": 45041,
+   "dialog": false
+  },
+  "_al_abort": {
+   "line": 45064,
+   "dialog": false
+  },
+  "_al_goto_map_center": {
+   "line": 45072,
+   "dialog": false
+  },
+  "_al_finish": {
+   "line": 45107,
+   "dialog": false
+  }
+ },
+ "new_refs": {
+  "_add_log": [
+   "ui_common.py",
+   "ui_pages/chat.py",
+   "ui_pages/feature.py",
+   "ui_pages/home.py"
+  ],
+  "_af_open_manage": [
+   "ui_pages/home.py"
+  ],
+  "_af_play_selected": [
+   "ui_pages/home.py"
+  ],
+  "_af_sel": [
+   "ui_pages/home.py"
+  ],
+  "_af_store": [
+   "ui_pages/home.py"
+  ],
+  "_af_toast": [
+   "ui_pages/chat.py",
+   "ui_pages/home.py"
+  ],
+  "_al_accounts": [
+   "ui_pages/home.py"
+  ],
+  "_al_cfg": [
+   "ui_pages/home.py"
+  ],
+  "_al_encrypt_pwd": [
+   "ui_pages/home.py"
+  ],
+  "_al_open_rec_req": [
+   "ui_pages/home.py"
+  ],
+  "_al_pick_game_req": [
+   "ui_pages/home.py"
+  ],
+  "_al_save_accounts": [
+   "ui_pages/home.py"
+  ],
+  "_al_save_config": [
+   "ui_pages/home.py"
+  ],
+  "_ask_export_dir": [
+   "ui_common.py"
+  ],
+  "_auto_potion_enabled": [
+   "ui_pages/potion.py"
+  ],
+  "_bound_hit_line": [
+   "ui_pages/home.py"
+  ],
+  "_capture_map": [
+   "ui_common.py"
+  ],
+  "_capture_monster_feature": [
+   "ui_pages/feature.py"
+  ],
+  "_chat_ai_prompt": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_ai_reply_checked": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_ai_url": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_all_messages": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_colors": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_history": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_kw_cfg": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_my_name": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_ocr_toggle_req": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_reply_langs": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_send_test": [
+   "ui_pages/chat.py"
+  ],
+  "_chat_start_pick_color": [
+   "ui_pages/chat.py"
+  ],
+  "_clamp_ladder_jump_cfg": [
+   "ui_pages/home.py"
+  ],
+  "_clear_monster_features": [
+   "ui_pages/feature.py"
+  ],
+  "_create_plan": [
+   "ui_common.py"
+  ],
+  "_dedup_monster_templates": [
+   "ui_pages/feature.py"
+  ],
+  "_delete_map": [
+   "ui_common.py"
+  ],
+  "_delete_monster_template": [
+   "ui_pages/feature.py"
+  ],
+  "_delete_plan": [
+   "ui_common.py"
+  ],
+  "_delete_vital_template": [
+   "ui_pages/feature.py"
+  ],
+  "_detect_minimap": [
+   "ui_pages/home.py"
+  ],
+  "_dmg_templates": [
+   "ui_pages/feature.py"
+  ],
+  "_f4_x_answer": [
+   "dt_ui_pyqt.py"
+  ],
+  "_f4_x_ask": [
+   "dt_ui_pyqt.py"
+  ],
+  "_field_values": [
+   "ui_common.py",
+   "ui_pages/fight.py"
+  ],
+  "_find_map": [
+   "ui_common.py"
+  ],
+  "_flash_hint": [
+   "ui_pages/feature.py",
+   "ui_pages/home.py",
+   "ui_pages/potion.py"
+  ],
+  "_focused_field": [
+   "ui_pages/potion.py"
+  ],
+  "_get_bound_lines": [
+   "ui_common.py"
+  ],
+  "_get_fight_config": [
+   "ui_pages/fight.py"
+  ],
+  "_handle_dropdown_item": [
+   "ui_pages/home.py"
+  ],
+  "_handle_hotkey": [
+   "ui_pages/home.py"
+  ],
+  "_hpbar_templates": [
+   "ui_pages/feature.py"
+  ],
+  "_import_plan_file": [
+   "ui_common.py"
+  ],
+  "_import_plan_folder": [
+   "ui_common.py"
+  ],
+  "_key_inject_mode": [
+   "ui_pages/potion.py"
+  ],
+  "_ladder_jump_cfg": [
+   "ui_pages/home.py"
+  ],
+  "_last_input_change": [
+   "ui_pages/potion.py"
+  ],
+  "_learn_toggle": [
+   "ui_common.py"
+  ],
+  "_lie_alarm_clear_req": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_enabled": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_pick_req": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_poly_req": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_rm_req": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_save": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_shot_req": [
+   "ui_pages/lie.py"
+  ],
+  "_lie_alarm_snd_req": [
+   "ui_pages/lie.py"
+  ],
+  "_logs": [
+   "dt_ui_pyqt.py"
+  ],
+  "_lp_mode_req": [
+   "ui_pages/lie.py"
+  ],
+  "_map_display_ui": [
+   "ui_common.py"
+  ],
+  "_mon_off_x": [
+   "ui_pages/feature.py"
+  ],
+  "_mon_off_y": [
+   "ui_pages/feature.py"
+  ],
+  "_monster_feature_matches": [
+   "ui_pages/feature.py"
+  ],
+  "_monster_quick_add": [
+   "ui_pages/feature.py"
+  ],
+  "_monster_templates": [
+   "ui_pages/feature.py"
+  ],
+  "_monsters": [
+   "ui_pages/feature.py"
+  ],
+  "_no_cv_hint_win": [
+   "dt_ui_pyqt.py"
+  ],
+  "_num_field_replace": [
+   "ui_pages/potion.py"
+  ],
+  "_open_monster_feature_window": [
+   "ui_pages/feature.py"
+  ],
+  "_open_perf_dialog": [
+   "dt_ui_pyqt.py"
+  ],
+  "_panel_restore_req": [
+   "dt_ui_pyqt.py"
+  ],
+  "_plan_collapsed": [
+   "ui_common.py"
+  ],
+  "_pop_platform": [
+   "ui_pages/home.py"
+  ],
+  "_prev_key_states": [
+   "ui_pages/potion.py"
+  ],
+  "_prev_num_states": [
+   "ui_pages/potion.py"
+  ],
+  "_qt_overlay": [
+   "dt_ui_pyqt.py"
+  ],
+  "_qt_sel": [
+   "dt_ui_pyqt.py",
+   "ui_common.py"
+  ],
+  "_quick_add_save_req": [
+   "ui_pages/feature.py"
+  ],
+  "_rec": [
+   "ui_pages/home.py"
+  ],
+  "_relocate_now": [
+   "ui_pages/home.py"
+  ],
+  "_rename_map": [
+   "ui_common.py"
+  ],
+  "_rename_plan": [
+   "ui_common.py"
+  ],
+  "_rest_enabled": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_fight_elapsed": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_fight_platform_id": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_goto_request": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_goto_result": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_goto_sent_at": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_phase": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_phase_start": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_rest_platform_id": [
+   "ui_pages/fight.py"
+  ],
+  "_rest_save_cfg": [
+   "ui_pages/fight.py"
+  ],
+  "_restore_qt_panel": [
+   "ui_pages/chat.py"
+  ],
+  "_rlog": [
+   "ui_pages/home.py"
+  ],
+  "_role_char_dir": [
+   "ui_pages/feature.py"
+  ],
+  "_role_delete_character": [
+   "ui_pages/feature.py"
+  ],
+  "_role_has_anchor": [
+   "ui_pages/feature.py"
+  ],
+  "_role_new_character": [
+   "ui_pages/feature.py"
+  ],
+  "_role_pick_blocklist_region": [
+   "ui_pages/feature.py"
+  ],
+  "_role_rec": [
+   "ui_pages/feature.py"
+  ],
+  "_role_remove_anchor": [
+   "ui_pages/feature.py"
+  ],
+  "_role_rename_character": [
+   "ui_pages/feature.py"
+  ],
+  "_role_select_character": [
+   "ui_pages/feature.py"
+  ],
+  "_save_chat_colors": [
+   "ui_pages/chat.py"
+  ],
+  "_save_input_config": [
+   "ui_pages/fight.py",
+   "ui_pages/potion.py"
+  ],
+  "_save_ladder_templates": [
+   "ui_pages/home.py"
+  ],
+  "_save_match_sim": [
+   "ui_pages/feature.py"
+  ],
+  "_save_minimap_tri_templates": [
+   "ui_common.py"
+  ],
+  "_save_mon_off": [
+   "ui_pages/feature.py"
+  ],
+  "_save_monster_meta": [
+   "ui_pages/feature.py"
+  ],
+  "_save_role_recognize": [
+   "ui_pages/feature.py"
+  ],
+  "_save_to_route": [
+   "ui_common.py"
+  ],
+  "_save_vital_templates": [
+   "ui_pages/feature.py"
+  ],
+  "_select_yolo_model": [
+   "ui_pages/feature.py"
+  ],
+  "_selected_platforms": [
+   "ui_common.py"
+  ],
+  "_set_perf_level": [
+   "ui_common.py"
+  ],
+  "_set_plan_selected": [
+   "ui_common.py"
+  ],
+  "_start_random": [
+   "dt_ui_pyqt.py"
+  ],
+  "_stop_alert": [
+   "ui_pages/lie.py"
+  ],
+  "_stop_random": [
+   "dt_ui_pyqt.py"
+  ],
+  "_switch_route": [
+   "ui_common.py"
+  ],
+  "_tri_cap_req": [
+   "ui_common.py"
+  ],
+  "_tri_capture": [
+   "ui_common.py"
+  ],
+  "_tri_default_img": [
+   "ui_common.py"
+  ],
+  "_tri_get_slot": [
+   "ui_common.py"
+  ],
+  "_tri_set_slot": [
+   "ui_common.py"
+  ],
+  "_tri_sync_offsets_from_fields": [
+   "ui_common.py"
+  ],
+  "_ui_map_frame": [
+   "ui_pages/home.py"
+  ],
+  "_vital_decode_items": [
+   "ui_pages/feature.py"
+  ],
+  "_vital_export_items": [
+   "ui_pages/feature.py"
+  ],
+  "_vital_list": [
+   "ui_pages/feature.py"
+  ],
+  "_vital_tpl_sim": [
+   "ui_pages/feature.py"
+  ],
+  "addStretch": [
+   "ui_pages/chat.py",
+   "ui_pages/feature.py"
+  ],
+  "addWidget": [
+   "ui_pages/chat.py",
+   "ui_pages/feature.py",
+   "ui_pages/fight.py",
+   "ui_pages/potion.py"
+  ],
+  "adjusted": [
+   "ui_common.py"
+  ],
+  "bottom": [
+   "ui_common.py"
+  ],
+  "get": [
+   "ui_common.py"
+  ],
+  "height": [
+   "ui_common.py"
+  ],
+  "left": [
+   "ui_common.py"
+  ],
+  "render": [
+   "dt_ui_pyqt.py",
+   "ui_common.py"
+  ],
+  "right": [
+   "ui_common.py"
+  ],
+  "run": [
+   "dt_ui_pyqt.py"
+  ],
+  "setSpacing": [
+   "ui_pages/fight.py"
+  ],
+  "tick": [
+   "ui_pages/home.py"
+  ],
+  "top": [
+   "ui_common.py"
+  ],
+  "width": [
+   "ui_common.py"
+  ],
+  "xxx": [
+   "dt_ui_pyqt.py"
+  ]
+ }
+}

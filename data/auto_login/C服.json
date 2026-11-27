@@ -1,0 +1,217 @@
+{
+  "name": "C服",
+  "game": "",
+  "created": "2026-10-17 22:04:07",
+  "modified": "2026-10-18 23:00:26",
+  "version": 1,
+  "window_size": [
+    1280,
+    800
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "feature_rects": [],
+      "feature_templates": [],
+      "clicks": [
+        [
+          115,
+          133,
+          43,
+          46
+        ],
+        [
+          961,
+          112,
+          61,
+          22
+        ]
+      ],
+      "click_templates": [
+        "step_1_click_1.png",
+        "step_1_click_2.png"
+      ],
+      "role_rects": [],
+      "role_templates": [],
+      "wait_rects": [],
+      "wait_templates": [],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_1_full.jpg"
+    },
+    {
+      "step": 2,
+      "feature_rects": [],
+      "feature_templates": [],
+      "clicks": [
+        [
+          401,
+          243,
+          67,
+          31
+        ]
+      ],
+      "click_templates": [
+        "step_2_click_1.png"
+      ],
+      "role_rects": [],
+      "role_templates": [],
+      "wait_rects": [],
+      "wait_templates": [],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_2_full.jpg"
+    },
+    {
+      "step": 3,
+      "feature_rects": [],
+      "feature_templates": [],
+      "clicks": [
+        [
+          844,
+          603,
+          78,
+          32
+        ]
+      ],
+      "click_templates": [
+        "step_3_click_1.png"
+      ],
+      "role_rects": [],
+      "role_templates": [],
+      "wait_rects": [],
+      "wait_templates": [],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_3_full.jpg"
+    },
+    {
+      "step": 4,
+      "feature_rects": [],
+      "feature_templates": [],
+      "clicks": [],
+      "click_templates": [],
+      "role_rects": [],
+      "role_templates": [],
+      "wait_rects": [
+        [
+          573,
+          433,
+          133,
+          60
+        ]
+      ],
+      "wait_templates": [
+        "step_4_wait_1.png"
+      ],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_4_full.jpg"
+    },
+    {
+      "step": 5,
+      "feature_rects": [
+        [
+          187,
+          226,
+          50,
+          83
+        ]
+      ],
+      "feature_templates": [
+        "step_5_feature_1.png"
+      ],
+      "clicks": [
+        [
+          988,
+          290,
+          53,
+          33
+        ]
+      ],
+      "click_templates": [
+        "step_5_click_1.png"
+      ],
+      "role_rects": [],
+      "role_templates": [],
+      "wait_rects": [],
+      "wait_templates": [],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_5_full.jpg"
+    },
+    {
+      "step": 6,
+      "feature_rects": [
+        [
+          291,
+          136,
+          42,
+          55
+        ]
+      ],
+      "feature_templates": [
+        "step_6_feature_1.png"
+      ],
+      "clicks": [
+        [
+          1012,
+          223,
+          45,
+          26
+        ]
+      ],
+      "click_templates": [
+        "step_6_click_1.png"
+      ],
+      "role_rects": [
+        [
+          440,
+          443,
+          18,
+          52
+        ],
+        [
+          608,
+          436,
+          25,
+          65
+        ],
+        [
+          783,
+          436,
+          27,
+          65
+        ]
+      ],
+      "role_templates": [
+        "step_6_role_1.png",
+        "step_6_role_2.png",
+        "step_6_role_3.png"
+      ],
+      "wait_rects": [],
+      "wait_templates": [],
+      "account_rect": null,
+      "account_template": null,
+      "password_rect": null,
+      "password_template": null,
+      "wait_ms": 1000,
+      "screenshot_ref": "step_6_full.jpg"
+    }
+  ]
+}

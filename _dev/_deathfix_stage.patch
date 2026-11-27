@@ -1,0 +1,386 @@
+diff --git a/dt_main.py b/dt_main.py
+index 1712f15e..d37b0322 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -41018,8 +41018,28 @@ class MinimapRouteRecorder:
+                         _merged = _clipped
+                     # 怪物池帧间维持(独立模块):漏检帧不立即清锁,已锁定目标缓存窗内仍给坐标;
+                     # 失帧满面板「失帧清怪」N 才删,止住单帧漏检造成的锁/巡游振荡。
++                    # ★[2026-11-11 用户定稿·血条/血伤续命] 续命点=当前血条框中心；
++                    #   X 用面板「血条关联窗」，Y 用血伤检测带(上150/下 attack_y_down，同 _vital_search_cfg)；
++                    #   窗内条目 miss 归零(不删)，窗内全部续命，不只锁定那只。
++                    _vp = []
++                    try:
++                        # 血条框口径是 (x, y, w, h)，与 _in_skill 同源 → 中心 = x + w//2, y + h//2
++                        for _b in (self._vital_boxes() or []):
++                            _vp.append((int(_b[0]) + int(_b[2]) // 2,
++                                        int(_b[1]) + int(_b[3]) // 2))
++                    except Exception:
++                        _vp = []
++                    _vb = None
++                    try:
++                        _cfgv = self._vital_search_cfg()['hp']
++                        _vb = (int(getattr(self, '_vital_pool_win', 0) or 0),
++                               int(_cfgv[1] or 0), abs(int(_cfgv[2] or 0)))
++                    except Exception:
++                        _vb = None
+                     _merged = self._monster_pool.update(
+-                        _merged, int(_now_det * 1000), lock=getattr(self, '_b_lock', None))
++                        _merged, int(_now_det * 1000), lock=getattr(self, '_b_lock', None),
++                        vital_pts=_vp,
++                        vital_band=_vb)
+                     # 物品识别转嫁(2026-11-10):原直打_match_monster运行时写_pk_items已随直打删除,
+                     # 改由检测线程节流调通用_pk_scan_items(独立物品模板NCC,按寻怪范围过滤),喂通用捡物执行链。
+                     if _ch is not None and _now_det - float(getattr(self, '_pk_scan_last_t', 0) or 0) >= self._perf_val('bars_s'):
+@@ -41129,7 +41149,9 @@ class MinimapRouteRecorder:
+                     except Exception as _se:
+                         _debug_log("[识别B] 怪/血条快照发布异常:%s" % _se)
+                     try:
+-                        self._target_state.feed_monsters(_merged, now_ms=time.time() * 1000.0)
++                        # ★[2026-11-11 判死统一] 用本轮同一个时间戳喂，别用独立 time.time()
++                        #   造成"同一轮被算成两轮"→ 空帧计数翻倍、判死提前。
++                        self._target_state.feed_monsters(_merged, now_ms=int(_now_det * 1000))
+                     except Exception:
+                         pass
+                     # 【阶段一】B线程同帧算预备怪next(纯看和选、不发键),current一死主线同帧晋升,根治"打完一波发呆几秒"
+@@ -41344,8 +41374,19 @@ class MinimapRouteRecorder:
+             else:
+                 self._vital_far_spot = None
+             try:
++                # ★★[2026-11-11 用户定稿·判死唯一出口] 判死前的面板口径: 两个关联窗各管各的
++                #   ——怪用「怪物关联窗」、血条/伤害用「血伤关联窗」+ Y 血伤带。
++                try:
++                    _cfgw = self._vital_search_cfg()['hp']
++                    self._target_state.set_win(
++                        mon_win=int(getattr(self, '_mon_pool_win', 60) or 60),
++                        vital_win=int(getattr(self, '_vital_pool_win', 0) or 0),
++                        y_up=int(_cfgw[1] or 0),
++                        y_dn=abs(int(_cfgw[2] or 0)))
++                except Exception:
++                    pass
+                 self._target_state.feed_hp(_hp_now, now_ms=now_ms)
+-                self._target_state.feed_dmg(now_ms=now_ms, hit=bool(_dmg_now))
++                self._target_state.feed_dmg(now_ms=now_ms, dmg_boxes=_dmg_now)
+                 # ★[六号379b809] 血伤检测必有日志: 行为栏3秒一条, 取检测端本轮真值,
+                 #   与主线 _vital_boxes 是否为空无关(全模式都能看到血条/伤害认到了什么)。
+                 if now_ms - getattr(self, '_vital_scan_log_t', 0) >= 3000:
+@@ -41790,6 +41831,14 @@ class MinimapRouteRecorder:
+             if not _center_m and self._home_has_any():
+                 return
+             merged = _center_m   # 中心方向没怪时为空表=本帧不锁(等),满足"只锁中心方向"
++        # ★★[2026-11-11 用户定稿·判死唯一出口] 每轮把「判定对象」和「已出手」喂给判死模块:
++        #   判定对象=出手窗内那只怪(_judge_pos)，否则=当前锁点；只喂位置，不喂任何成败结论。
++        try:
++            self._target_state.set_target(_judge_pos or _bl)
++            self._target_state.set_attacked(bool(_attacked))
++            self._atk_attacked = bool(_attacked)
++        except Exception:
++            pass
+         _dl = combat_logic.combat_step(
+             # 平台锁怪X范围(用户2026-09-26最终定稿·动态):平台模式回调_platform_lock_x按光点在当前台位置动态给左右
+             # 可锁窗口距离(端外只留100px),别台/屏外不锁不追不瞬移出台;自由模式combat_mode=random不调回调=全图最近口径。
+@@ -41857,15 +41906,16 @@ class MinimapRouteRecorder:
+         # ★[2026-10-25 寻怪范围新机制]打死怪→随机延时(0.3~1.5s)→扩大范围搜下一个目标。
+         #   只在【真打死】时触发:drop=True 且【已确认过血条/伤害】(hp_confirmed=True)才算打死一只真怪;
+         #   空怪/背景误检(drop 但从没见血)不算——那种情况要立刻换怪,不该等随机延时。
+-        if _drop and _old is not None:
+-            try:
+-                if _dl.get('hp_confirmed') or self._b_hp_confirmed:
+-                    self._far_note_kill(now_ms)
+-                elif _attacked and not _has_dmg_alive:
+-                    # ★[2026-11-01 23:37 用户「怪没了这个点还在,留了一二秒,对着他打」]
+-                    #   空怪型判死(出过手+没伤害+没血条):死亡动画/残影还在被模板匹配,池条目会
+-                    #   自然续命1~2秒→刚清锁又被锁回同一点反复空挥。这里直接删掉池里该位置条目,
+-                    #   换目标、不再回头(重选时若怪真在旁边会重新检出重新锁,无副作用)。
++        # ★★[2026-11-11 用户定稿·判死唯一出口] 「他说死了就换怪」：
++        #   判定只读 target_state.is_empty / dead_kind（血伤关联窗 + 面板失帧换怪），
++        #   combat_logic 的 drop 不再参与这里的生杀。
++        if _old is not None and self._target_state.is_empty:
++            _dk = self._target_state.dead_kind
++            try:
++                if _dk == 'KILL':
++                    self._far_note_kill(now_ms)          # 打死:0.3~1.5s 后扩大范围搜下一只
++                elif _dk == 'PHANTOM':
++                    # 空怪/假怪:直接删掉池里该位置条目,换目标不回头
+                     _ox2, _oy2 = int(_old[0]), int(_old[1])
+                     self._monster_pool.remove_near(_ox2, _oy2, 60, 60)
+                     _debug_log("[空怪] 判空(X=%d,Y=%d) → 池条目直接删除,换目标不回头" % (_ox2, _oy2))
+@@ -44385,7 +44433,7 @@ class MinimapRouteRecorder:
+             # 不用 _combat_target_attacked(它要等B判死才清,会一直真=松手后又空按)
+             _engaged = bool(getattr(self, '_inr_sticky', False) or _hold_vk is not None)
+             _first_ok = bool(_raw_hit_now and abs(t_cx - px) <= stop_range and _y_band_ok)
+-            _has_vital = bool(self._vital_boxes())   # ★[2026-11-06]显式1帧容忍(出手判定)
++            _has_vital = self._target_state.hit_this_round   # ★判死唯一出口:本轮血伤关联窗内有没有血伤
+             # ★★[2026-11-03 22:37 用户「血伤是可以识别到的」→ 打一半停手的真因]
+             #   怪点漏检一帧,B就出【锚定包】(anchor_only=True);原来出手门把它当"不许打",
+             #   于是血伤还在也松手 —— 违背定稿§三「出手后只认血条/伤害数字,不再看怪点」。
+diff --git a/target_state.py b/target_state.py
+index 469d6d24..493098ea 100644
+--- a/target_state.py
++++ b/target_state.py
+@@ -32,7 +32,10 @@ MODULE_NAME = "目标状态"
+ 
+ # ---- 窗口（要调只改这里）----
+ ROUND_FRESH_MS = 1500.0   # 本轮真命中的新鲜窗：超过这个时间没更新，round_* 不再当真
+-ROUND_TOL_MS = 200.0      # 同一检测轮内各 feed 的时间戳容差；超过=进入新一轮（YOLO慢档≥350ms）
++ROUND_TOL_MS = 50.0       # 同一检测轮内各 feed 的时间戳容差；超过=进入新一轮
++# ★★[2026-11-11 用户定稿·根因] 原来是 200ms，而检测周期约 100ms → 三通道永远落在同一轮、
++#   _empty_frames 只可能是 0/1，永远到不了「失帧换怪」5 → is_empty 恒 False → 打完不停。
++#   改成 50ms：同一轮的三次 feed（几百微秒内）仍算一轮，下一轮（≈100ms 后）必然开新轮。
+ 
+ 
+ class TargetState(object):
+@@ -50,6 +53,16 @@ class TargetState(object):
+         self._monster_n = 0
+         self._hp_n = 0
+         self._dmg_n = 0
++        # ★★[2026-11-11 用户定稿·判死唯一出口] 关联窗 + 判死分类
++        #   两个窗各管各的：怪用「怪物关联窗」、血条/伤害用「血伤关联窗」(含 Y 血伤带)。
++        #   窗外的框/点不算这只怪的证据 → 别只怪的血条救不活当前目标。
++        self._target_pos = None      # 判定对象位置 (x,y)；None=没有对象
++        self._mon_win = 60           # 面板「怪物关联窗」mon_pool_win
++        self._vital_win = 0          # 面板「血伤关联窗」vital_pool_win（0=不限）
++        self._y_up = 150             # 血伤带 Y 上（基点上方 px）
++        self._y_dn = 0               # 血伤带 Y 下（基点下方 px）
++        self._ever_hp = False        # 曾见血伤（区分「打死」与「假怪」）
++        self._attacked = False       # 已出手（未出手不判死）
+         # 失帧换怪门限（面板帧数，默认5）；连续空帧计数
+         self._miss_max = 5
+         self._empty_frames = 0
+@@ -64,13 +77,63 @@ class TargetState(object):
+ 
+     # ---------------- 配置（外部面板传入）----------------
+     def set_miss_max(self, n):
+-        """面板「失帧换怪」帧数（vital_miss_max，2-20）：连续多少轮全空才判死。"""
++        """面板「失帧换怪」帧数（vital_miss_max，2-20）：血伤通道连续多少轮全空才判死。"""
+         with self._lock:
+             try:
+                 self._miss_max = max(1, int(n))
+             except Exception:
+                 pass
+ 
++    def set_win(self, mon_win=None, vital_win=None, y_up=None, y_dn=None):
++        """面板两个关联窗 + 血伤带 Y（各管各的：怪用 mon_win，血条/伤害用 vital_win+Y）。"""
++        with self._lock:
++            if mon_win is not None:
++                self._mon_win = max(0, int(mon_win))
++            if vital_win is not None:
++                self._vital_win = max(0, int(vital_win))
++            if y_up is not None:
++                self._y_up = max(0, int(y_up))
++            if y_dn is not None:
++                self._y_dn = max(0, int(y_dn))
++
++    def set_target(self, pos):
++        """判定对象位置 (x,y) 或 None。窗过滤以它为中心；换了对象就清「曾见血伤」和空帧计数。"""
++        with self._lock:
++            try:
++                np_ = (int(pos[0]), int(pos[1])) if pos else None
++            except Exception:
++                np_ = None
++            if np_ != self._target_pos:
++                self._ever_hp = False
++                self._empty_frames = 0
++            self._target_pos = np_
++
++    def set_attacked(self, flag):
++        """已出手标志：出过手才允许判「假怪」；走近/转身/跳打过程不判死。"""
++        with self._lock:
++            self._attacked = bool(flag)
++
++    def _in_band(self, cx, cy, vital=False):
++        """点(框中心)是否在判定对象的关联窗内。vital=True 用血伤窗(含 Y 带)，否则怪物窗。
++        对象为空 → 不算这只怪的证据。须持锁调用。"""
++        t = self._target_pos
++        if not t:
++            return False
++        try:
++            dx = int(cx) - int(t[0])
++            dy = int(cy) - int(t[1])
++            if vital:
++                w = int(self._vital_win or 0)
++                if w > 0 and abs(dx) > w:
++                    return False
++                return (-int(self._y_up or 0)) <= dy <= int(self._y_dn or 0)
++            w = int(self._mon_win or 0)
++            if w <= 0:
++                return True
++            return (abs(dx) + abs(dy)) <= w
++        except Exception:
++            return False
++
+     # ---------------- 输入（外部检测端喂）----------------
+     def set_run(self, running):
+         """运行闸：停机即清所有命中与空帧计数，避免残留框继续参与判活。"""
+@@ -82,6 +145,9 @@ class TargetState(object):
+                 self._empty_frames = 0
+                 self._round_t = 0.0
+                 self._r_mon = self._r_hp = self._r_dmg = False
++                self._ever_hp = False
++                self._attacked = False
++                self._target_pos = None
+ 
+     def _roll_round(self, now):
+         """若 now 已进入新检测轮：先结算上一轮空帧，再开新轮。须持锁调用。"""
+@@ -98,47 +165,81 @@ class TargetState(object):
+         self._r_mon = self._r_hp = self._r_dmg = False
+ 
+     def feed_monsters(self, monsters, now_ms=None):
+-        """怪表（YOLO 识别结果）。非空=本轮真有怪，记真命中时刻。"""
++        """怪表（YOLO 识别结果）。★只把「怪物关联窗」内的真检出记为当轮有怪证据；
++        计数不参与判死（判死只在血伤通道），也不清零失帧计数。"""
+         now = self._now(now_ms)
+         try:
+-            n = len(monsters or ())
++            boxes = list(monsters or ())
+         except Exception:
+-            n = 0
++            boxes = []
+         with self._lock:
+             self._roll_round(now)
+             self._last_data_t = now
+-            self._monster_n = n
+-            if n > 0:
++            self._monster_n = len(boxes)
++            if boxes:
+                 self._monster_t = now
+-                self._r_mon = True
+-                self._empty_frames = 0
++                for _b in boxes:
++                    try:
++                        if self._in_band((int(_b[0]) + int(_b[2])) // 2,
++                                         (int(_b[1]) + int(_b[3])) // 2):
++                            self._r_mon = True
++                            break
++                    except Exception:
++                        continue
+ 
+     def feed_hp(self, hp_boxes, now_ms=None):
+-        """血条命中框。非空=本轮真有血条，记真命中时刻。"""
++        """血条命中框 (x,y,w,h)。★只有落在判定对象「血伤关联窗」（含 Y 带）内的命中才算
++        这只怪的血伤证据——窗外的血条（别只怪/残影）不再延长当前目标的存活。"""
+         now = self._now(now_ms)
+         try:
+-            n = len(hp_boxes or ())
++            boxes = list(hp_boxes or ())
+         except Exception:
+-            n = 0
++            boxes = []
+         with self._lock:
+             self._roll_round(now)
+             self._last_data_t = now
+-            self._hp_n = n
+-            if n > 0:
++            self._hp_n = len(boxes)
++            nd = 0
++            for _b in boxes:
++                try:
++                    if self._in_band(int(_b[0]) + int(_b[2]) // 2,
++                                     int(_b[1]) + int(_b[3]) // 2, vital=True):
++                        nd += 1
++                except Exception:
++                    continue
++            if nd > 0:
+                 self._hp_t = now
+                 self._r_hp = True
++                self._ever_hp = True
+                 self._empty_frames = 0
+ 
+-    def feed_dmg(self, now_ms=None, hit=False):
+-        """伤害数字。hit=True=本轮真出伤害，记真命中时刻。"""
++    def feed_dmg(self, now_ms=None, hit=False, dmg_boxes=None):
++        """伤害数字。给了 dmg_boxes 就按「血伤关联窗」过滤后判命中；没给沿用 hit（旧口径）。"""
+         now = self._now(now_ms)
++        boxes = None
++        if dmg_boxes is not None:
++            try:
++                boxes = list(dmg_boxes or ())
++            except Exception:
++                boxes = []
+         with self._lock:
+             self._roll_round(now)
+             self._last_data_t = now
++            if boxes is not None:
++                nd = 0
++                for _b in boxes:
++                    try:
++                        if self._in_band(int(_b[0]) + int(_b[2]) // 2,
++                                         int(_b[1]) + int(_b[3]) // 2, vital=True):
++                            nd += 1
++                    except Exception:
++                        continue
++                hit = nd > 0
+             self._dmg_n = 1 if hit else 0
+             if hit:
+                 self._dmg_t = now
+                 self._r_dmg = True
++                self._ever_hp = True
+                 self._empty_frames = 0
+ 
+     # ---------------- 判定（唯一口径，只在这里算）----------------
+@@ -172,6 +273,12 @@ class TargetState(object):
+         d = self._read()
+         return d["run"] and self._round_true(d["mt"], d["now"])
+ 
++    @property
++    def hit_this_round(self):
++        """本轮「血伤关联窗」内是否有血伤证据（血条或伤害）。松手/继续攻击只看这个。"""
++        with self._lock:
++            return bool(self._running and (self._r_hp or self._r_dmg))
++
+     @property
+     def round_hp(self):
+         d = self._read()
+@@ -231,17 +338,37 @@ class TargetState(object):
+ 
+     @property
+     def is_empty(self):
+-        """连续 miss_max 个检测轮怪/血/伤害全空 = 当前怪判死，应换目标。"""
++        """★★[2026-11-11 用户定稿·判死唯一出口] 当前怪死没死，全项目只看这一个。
++        口径：只数【血伤通道】（血条/伤害），只认落在判定对象「血伤关联窗」内的命中；
++        连续 miss_max 个检测轮（面板「失帧换怪」=5）窗内无命中 = 判死。
++        - 没有判定对象 → True（IDLE，没有可打的目标）
++        - 未出手且从未见血伤 → False（走近/转身中不判死，防半路丢锁横跳）
++        - 出过手 → 满 miss_max 轮即判死（打死或假怪，由 dead_kind 区分）
++        怪通道（面板「失帧清怪」）只决定池里删不删条目，不参与这里的判死。"""
+         d = self._read()
+         if not d["run"]:
+             return True
+-        # 从未命中过任何目标（怪/血/伤害时刻全0）= 本来就空
+-        if not (d["mt"] or d["ht"] or d["dt"]):
+-            return True
+-        # 命中过：连续空帧达面板门限才判死，宽限内不松手（当前轮实时纳入）
+         with self._lock:
++            if self._target_pos is None:
++                return True
++            if not self._attacked and not self._ever_hp:
++                return False
+             return self._effective_empty() >= int(self._miss_max)
+ 
++    @property
++    def dead_kind(self):
++        """判死分类（只在 is_empty=True 时有意义）：
++        KILL=曾见血伤→打死；PHANTOM=从未见血伤且已出手→空怪/假怪；
++        LOST=从未见血伤且未出手→目标丢失；IDLE=没有判定对象。"""
++        if not self.is_empty:
++            return ''
++        with self._lock:
++            if self._target_pos is None:
++                return 'IDLE'
++            if self._ever_hp:
++                return 'KILL'
++            return 'PHANTOM' if self._attacked else 'LOST'
++
+     def snapshot(self):
+         """只读快照（诊断/日志用），不含可变引用。"""
+         d = self._read()
+@@ -254,6 +381,9 @@ class TargetState(object):
+             "has_dmg": self._round_true(d["dt"], d["now"]),
+             "has_target": self.has_target,
+             "is_empty": self.is_empty,
++            "dead_kind": self.dead_kind,
++            "hit_round": self.hit_this_round,
++            "ever_hp": bool(getattr(self, '_ever_hp', False)),
+             "round_hit": self.round_hit,
+             "empty_frames": eff_empty,
+             "miss_max": d["miss_max"],

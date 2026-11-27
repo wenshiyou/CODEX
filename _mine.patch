@@ -1,0 +1,112 @@
+diff --git a/dt_main.py b/dt_main.py
+index f4c0e9c..4a985b2 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -21470,6 +21472,13 @@ class MinimapRouteRecorder:
+                 _skH = int(_vsim['hp'][0])
+                 res.append((1.0, _vpx - _skH, _vpy - int(_vsim['hp'][1]), _skH * 2,
+                             int(_vsim['hp'][1]) - int(_vsim['hp'][2]), 'HPZONE', 1.0, True))
++                # ★★[2026-11-04 13:10 用户「二个框一起弄」]技能框也画在快速添加:
++                #   X=±面板技能范围(atk1_distance),Y=面板攻击带(attack_y_up~-attack_y_down)。
++                _skrS = max(1, int((self._get_fight_config() or {}).get("atk1_distance", 80) or 80))
++                _ayu = abs(int((self._get_fight_config() or {}).get("attack_y_up", -65) or -65))
++                _ayd = int((self._get_fight_config() or {}).get("attack_y_down", 20) or 20)
++                res.append((1.0, _vpx - _skrS, _vpy - _ayu, _skrS * 2, _ayu + _ayd,
++                            'SKTZONE', 1.0, True))
+         except Exception:
+             pass
+         return res
+@@ -21567,17 +21576,25 @@ class MinimapRouteRecorder:
+                     else:
+                         _vcol, _wedge = (0, 200, 0), (255, 255, 255)
+                     if _vlab == "HPZONE":
+-                        _vcol, _wedge = (0, 255, 255), (0, 80, 255)
++                        _vcol, _wedge = (0, 165, 255), (0, 80, 255)   # 橙(用户13:11)
++                    elif _vlab == "SKTZONE":
++                        _vcol, _wedge = (0, 230, 90), (0, 80, 255)
+                     _vx1, _vy1 = int(_vx), int(_vy)
+                     _vx2 = _vx1 + max(1, int(_vw))
+                     _vy2 = _vy1 + max(1, int(_vh))
+                     cv2.rectangle(disp, (_vx1 - 1, _vy1 - 1), (_vx2 + 1, _vy2 + 1), _wedge, 1)  # 白描边
+                     cv2.rectangle(disp, (_vx1, _vy1), (_vx2, _vy2), _vcol, 1)                   # 绿框
++                    # ★[2026-11-04 13:11 用户「写个名字在框上方的中间」]范围框标签=框顶居中
++                    _lx = _vx1
++                    if _vlab in ("HPZONE", "SKTZONE"):
++                        (_tw2, _th2) = cv2.getTextSize(_vlab, cv2.FONT_HERSHEY_SIMPLEX,
++                                                       0.45, 1)[0]
++                        _lx = int(_vx1 + _vw / 2.0 - _tw2 / 2.0)
+                     cv2.putText(disp, "%s%s" % (_vlab, "" if _vok else " low"),
+-                                (_vx1, max(12, _vy1 - 4)),
++                                (_lx, max(12, _vy1 - 4)),
+                                 cv2.FONT_HERSHEY_SIMPLEX, 0.45, _wedge, 3, cv2.LINE_AA)          # 白描边字
+                     cv2.putText(disp, "%s%s" % (_vlab, "" if _vok else " low"),
+-                                (_vx1, max(12, _vy1 - 4)),
++                                (_lx, max(12, _vy1 - 4)),
+                                 cv2.FONT_HERSHEY_SIMPLEX, 0.45, _vcol, 1, cv2.LINE_AA)           # 绿字
+                 except Exception:
+                     continue
+@@ -39242,6 +39259,43 @@ class MinimapRouteRecorder:
+                 _debug_log("[常开模板] 伤害匹配异常: %s" % _vd)
+         _hp_now = [(h[1], h[2], h[3], h[4]) for h in _hits]
+         _dmg_now = [(h[1], h[2], h[3], h[4]) for h in _dhits]
++        # ★★[2026-11-04 13:09 用户「有血伤出现,还要检测出现的距离是不是在技能范围内,要不就会空打」]
++        #   血伤带(X±180)比技能范围大,里面的血伤可能来自打不到的怪 → 只算【技能范围内】的:
++        #   X 距人物 ≤ 打怪范围+10,Y 在面板攻击带内(±10 容差,容纳血条/数字的框高)。
++        #   范围外的血伤不采信 → 信号断 → 按面板帧数松手换怪,不会对着远处的血条空按。
++        try:
++            _fcp = self._get_fight_config() or {}
++            _skr = max(30, int(_fcp.get("atk1_distance", 80) or 80)) + 10
++            _ayu = abs(int(_fcp.get("attack_y_up", -65) or -65)) + 10
++            _ayd = int(_fcp.get("attack_y_down", 20) or 20) + 10
++            _ppx = int(px) if px is not None else 0
++            _ppy = int(py) if py is not None else 0
++
++            def _in_skill(b):
++                _bcx = int(b[0]) + int(b[2]) // 2
++                _bcy = int(b[1]) + int(b[3]) // 2
++                return (abs(_bcx - _ppx) <= _skr
++                        and -_ayu <= (_bcy - _ppy) <= _ayd)
++            _allb = list(_hp_now) + list(_dmg_now)
++            _hp_now = [b for b in _hp_now if _in_skill(b)]
++            _dmg_now = [b for b in _dmg_now if _in_skill(b)]
++            # ★[2026-11-04 13:09 用户「不在范围内,向前移动后再打」]范围外的血伤:记录最近一处,
++            #   新链据此朝它移动,走近了(进技能范围)自然转成压住打。
++            if _hp_now or _dmg_now:
++                self._vital_far_spot = None
++            elif _allb:
++                _best = None
++                for _b in _allb:
++                    _bcx = int(_b[0]) + int(_b[2]) // 2
++                    _bcy = int(_b[1]) + int(_b[3]) // 2
++                    if _best is None or abs(_bcx - _ppx) < abs(_best[0] - _ppx):
++                        _best = (_bcx, _bcy)
++                if _best:
++                    self._vital_far_spot = (_best[0], _best[1], now_ms)
++            else:
++                self._vital_far_spot = None
++        except Exception:
++            pass
+         # [诊断] 每2秒一条:锚点/搜索带/血条命中/伤害命中 —— 一眼看出带子在哪、扫到几个
+         try:
+             if now_ms - float(getattr(self, '_vscan_diag_t', 0) or 0) >= 2000:
+@@ -41370,6 +41424,20 @@ class MinimapRouteRecorder:
+             # 只松"我们自己按下的"那一刀;旧链按住的别抢(否则两套每帧互按互松=日志刷屏+键抖)
+             if getattr(self, '_dt_holding', False):
+                 self._dt_attack_off("无目标")
++            # ★★[2026-11-04 13:09 用户「如果不是在范围内,向前移动后再打」]
++            #   血伤在技能范围外(带内刚扫到的)→ 朝它走:方向按它在人物的哪一侧;
++            #   走进范围后这一帧自然转成 压住攻击。
++            _fs = getattr(self, '_vital_far_spot', None)
++            if _fs and (now - float(_fs[2])) <= 1200:
++                _gol = "right" if int(_fs[0]) >= px else "left"
++                self._set_combat_move(_gol)
++                self._d_side = 1 if _gol == "right" else -1
++                self._d_empty_t = now
++                if now - float(getattr(self, '_d_far_log_t', 0) or 0) >= 2000:
++                    self._d_far_log_t = now
++                    _debug_log("[直打·新链] 血伤在范围外(X%d Y%d) → 向%s移动后再打"
++                               % (int(_fs[0]), int(_fs[1]), "右" if _gol == "right" else "左"))
++                return True
+             self._d_empty_t = now
+             self._d_side = 0
+             if now - float(getattr(self, '_d_hand_t', 0) or 0) >= 3000:

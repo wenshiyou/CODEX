@@ -1,0 +1,3220 @@
+[
+ {
+  "name": "_abort_unreachable_target",
+  "line": 33443,
+  "callers": [
+   "_unblock_tick"
+  ]
+ },
+ {
+  "name": "_af_ask_multi",
+  "line": 42607,
+  "callers": [
+   "_af_open_node_dialog"
+  ]
+ },
+ {
+  "name": "_af_auto_layout",
+  "line": 42274,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_auto_title",
+  "line": 43015,
+  "callers": [
+   "_af_open_node_props",
+   "_af_props_draw"
+  ]
+ },
+ {
+  "name": "_af_click_rows_play",
+  "line": 41619,
+  "callers": [
+   "_af_handle_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_af_do_action",
+  "line": 42092,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_draw_editor",
+  "line": 44564,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_draw_entry_button",
+  "line": 41400,
+  "callers": [
+   "_af_draw_panel"
+  ]
+ },
+ {
+  "name": "_af_draw_hint_banner",
+  "line": 43657,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_af_draw_node",
+  "line": 44528,
+  "callers": [
+   "_af_draw_editor"
+  ]
+ },
+ {
+  "name": "_af_draw_panel",
+  "line": 41675,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_af_draw_play_button",
+  "line": 41440,
+  "callers": [
+   "_af_draw_panel"
+  ]
+ },
+ {
+  "name": "_af_editor_list_click",
+  "line": 44755,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_editor_palette_click",
+  "line": 44738,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_editor_palette_drop",
+  "line": 44748,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_editor_rec_tpl",
+  "line": 44702,
+  "callers": [
+   "_af_editor_list_click"
+  ]
+ },
+ {
+  "name": "_af_editor_save",
+  "line": 44694,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_eval_cond",
+  "line": 44406,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_find_eval",
+  "line": 41978,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_find_near_eval",
+  "line": 42012,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_handle_mouse",
+  "line": 41537,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_af_hint_clear",
+  "line": 43734,
+  "callers": [
+   "_af_simple_finish"
+  ]
+ },
+ {
+  "name": "_af_hint_post",
+  "line": 43561,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_af_hint_win_ensure",
+  "line": 43586,
+  "callers": [
+   "_af_draw_hint_banner"
+  ]
+ },
+ {
+  "name": "_af_load_btn_images",
+  "line": 41423,
+  "callers": [
+   "_af_draw_play_button"
+  ]
+ },
+ {
+  "name": "_af_load_entry_images",
+  "line": 41386,
+  "callers": [
+   "_af_draw_entry_button"
+  ]
+ },
+ {
+  "name": "_af_match_tpl_score",
+  "line": 41938,
+  "callers": [
+   "_af_origin_xy",
+   "_af_props_draw"
+  ]
+ },
+ {
+  "name": "_af_measure_dist",
+  "line": 42862,
+  "callers": [
+   "_af_open_node_dialog"
+  ]
+ },
+ {
+  "name": "_af_mouse_click_edge",
+  "line": 41601,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_af_new_node",
+  "line": 44712,
+  "callers": [
+   "_af_editor_palette_click",
+   "_af_editor_palette_drop"
+  ]
+ },
+ {
+  "name": "_af_next",
+  "line": 42266,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_node_ports",
+  "line": 42205,
+  "callers": [
+   "_af_draw_node",
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_node_size",
+  "line": 42198,
+  "callers": [
+   "_af_draw_editor",
+   "_af_draw_node",
+   "_af_port_xy",
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_node_sub",
+  "line": 42223,
+  "callers": [
+   "_af_draw_node",
+   "_af_open_node_dialog"
+  ]
+ },
+ {
+  "name": "_af_normalize_nodes",
+  "line": 44796,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_open_node_dialog",
+  "line": 42897,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_open_node_props",
+  "line": 43387,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_origin_xy",
+  "line": 42052,
+  "callers": [
+   "_af_props_draw"
+  ]
+ },
+ {
+  "name": "_af_person_xy",
+  "line": 42081,
+  "callers": [
+   "_af_origin_xy"
+  ]
+ },
+ {
+  "name": "_af_port_xy",
+  "line": 42212,
+  "callers": [
+   "_af_draw_editor",
+   "_af_draw_node",
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_props_draw",
+  "line": 43038,
+  "callers": [
+   "_af_open_node_props"
+  ]
+ },
+ {
+  "name": "_af_rec_pump",
+  "line": 44329,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_rec_start",
+  "line": 44271,
+  "callers": [
+   "_af_editor_list_click"
+  ]
+ },
+ {
+  "name": "_af_rec_stop",
+  "line": 44303,
+  "callers": [
+   "_af_editor_list_click",
+   "_af_rec_pump",
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_reset_cond_state",
+  "line": 44428,
+  "callers": [
+   "_af_run_flow"
+  ]
+ },
+ {
+  "name": "_af_run_flow",
+  "line": 44432,
+  "callers": [
+   "_open_action_flow_editor"
+  ]
+ },
+ {
+  "name": "_af_save_tpl_from_frame",
+  "line": 42164,
+  "callers": [
+   "_af_props_draw"
+  ]
+ },
+ {
+  "name": "_af_simple_feed",
+  "line": 44185,
+  "callers": [
+   "_af_simple_pump_thread"
+  ]
+ },
+ {
+  "name": "_af_simple_finish",
+  "line": 44199,
+  "callers": [
+   "_af_simple_win_thread",
+   "_af_tk_loop"
+  ]
+ },
+ {
+  "name": "_af_simple_pump_thread",
+  "line": 44111,
+  "callers": [
+   "_af_simple_win_thread"
+  ]
+ },
+ {
+  "name": "_af_type_name",
+  "line": 42191,
+  "callers": [
+   "_af_draw_editor",
+   "_af_draw_node",
+   "_af_editor_palette_click",
+   "_af_editor_palette_drop"
+  ]
+ },
+ {
+  "name": "_al_alive_cap_drawing_now",
+  "line": 38874,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_al_alive_capture",
+  "line": 40599,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_alive_check_once",
+  "line": 40709,
+  "callers": [
+   "_al_alive_dlg_tick"
+  ]
+ },
+ {
+  "name": "_al_alive_dlg_close",
+  "line": 40810,
+  "callers": [
+   "_al_alive_dlg_confirm",
+   "_al_alive_dlg_tick"
+  ]
+ },
+ {
+  "name": "_al_alive_dlg_confirm",
+  "line": 40800,
+  "callers": [
+   "_al_alive_open_dlg"
+  ]
+ },
+ {
+  "name": "_al_alive_dlg_tick",
+  "line": 40772,
+  "callers": [
+   "_al_alive_dlg_tick",
+   "_al_alive_open_dlg"
+  ]
+ },
+ {
+  "name": "_al_alive_load",
+  "line": 40584,
+  "callers": [
+   "_al_startup"
+  ]
+ },
+ {
+  "name": "_al_alive_open_capture_dlg",
+  "line": 40615,
+  "callers": [
+   "_al_alive_capture"
+  ]
+ },
+ {
+  "name": "_al_alive_open_dlg",
+  "line": 40737,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_al_apply_import_payload",
+  "line": 40007,
+  "callers": [
+   "_al_recipe_import_dialog"
+  ]
+ },
+ {
+  "name": "_al_build_export_payload",
+  "line": 39990,
+  "callers": [
+   "_al_recipe_export_dialog"
+  ]
+ },
+ {
+  "name": "_al_close_account_manager",
+  "line": 38248,
+  "callers": [
+   "_al_open_account_manager"
+  ]
+ },
+ {
+  "name": "_al_close_role_dropdown",
+  "line": 38028,
+  "callers": [
+   "_al_handle_mouse"
+  ]
+ },
+ {
+  "name": "_al_dbg_draw",
+  "line": 38824,
+  "callers": [
+   "_al_rec_drawing_now"
+  ]
+ },
+ {
+  "name": "_al_decrypt_pwd",
+  "line": 37745,
+  "callers": [
+   "_al_open_account_manager"
+  ]
+ },
+ {
+  "name": "_al_delete_recipe",
+  "line": 40035,
+  "callers": [
+   "_al_open_recipe_manager"
+  ]
+ },
+ {
+  "name": "_al_draw_input_box",
+  "line": 37881,
+  "callers": [
+   "_draw_auto_login_fight"
+  ]
+ },
+ {
+  "name": "_al_draw_role_choice",
+  "line": 37843,
+  "callers": [
+   "_draw_auto_login_fight"
+  ]
+ },
+ {
+  "name": "_al_ensure_foreground",
+  "line": 41277,
+  "callers": [
+   "_af_simple_win_thread"
+  ]
+ },
+ {
+  "name": "_al_game_alive",
+  "line": 38341,
+  "callers": [
+   "_al_startup"
+  ]
+ },
+ {
+  "name": "_al_handle_mouse",
+  "line": 37895,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_al_launch_game",
+  "line": 38259,
+  "callers": [
+   "_al_startup"
+  ]
+ },
+ {
+  "name": "_al_load_accounts",
+  "line": 37681,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_al_load_config",
+  "line": 37656,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_al_load_recipe",
+  "line": 38918,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_open_recipe_manager",
+   "_al_rec_on_pick_combo",
+   "_al_rename_recipe"
+  ]
+ },
+ {
+  "name": "_al_log_route",
+  "line": 18649,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_al_new_recipe_data",
+  "line": 38912,
+  "callers": [
+   "_al_load_recipe",
+   "_al_open_rec_window",
+   "_al_rec_on_pick_combo"
+  ]
+ },
+ {
+  "name": "_al_open_account_manager",
+  "line": 38102,
+  "callers": [
+   "_al_handle_mouse"
+  ]
+ },
+ {
+  "name": "_al_open_rec_window",
+  "line": 38494,
+  "callers": [
+   "_al_handle_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_al_open_recipe_manager",
+  "line": 40232,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_pick_account_file",
+  "line": 37779,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_al_pick_game_path",
+  "line": 37937,
+  "callers": [
+   "_al_handle_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_al_pick_role_choice",
+  "line": 38020,
+  "callers": [
+   "_al_handle_mouse"
+  ]
+ },
+ {
+  "name": "_al_rec_box_canvas_rect",
+  "line": 39513,
+  "callers": [
+   "_al_rec_draw_boxes",
+   "_al_rec_hit_box"
+  ]
+ },
+ {
+  "name": "_al_rec_boxes_match_step",
+  "line": 39432,
+  "callers": [
+   "_al_rec_next",
+   "_al_rec_prev"
+  ]
+ },
+ {
+  "name": "_al_rec_canvas_to_game",
+  "line": 39519,
+  "callers": [
+   "_al_rec_on_drag",
+   "_al_rec_on_press",
+   "_al_rec_on_release"
+  ]
+ },
+ {
+  "name": "_al_rec_capture_hidden",
+  "line": 38900,
+  "callers": [
+   "_al_alive_capture",
+   "_al_rec_capture_now"
+  ]
+ },
+ {
+  "name": "_al_rec_capture_now",
+  "line": 39456,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_on_box_button",
+   "_al_rec_poll",
+   "_al_rec_record_current"
+  ]
+ },
+ {
+  "name": "_al_rec_cleanup",
+  "line": 40550,
+  "callers": [
+   "_al_rec_close",
+   "_al_rec_poll"
+  ]
+ },
+ {
+  "name": "_al_rec_close",
+  "line": 40535,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_default_boxes",
+  "line": 38967,
+  "callers": [
+   "_al_rec_delete",
+   "_al_rec_load_cur",
+   "_al_rec_record_current"
+  ]
+ },
+ {
+  "name": "_al_rec_delete",
+  "line": 39926,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_do_save",
+  "line": 40424,
+  "callers": [
+   "_al_rec_delete",
+   "_al_rec_save"
+  ]
+ },
+ {
+  "name": "_al_rec_draw_bg",
+  "line": 39259,
+  "callers": [
+   "_al_rec_capture_now",
+   "_al_rec_show_step_shot"
+  ]
+ },
+ {
+  "name": "_al_rec_draw_boxes",
+  "line": 39531,
+  "callers": [
+   "_al_rec_draw_bg",
+   "_al_rec_on_arrow",
+   "_al_rec_on_drag",
+   "_al_rec_on_release"
+  ]
+ },
+ {
+  "name": "_al_rec_drawing_now",
+  "line": 38835,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_al_rec_frame_changed",
+  "line": 39213,
+  "callers": [
+   "_al_rec_capture_now"
+  ]
+ },
+ {
+  "name": "_al_rec_game_size",
+  "line": 39000,
+  "callers": [
+   "_al_rec_on_arrow",
+   "_al_rec_on_drag",
+   "_al_rec_on_release"
+  ]
+ },
+ {
+  "name": "_al_rec_get_box",
+  "line": 39524,
+  "callers": [
+   "_al_rec_on_arrow",
+   "_al_rec_on_drag",
+   "_al_rec_on_press"
+  ]
+ },
+ {
+  "name": "_al_rec_has_content",
+  "line": 39295,
+  "callers": [
+   "_al_rec_next",
+   "_al_rec_prev",
+   "_al_rec_save_current"
+  ]
+ },
+ {
+  "name": "_al_rec_hit_box",
+  "line": 39590,
+  "callers": [
+   "_al_rec_on_press",
+   "_al_rec_on_right_click"
+  ]
+ },
+ {
+  "name": "_al_rec_landing_cur",
+  "line": 39427,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_on_pick_combo"
+  ]
+ },
+ {
+  "name": "_al_rec_layer_hide",
+  "line": 38771,
+  "callers": [
+   "_al_rec_capture_hidden"
+  ]
+ },
+ {
+  "name": "_al_rec_layer_restore",
+  "line": 38794,
+  "callers": [
+   "_al_rec_capture_hidden"
+  ]
+ },
+ {
+  "name": "_al_rec_load_cur",
+  "line": 39046,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_next",
+   "_al_rec_on_pick_combo",
+   "_al_rec_on_pick_step"
+  ]
+ },
+ {
+  "name": "_al_rec_mouse_states",
+  "line": 39227,
+  "callers": [
+   "_al_rec_poll"
+  ]
+ },
+ {
+  "name": "_al_rec_next",
+  "line": 39873,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_arrow",
+  "line": 39664,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_box_button",
+  "line": 39167,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_drag",
+  "line": 39687,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_pick_combo",
+  "line": 38944,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_pick_step",
+  "line": 39156,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_press",
+  "line": 39644,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_release",
+  "line": 39719,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_right_click",
+  "line": 39772,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_on_wait_change",
+  "line": 39188,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_overlaps_game",
+  "line": 38753,
+  "callers": [
+   "_al_rec_capture_hidden",
+   "_al_rec_capture_now"
+  ]
+ },
+ {
+  "name": "_al_rec_plan_window",
+  "line": 38711,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_poll",
+  "line": 39231,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_prev",
+  "line": 39889,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_record_current",
+  "line": 39833,
+  "callers": [
+   "_al_rec_next",
+   "_al_rec_save"
+  ]
+ },
+ {
+  "name": "_al_rec_refresh_combo",
+  "line": 38934,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_on_pick_combo",
+   "_al_rec_save",
+   "_al_sync_rec_combo"
+  ]
+ },
+ {
+  "name": "_al_rec_render_current",
+  "line": 39447,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_next",
+   "_al_rec_on_pick_combo",
+   "_al_rec_on_pick_step"
+  ]
+ },
+ {
+  "name": "_al_rec_save",
+  "line": 40367,
+  "callers": [
+   "_al_open_rec_window"
+  ]
+ },
+ {
+  "name": "_al_rec_save_current",
+  "line": 39301,
+  "callers": [
+   "_al_rec_next",
+   "_al_rec_prev",
+   "_al_rec_record_current"
+  ]
+ },
+ {
+  "name": "_al_rec_show_deleted",
+  "line": 39905,
+  "callers": [
+   "_al_rec_delete"
+  ]
+ },
+ {
+  "name": "_al_rec_show_hint",
+  "line": 39197,
+  "callers": [
+   "_al_rec_capture_now",
+   "_al_rec_draw_bg",
+   "_al_rec_show_step_shot"
+  ]
+ },
+ {
+  "name": "_al_rec_show_step_shot",
+  "line": 39396,
+  "callers": [
+   "_al_rec_render_current"
+  ]
+ },
+ {
+  "name": "_al_rec_sync_ui",
+  "line": 39088,
+  "callers": [
+   "_al_rec_delete",
+   "_al_rec_load_cur",
+   "_al_rec_on_box_button",
+   "_al_rec_on_release"
+  ]
+ },
+ {
+  "name": "_al_rec_update_step_label",
+  "line": 39282,
+  "callers": [
+   "_al_rec_delete",
+   "_al_rec_next",
+   "_al_rec_record_current",
+   "_al_rec_render_current"
+  ]
+ },
+ {
+  "name": "_al_rec_window_rect",
+  "line": 38740,
+  "callers": [
+   "_al_rec_overlaps_game"
+  ]
+ },
+ {
+  "name": "_al_recipe_dir",
+  "line": 37770,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_rec_show_step_shot"
+  ]
+ },
+ {
+  "name": "_al_recipe_export_dialog",
+  "line": 40212,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_open_recipe_manager",
+   "run"
+  ]
+ },
+ {
+  "name": "_al_recipe_import_dialog",
+  "line": 40184,
+  "callers": [
+   "_al_open_rec_window",
+   "_al_open_recipe_manager",
+   "run"
+  ]
+ },
+ {
+  "name": "_al_recipe_path",
+  "line": 37766,
+  "callers": [
+   "_al_delete_recipe",
+   "_al_load_recipe",
+   "_al_open_rec_window",
+   "_al_rec_delete"
+  ]
+ },
+ {
+  "name": "_al_rename_recipe",
+  "line": 40050,
+  "callers": [
+   "_al_open_recipe_manager"
+  ]
+ },
+ {
+  "name": "_al_role_choice",
+  "line": 37995,
+  "callers": [
+   "_al_draw_role_choice"
+  ]
+ },
+ {
+  "name": "_al_save_tpl",
+  "line": 39817,
+  "callers": [
+   "_al_rec_save_current"
+  ]
+ },
+ {
+  "name": "_al_scan_recipes",
+  "line": 37750,
+  "callers": [
+   "_al_open_recipe_manager",
+   "_al_rec_on_pick_combo",
+   "_al_rec_refresh_combo",
+   "_al_rec_save"
+  ]
+ },
+ {
+  "name": "_al_screen_bounds",
+  "line": 38703,
+  "callers": [
+   "_al_alive_open_capture_dlg",
+   "_al_open_rec_window",
+   "_al_rec_plan_window"
+  ]
+ },
+ {
+  "name": "_al_set_current_recipe",
+  "line": 39961,
+  "callers": [
+   "_al_open_recipe_manager",
+   "_al_rec_on_pick_combo"
+  ]
+ },
+ {
+  "name": "_al_set_enabled",
+  "line": 37981,
+  "callers": [
+   "_al_handle_mouse"
+  ]
+ },
+ {
+  "name": "_al_set_role_choice",
+  "line": 38002,
+  "callers": [
+   "_al_pick_role_choice"
+  ]
+ },
+ {
+  "name": "_al_start_detect",
+  "line": 40565,
+  "callers": [
+   "_al_set_enabled",
+   "_al_startup"
+  ]
+ },
+ {
+  "name": "_al_start_playback",
+  "line": 40886,
+  "callers": [
+   "_al_alive_dlg_tick"
+  ]
+ },
+ {
+  "name": "_al_startup",
+  "line": 38471,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_al_stop_detect",
+  "line": 40577,
+  "callers": [
+   "_al_set_enabled"
+  ]
+ },
+ {
+  "name": "_al_sync_rec_combo",
+  "line": 40073,
+  "callers": [
+   "_al_open_recipe_manager",
+   "_al_recipe_import_dialog"
+  ]
+ },
+ {
+  "name": "_al_sync_text_to_cfg",
+  "line": 38074,
+  "callers": [
+   "_poll_text_input"
+  ]
+ },
+ {
+  "name": "_al_toast",
+  "line": 40081,
+  "callers": [
+   "_al_open_recipe_manager"
+  ]
+ },
+ {
+  "name": "_al_toggle_role_dropdown",
+  "line": 38013,
+  "callers": [
+   "_al_handle_mouse"
+  ]
+ },
+ {
+  "name": "_al_vk_to_char",
+  "line": 38085,
+  "callers": [
+   "_poll_text_input"
+  ]
+ },
+ {
+  "name": "_al_win_toplevel_hwnd",
+  "line": 38807,
+  "callers": [
+   "_al_alive_cap_drawing_now",
+   "_al_rec_drawing_now"
+  ]
+ },
+ {
+  "name": "_anchor_local_tpl",
+  "line": 7028,
+  "callers": [
+   "_f4_offline_detect"
+  ]
+ },
+ {
+  "name": "_anchor_margins",
+  "line": 3904,
+  "callers": [
+   "_refresh_base_hpmp_rel"
+  ]
+ },
+ {
+  "name": "_anchor_score_check",
+  "line": 7309,
+  "callers": [
+   "_open_role_recognize_window",
+   "run"
+  ]
+ },
+ {
+  "name": "_apply_char_detection",
+  "line": 31518,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_apply_minimap_box",
+  "line": 18491,
+  "callers": [
+   "_confirm_select",
+   "_f4_save_calib",
+   "_qt_manual_select_minimap",
+   "manual_select_region"
+  ]
+ },
+ {
+  "name": "_attack_micro_move",
+  "line": 36794,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_auto_calibrate_edges",
+  "line": 11869,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_auto_learn_tick",
+  "line": 29968,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_banner_tick",
+  "line": 4229,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_bar_for_check",
+  "line": 27928,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_bound_block_down",
+  "line": 11405,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_bound_block_up",
+  "line": 11363,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_bound_blocked_vertical",
+  "line": 33103,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_bound_clear_group",
+  "line": 11342,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_commit_group",
+  "line": 11298,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_current_pf_id",
+  "line": 11358,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_bound_drag_tick",
+  "line": 33203,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_drag_update",
+  "line": 33190,
+  "callers": [
+   "_bound_drag_tick",
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_group_at",
+  "line": 11320,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_pf_by_id",
+  "line": 11243,
+  "callers": [
+   "_bound_group_at"
+  ]
+ },
+ {
+  "name": "_bound_pick_at",
+  "line": 11276,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_pull_tick",
+  "line": 33112,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_bound_reorder",
+  "line": 11261,
+  "callers": [
+   "_bound_clear_group",
+   "_bound_commit_group",
+   "_bound_toggle_edit"
+  ]
+ },
+ {
+  "name": "_bound_toggle_edit",
+  "line": 11212,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_cancel_unblock",
+  "line": 33385,
+  "callers": [
+   "_unblock_tick"
+  ]
+ },
+ {
+  "name": "_capture_character_feature",
+  "line": 19707,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_capture_loop",
+  "line": 35371,
+  "callers": [
+   "_start_detection_thread"
+  ]
+ },
+ {
+  "name": "_capture_role_anchor",
+  "line": 6578,
+  "callers": [
+   "_open_role_recognize_window",
+   "run"
+  ]
+ },
+ {
+  "name": "_chat_ai_edit_field",
+  "line": 22887,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_chat_ai_worker_loop",
+  "line": 24557,
+  "callers": [
+   "_start_chat_ai_worker"
+  ]
+ },
+ {
+  "name": "_chat_apply_picked_color_no_close",
+  "line": 25151,
+  "callers": [
+   "_chat_pick_window_mouse"
+  ]
+ },
+ {
+  "name": "_chat_cancel_pick_color",
+  "line": 24961,
+  "callers": [
+   "_chat_pick_capture",
+   "_chat_pick_window_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_chat_clear_color",
+  "line": 25240,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_chat_clear_player_dot",
+  "line": 24914,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_chat_ocr_loop",
+  "line": 23686,
+  "callers": [
+   "_start_chat_ocr"
+  ]
+ },
+ {
+  "name": "_chat_ocr_on",
+  "line": 24464,
+  "callers": [
+   "_start_chat_ocr"
+  ]
+ },
+ {
+  "name": "_chat_pick_capture",
+  "line": 25004,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_chat_pick_move_away",
+  "line": 24986,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_chat_pick_my_name",
+  "line": 22817,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_chat_pick_record_click",
+  "line": 24970,
+  "callers": [
+   "_pump_main_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_chat_pick_window_mouse",
+  "line": 25105,
+  "callers": [
+   "_chat_pick_capture"
+  ]
+ },
+ {
+  "name": "_chat_start_pick_player_dot",
+  "line": 24900,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_check_auto_potion",
+  "line": 30963,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_check_combat_teleport",
+  "line": 33323,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_check_file_cmd",
+  "line": 13266,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_check_hotkeys",
+  "line": 13186,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_check_move_blocked",
+  "line": 33287,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_check_timed_potions",
+  "line": 31202,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_clear_character_features",
+  "line": 19796,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_close_ignore_win",
+  "line": 5890,
+  "callers": [
+   "_open_stall_ignore_win"
+  ]
+ },
+ {
+  "name": "_close_pick_tkwin",
+  "line": 25095,
+  "callers": [
+   "_chat_cancel_pick_color",
+   "_chat_pick_capture",
+   "_chat_pick_window_mouse"
+  ]
+ },
+ {
+  "name": "_combat_at_locked_edge",
+  "line": 11733,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_combat_tick",
+  "line": 36823,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_compute_locked_rect",
+  "line": 36780,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_config_backup_export",
+  "line": 40126,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_config_backup_import",
+  "line": 40148,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_config_backup_items",
+  "line": 40104,
+  "callers": [
+   "_config_backup_export"
+  ]
+ },
+ {
+  "name": "_confirm_select",
+  "line": 18532,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_cover_resize",
+  "line": 4682,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_create_main_win_offscreen",
+  "line": 45216,
+  "callers": [
+   "_f4_exit_calib",
+   "run"
+  ]
+ },
+ {
+  "name": "_dedup_marks_20px",
+  "line": 12650,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_delete_char_template",
+  "line": 19814,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_delete_ladder_at",
+  "line": 34623,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_delete_platform_at",
+  "line": 34646,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_detect_hp_mp_bars",
+  "line": 27700,
+  "callers": [
+   "_check_auto_potion",
+   "_f4_offline_detect",
+   "run"
+  ]
+ },
+ {
+  "name": "_detect_hp_mp_max",
+  "line": 28018,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_detect_monsters",
+  "line": 28150,
+  "callers": [
+   "_f4_offline_detect"
+  ]
+ },
+ {
+  "name": "_dot_hist_at",
+  "line": 31450,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_dot_motion_quality",
+  "line": 35933,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_ai_chat_ui",
+  "line": 25645,
+  "callers": [
+   "_draw_chat_display"
+  ]
+ },
+ {
+  "name": "_draw_auto_login_fight",
+  "line": 37829,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_chat_display",
+  "line": 25259,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_input_fields",
+  "line": 26434,
+  "callers": [
+   "_draw_chat_display",
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_msyh",
+  "line": 17190,
+  "callers": [
+   "_af_draw_hint_banner",
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_platform_selector",
+  "line": 17041,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_search_range_btn",
+  "line": 26697,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_tp_dialog",
+  "line": 26723,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_tp_setting_btn",
+  "line": 26671,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_tri_dialog",
+  "line": 21740,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_y_dialog",
+  "line": 26543,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_draw_y_range_btn",
+  "line": 26513,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_ensure_aux_hooks",
+  "line": 13110,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_ask_save_exit",
+  "line": 14083,
+  "callers": [
+   "_precise_calibrate",
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_build_boxes",
+  "line": 13831,
+  "callers": [
+   "_f4_calibrate"
+  ]
+ },
+ {
+  "name": "_f4_calib_apply",
+  "line": 13363,
+  "callers": [
+   "_load_chat_colors"
+  ]
+ },
+ {
+  "name": "_f4_calib_load",
+  "line": 13317,
+  "callers": [
+   "_f4_build_boxes"
+  ]
+ },
+ {
+  "name": "_f4_calib_save",
+  "line": 13327,
+  "callers": [
+   "_f4_save_calib"
+  ]
+ },
+ {
+  "name": "_f4_calibrate",
+  "line": 13415,
+  "callers": [
+   "_precise_calibrate",
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_draw",
+  "line": 14345,
+  "callers": [
+   "_f4_calibrate",
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_exit_calib",
+  "line": 15168,
+  "callers": [
+   "_f4_calibrate",
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_hit_box",
+  "line": 13999,
+  "callers": [
+   "_f4_on_mouse"
+  ]
+ },
+ {
+  "name": "_f4_key",
+  "line": 14879,
+  "callers": [
+   "_f4_poll_keys"
+  ]
+ },
+ {
+  "name": "_f4_label",
+  "line": 14255,
+  "callers": [
+   "_f4_draw"
+  ]
+ },
+ {
+  "name": "_f4_label_v",
+  "line": 14315,
+  "callers": [
+   "_f4_draw"
+  ]
+ },
+ {
+  "name": "_f4_measure_spans",
+  "line": 14812,
+  "callers": [
+   "_f4_save_calib"
+  ]
+ },
+ {
+  "name": "_f4_offline_detect",
+  "line": 13622,
+  "callers": [
+   "_f4_calibrate"
+  ]
+ },
+ {
+  "name": "_f4_on_mouse",
+  "line": 14098,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_f4_poll_keys",
+  "line": 14847,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_f4_save_calib",
+  "line": 14987,
+  "callers": [
+   "_f4_exit_calib"
+  ]
+ },
+ {
+  "name": "_f4_switch_ok",
+  "line": 13976,
+  "callers": [
+   "_f4_on_mouse"
+  ]
+ },
+ {
+  "name": "_f4_text_size",
+  "line": 14244,
+  "callers": [
+   "_f4_draw",
+   "_f4_label",
+   "_f4_label_v"
+  ]
+ },
+ {
+  "name": "_f4_write_chat_config",
+  "line": 13340,
+  "callers": [
+   "_f4_save_calib"
+  ]
+ },
+ {
+  "name": "_fall_return_tick",
+  "line": 34510,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_find_field_at",
+  "line": 26009,
+  "callers": [
+   "_handle_input_mouse",
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_find_gate",
+  "line": 27666,
+  "callers": [
+   "_detect_hp_mp_bars",
+   "_f4_draw"
+  ]
+ },
+ {
+  "name": "_find_own_cv_win",
+  "line": 45136,
+  "callers": [
+   "_f4_calibrate",
+   "_f4_exit_calib",
+   "run"
+  ]
+ },
+ {
+  "name": "_flat_mark_bad",
+  "line": 22120,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_get_current_platform",
+  "line": 34534,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_get_fields_for_tab",
+  "line": 25997,
+  "callers": [
+   "_draw_input_fields",
+   "_find_field_at"
+  ]
+ },
+ {
+  "name": "_get_monster_map_pos_verified",
+  "line": 12384,
+  "callers": [
+   "_purple_persist_update"
+  ]
+ },
+ {
+  "name": "_get_potion_config",
+  "line": 26843,
+  "callers": [
+   "_check_auto_potion",
+   "_check_timed_potions",
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_handle_input_mouse",
+  "line": 26017,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_perf_dialog_event",
+  "line": 4429,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_platform_selector_click",
+  "line": 16963,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_search_dialog_event",
+  "line": 26156,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_tp_dialog_event",
+  "line": 26231,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_tri_dialog_event",
+  "line": 21802,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_handle_y_dialog_event",
+  "line": 26052,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_hold_combat_key",
+  "line": 31188,
+  "callers": [
+   "_bound_pull_tick",
+   "_platform_retreat_tick",
+   "_unblock_tick"
+  ]
+ },
+ {
+  "name": "_hpmp_finish_sample",
+  "line": 27380,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_hpmp_game_tag",
+  "line": 27330,
+  "callers": [
+   "_hpmp_geo_key"
+  ]
+ },
+ {
+  "name": "_hpmp_geo_get",
+  "line": 27351,
+  "callers": [
+   "_detect_hp_mp_bars",
+   "_f4_build_boxes",
+   "_f4_draw",
+   "_f4_offline_detect"
+  ]
+ },
+ {
+  "name": "_hpmp_geo_key",
+  "line": 27348,
+  "callers": [
+   "_f4_save_calib",
+   "_hpmp_finish_sample",
+   "_hpmp_geo_get",
+   "_hpmp_geo_set_slot"
+  ]
+ },
+ {
+  "name": "_hpmp_geo_set_slot",
+  "line": 27485,
+  "callers": [
+   "_f4_save_calib",
+   "_hpmp_finish_sample",
+   "_pick_bar_slot",
+   "run"
+  ]
+ },
+ {
+  "name": "_hpmp_geo_set_span",
+  "line": 27503,
+  "callers": [
+   "_f4_save_calib",
+   "run"
+  ]
+ },
+ {
+  "name": "_hpmp_measure_pick",
+  "line": 27525,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_hpmp_pick_color",
+  "line": 27441,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_hpmp_relearn",
+  "line": 27617,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_in_vertical_motion",
+  "line": 31251,
+  "callers": [
+   "_bound_pull_tick",
+   "_combat_tick",
+   "_platform_retreat_tick"
+  ]
+ },
+ {
+  "name": "_is_bar_blank_at",
+  "line": 27879,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_is_key_field",
+  "line": 26865,
+  "callers": [
+   "_poll_key_capture",
+   "_poll_num_input",
+   "run"
+  ]
+ },
+ {
+  "name": "_is_monster_on_platform",
+  "line": 34563,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_is_mp_label_visible",
+  "line": 30794,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_jump_sample",
+  "line": 29489,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_jump_vk",
+  "line": 29357,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_k_learn_finish",
+  "line": 12847,
+  "callers": [
+   "_learn_item_toggle"
+  ]
+ },
+ {
+  "name": "_learn_item_toggle",
+  "line": 29287,
+  "callers": [
+   "_open_learn_window"
+  ]
+ },
+ {
+  "name": "_lie_alarm_clear",
+  "line": 16578,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_load",
+  "line": 16490,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_lie_alarm_load_tpls",
+  "line": 16469,
+  "callers": [
+   "_lie_alarm_tick"
+  ]
+ },
+ {
+  "name": "_lie_alarm_pick_file",
+  "line": 16531,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_pick_sound",
+  "line": 16586,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_rebuild_store",
+  "line": 16433,
+  "callers": [
+   "_capture_role_anchor",
+   "_lie_alarm_clear",
+   "_lie_alarm_pick_file",
+   "_lie_alarm_remove"
+  ]
+ },
+ {
+  "name": "_lie_alarm_remove",
+  "line": 16564,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_shot_start",
+  "line": 16605,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_store_dir",
+  "line": 16421,
+  "callers": [
+   "_lie_alarm_rebuild_store"
+  ]
+ },
+ {
+  "name": "_lie_alarm_store_path",
+  "line": 16430,
+  "callers": [
+   "_lie_alarm_load"
+  ]
+ },
+ {
+  "name": "_lie_alarm_tick",
+  "line": 16693,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_lie_alarm_trigger",
+  "line": 16733,
+  "callers": [
+   "_lie_alarm_tick"
+  ]
+ },
+ {
+  "name": "_load_bg_regions",
+  "line": 31831,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_char_templates",
+  "line": 18816,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_chat_colors",
+  "line": 24755,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_input_config",
+  "line": 25732,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_match_sim",
+  "line": 25705,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_minimap_tri_templates",
+  "line": 21466,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_mon_off",
+  "line": 19890,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_msyh_font",
+  "line": 17170,
+  "callers": [
+   "_af_draw_hint_banner",
+   "_draw_msyh",
+   "draw"
+  ]
+ },
+ {
+  "name": "_load_perf_level",
+  "line": 4353,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_region",
+  "line": 4640,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_route_config",
+  "line": 5013,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_vital_templates",
+  "line": 21167,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_load_yolo_config",
+  "line": 25815,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_log_display_lines",
+  "line": 18713,
+  "callers": [
+   "_log_visible"
+  ]
+ },
+ {
+  "name": "_log_key_press",
+  "line": 27242,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_log_visible",
+  "line": 18721,
+  "callers": [
+   "_on_mouse",
+   "draw"
+  ]
+ },
+ {
+  "name": "_maint_run",
+  "line": 18808,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_maint_trim_debug_log",
+  "line": 18736,
+  "callers": [
+   "_maint_run"
+  ]
+ },
+ {
+  "name": "_manual_tp_leaves_platform",
+  "line": 11779,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_match_calib_templates",
+  "line": 12228,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_migrate_old_plans",
+  "line": 5050,
+  "callers": [
+   "_load_route_config"
+  ]
+ },
+ {
+  "name": "_minimap_loop",
+  "line": 35637,
+  "callers": [
+   "_start_detection_thread"
+  ]
+ },
+ {
+  "name": "_note_freq_event",
+  "line": 31744,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_note_phantom_drop",
+  "line": 31759,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_note_stale_feeds",
+  "line": 31769,
+  "callers": [
+   "_stall_observer"
+  ]
+ },
+ {
+  "name": "_note_stale_target_attack",
+  "line": 31793,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_on_mouse",
+  "line": 15401,
+  "callers": [
+   "_f4_calibrate",
+   "_f4_exit_calib",
+   "run"
+  ]
+ },
+ {
+  "name": "_open_clear_window",
+  "line": 8546,
+  "callers": [
+   "_on_mouse",
+   "_open_clear_window"
+  ]
+ },
+ {
+  "name": "_open_ladder_feature_window",
+  "line": 8484,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_learn_window",
+  "line": 29003,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_role_recognize_window",
+  "line": 7761,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_rule_reply_dialog",
+  "line": 25613,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_search_range_dialog",
+  "line": 4559,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_stall_ignore_win",
+  "line": 5817,
+  "callers": [
+   "_open_stall_ignore_win",
+   "_show_sentinel_alert"
+  ]
+ },
+ {
+  "name": "_open_tp_dialog",
+  "line": 4622,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_open_y_range_dialog",
+  "line": 4493,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_overlay_feature_clusters",
+  "line": 12664,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_panel_visibility_guard",
+  "line": 30846,
+  "callers": [
+   "_check_auto_potion"
+  ]
+ },
+ {
+  "name": "_perf_drag_tick",
+  "line": 33261,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_person_loop",
+  "line": 35992,
+  "callers": [
+   "_start_detection_thread"
+  ]
+ },
+ {
+  "name": "_pick_bar_slot",
+  "line": 27642,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_platform_cross_direction",
+  "line": 11609,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_platform_edge_to_center",
+  "line": 35142,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_platform_no_mon_secs",
+  "line": 35116,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_platform_retreat_tick",
+  "line": 33040,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_platform_route_tick",
+  "line": 35106,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_platform_wait_center",
+  "line": 35135,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_play_alert",
+  "line": 10810,
+  "callers": [
+   "_anchor_score_check"
+  ]
+ },
+ {
+  "name": "_poll_key_capture",
+  "line": 26874,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_poll_num_input",
+  "line": 26943,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_poll_text_input",
+  "line": 38033,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_pop_ladder",
+  "line": 5596,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_precise_calibrate",
+  "line": 13396,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_pred_advance",
+  "line": 31468,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_pred_dot",
+  "line": 31433,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_pred_state",
+  "line": 31382,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_probe_game_window_once",
+  "line": 3596,
+  "callers": [
+   "_capture_role_anchor"
+  ]
+ },
+ {
+  "name": "_prune_selected_platforms",
+  "line": 16947,
+  "callers": [
+   "_handle_platform_selector_click",
+   "draw"
+  ]
+ },
+ {
+  "name": "_publish_anchor_pending",
+  "line": 7274,
+  "callers": [
+   "_capture_role_anchor"
+  ]
+ },
+ {
+  "name": "_pump_main_mouse",
+  "line": 13117,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_purple_persist_update",
+  "line": 12692,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_putcn",
+  "line": 16360,
+  "callers": [
+   "_al_draw_role_choice",
+   "_f4_draw",
+   "_f4_label",
+   "_f4_label_v"
+  ]
+ },
+ {
+  "name": "_qt_manual_select_minimap",
+  "line": 18237,
+  "callers": [
+   "manual_select_region"
+  ]
+ },
+ {
+  "name": "_random_step",
+  "line": 10906,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_read_clipboard_text",
+  "line": 26920,
+  "callers": [
+   "_poll_num_input"
+  ]
+ },
+ {
+  "name": "_recalc_scale_from_edges",
+  "line": 12306,
+  "callers": [
+   "_auto_calibrate_edges"
+  ]
+ },
+ {
+  "name": "_recalc_scale_from_region",
+  "line": 12287,
+  "callers": [
+   "_apply_minimap_box",
+   "_load_region"
+  ]
+ },
+ {
+  "name": "_recognize_loop",
+  "line": 36061,
+  "callers": [
+   "_start_runtime_detection"
+  ]
+ },
+ {
+  "name": "_refresh_base_hpmp_rel",
+  "line": 7185,
+  "callers": [
+   "__init__",
+   "_capture_role_anchor",
+   "_f4_save_calib",
+   "_hpmp_finish_sample"
+  ]
+ },
+ {
+  "name": "_region_map_from_file",
+  "line": 18463,
+  "callers": [
+   "_f4_build_boxes"
+  ]
+ },
+ {
+  "name": "_rest_load_cfg",
+  "line": 16386,
+  "callers": [
+   "__init__"
+  ]
+ },
+ {
+  "name": "_rest_minutes_val",
+  "line": 16772,
+  "callers": [
+   "_on_mouse",
+   "draw"
+  ]
+ },
+ {
+  "name": "_rest_schedule_tick",
+  "line": 16832,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_restore_search_dialog_backup",
+  "line": 4594,
+  "callers": [
+   "_handle_search_dialog_event"
+  ]
+ },
+ {
+  "name": "_restore_tp_dialog_backup",
+  "line": 4631,
+  "callers": [
+   "_handle_tp_dialog_event"
+  ]
+ },
+ {
+  "name": "_restore_y_dialog_backup",
+  "line": 4522,
+  "callers": [
+   "_handle_y_dialog_event"
+  ]
+ },
+ {
+  "name": "_roam_end",
+  "line": 10748,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_roam_tick",
+  "line": 10635,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_role_anchor_pivot",
+  "line": 7567,
+  "callers": [
+   "_role_match_in"
+  ]
+ },
+ {
+  "name": "_role_match_in",
+  "line": 7581,
+  "callers": [
+   "_f4_offline_detect",
+   "_open_role_recognize_window"
+  ]
+ },
+ {
+  "name": "_role_save_params_now",
+  "line": 28989,
+  "callers": [
+   "_open_role_recognize_window"
+  ]
+ },
+ {
+  "name": "_role_sub_rects",
+  "line": 7535,
+  "callers": [
+   "_role_match_in"
+  ]
+ },
+ {
+  "name": "_role_text_binarize",
+  "line": 7487,
+  "callers": [
+   "_capture_role_anchor",
+   "_role_match_in"
+  ]
+ },
+ {
+  "name": "_run_learn_monitor",
+  "line": 29836,
+  "callers": [
+   "_apply_char_detection"
+  ]
+ },
+ {
+  "name": "_save_al_text_focus",
+  "line": 37963,
+  "callers": [
+   "_handle_input_mouse",
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_save_bound_lines",
+  "line": 11196,
+  "callers": [
+   "_bound_toggle_edit",
+   "run"
+  ]
+ },
+ {
+  "name": "_save_char_meta",
+  "line": 18874,
+  "callers": [
+   "_capture_character_feature",
+   "_delete_char_template"
+  ]
+ },
+ {
+  "name": "_save_current_confirm",
+  "line": 5945,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_save_stall_ignored",
+  "line": 5773,
+  "callers": [
+   "_open_stall_ignore_win",
+   "_show_sentinel_alert"
+  ]
+ },
+ {
+  "name": "_screen_match_hit",
+  "line": 7250,
+  "callers": [
+   "_anchor_score_check"
+  ]
+ },
+ {
+  "name": "_screen_match_score",
+  "line": 7244,
+  "callers": [
+   "_anchor_score_check"
+  ]
+ },
+ {
+  "name": "_screen_to_panel",
+  "line": 41647,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_set_combat_move",
+  "line": 31289,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_set_screen_locked",
+  "line": 3818,
+  "callers": [
+   "__init__",
+   "_anchor_score_check",
+   "_f4_exit_calib"
+  ]
+ },
+ {
+  "name": "_show_lost_banner",
+  "line": 4218,
+  "callers": [
+   "_capture_role_anchor"
+  ]
+ },
+ {
+  "name": "_show_offset_feedback",
+  "line": 22533,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_show_sentinel_alert",
+  "line": 5707,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_stall_diag_text",
+  "line": 32646,
+  "callers": [
+   "_stall_upload"
+  ]
+ },
+ {
+  "name": "_stall_next_text",
+  "line": 32234,
+  "callers": [
+   "_stall_observer"
+  ]
+ },
+ {
+  "name": "_stall_obs_baseline",
+  "line": 32205,
+  "callers": [
+   "_stall_observer"
+  ]
+ },
+ {
+  "name": "_stall_observer",
+  "line": 32248,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_stall_state_text",
+  "line": 32214,
+  "callers": [
+   "_stall_observer"
+  ]
+ },
+ {
+  "name": "_stall_upload",
+  "line": 5783,
+  "callers": [
+   "_show_sentinel_alert"
+  ]
+ },
+ {
+  "name": "_start_abort_kb_listener",
+  "line": 13080,
+  "callers": [
+   "_ensure_aux_hooks"
+  ]
+ },
+ {
+  "name": "_start_bound_guard",
+  "line": 32902,
+  "callers": [
+   "_start_runtime_detection"
+  ]
+ },
+ {
+  "name": "_start_bubble_ocr",
+  "line": 24457,
+  "callers": [
+   "_start_chat_ocr"
+  ]
+ },
+ {
+  "name": "_start_chat_ai_worker",
+  "line": 24535,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_start_chat_ocr",
+  "line": 24481,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_start_detection_thread",
+  "line": 36384,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_start_hotkey_listener",
+  "line": 12974,
+  "callers": [
+   "_check_hotkeys"
+  ]
+ },
+ {
+  "name": "_start_main_mouse_listener",
+  "line": 13027,
+  "callers": [
+   "_ensure_aux_hooks"
+  ]
+ },
+ {
+  "name": "_start_move_watchdog",
+  "line": 32843,
+  "callers": [
+   "_start_runtime_detection"
+  ]
+ },
+ {
+  "name": "_start_platform_guard",
+  "line": 32923,
+  "callers": [
+   "_start_runtime_detection"
+  ]
+ },
+ {
+  "name": "_start_runtime_detection",
+  "line": 36403,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_stop_chat_ai_worker",
+  "line": 24548,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_stop_chat_ocr",
+  "line": 24497,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ },
+ {
+  "name": "_transit_step",
+  "line": 34813,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_tri_check_pending_refresh",
+  "line": 21707,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_tri_drag_tick",
+  "line": 33239,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_tri_open_dialog",
+  "line": 21656,
+  "callers": [
+   "_on_mouse"
+  ]
+ },
+ {
+  "name": "_try_platform_transition",
+  "line": 35207,
+  "callers": [
+   "_combat_tick"
+  ]
+ },
+ {
+  "name": "_unblock_tick",
+  "line": 33393,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_update_learn_val",
+  "line": 29397,
+  "callers": [
+   "_open_learn_window"
+  ]
+ },
+ {
+  "name": "_update_scale_calibration",
+  "line": 11855,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "_update_scale_dialog_positions",
+  "line": 4460,
+  "callers": [
+   "draw"
+  ]
+ },
+ {
+  "name": "_update_tp_dialog_positions",
+  "line": 4610,
+  "callers": [
+   "_draw_tp_dialog",
+   "_handle_tp_dialog_event"
+  ]
+ },
+ {
+  "name": "_update_tri_dialog_positions",
+  "line": 21724,
+  "callers": [
+   "_draw_tri_dialog",
+   "_handle_tri_dialog_event",
+   "_tri_drag_tick"
+  ]
+ },
+ {
+  "name": "_update_y_dialog_positions",
+  "line": 4476,
+  "callers": [
+   "_draw_y_dialog",
+   "_handle_y_dialog_event"
+  ]
+ },
+ {
+  "name": "_win_colorkey",
+  "line": 45195,
+  "callers": [
+   "_create_main_win_offscreen",
+   "_f4_calibrate",
+   "_f4_exit_calib"
+  ]
+ },
+ {
+  "name": "draw",
+  "line": 17208,
+  "callers": [
+   "run"
+  ]
+ },
+ {
+  "name": "manual_select_region",
+  "line": 18266,
+  "callers": [
+   "_on_mouse",
+   "run"
+  ]
+ }
+]

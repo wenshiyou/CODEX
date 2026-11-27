@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MapleBot 冒险岛世界自动战斗脚本 · 系统架构",
+    "subtitle": "单文件 maple_route_ui.py — 多线程检测 + 主线程战斗驱动 + 状态机 + 蒙板",
+    "output": "maplebot-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "zh-CN",
+    "repository": {
+      "url": "https://github.com/wenshiyou/CODEX.git",
+      "revision": "df0ca46b5ecbdcdd5d0a0ae4a1184e104c852e2a",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "mode": "auto"
+    }
+  },
+  "components": [
+    { "id": "game", "type": "external", "label": "冒险岛世界", "sublabel": "游戏窗口 (msw)", "pos": [40, 40], "size": [150, 66] },
+    { "id": "capture", "type": "backend", "label": "截图线程", "sublabel": "_capture_loop · 发布最新帧", "pos": [270, 40], "size": [170, 66], "sources": [{ "path": "maple_route_ui.py", "line": 19443 }] },
+    { "id": "person", "type": "backend", "label": "人物识别线程", "sublabel": "_person_loop · 多锚点匹配", "pos": [40, 170], "size": [170, 66], "sources": [{ "path": "maple_route_ui.py", "line": 19968 }] },
+    { "id": "minimap", "type": "backend", "label": "小地图光点线程", "sublabel": "_minimap_loop · 光点+瞬移触发", "pos": [250, 170], "size": [190, 66], "sources": [{ "path": "maple_route_ui.py", "line": 19619 }] },
+    { "id": "recognize", "type": "backend", "label": "怪物识别线程", "sublabel": "_recognize_loop · 模板+YOLO+血条", "pos": [480, 170], "size": [190, 66], "sources": [{ "path": "maple_route_ui.py", "line": 20024 }] },
+    { "id": "main", "type": "backend", "label": "主线程", "sublabel": "run() · 面板+战斗驱动", "pos": [40, 300], "size": [150, 66], "tag": "司机", "sources": [{ "path": "maple_route_ui.py", "line": 21301 }] },
+    { "id": "combat", "type": "backend", "label": "战斗决策", "sublabel": "combat_logic.py · 选目标/分簇/打判定", "pos": [250, 300], "size": [190, 66], "sources": [{ "path": "combat_logic.py", "line": 271 }] },
+    { "id": "climb", "type": "backend", "label": "爬梯/下行状态机", "sublabel": "_climb_state_machine · 光点影子法", "pos": [480, 300], "size": [190, 66], "sources": [{ "path": "maple_route_ui.py", "line": 6770 }] },
+    { "id": "tp", "type": "backend", "label": "瞬移预测状态机", "sublabel": "_tp_fp_tick · 白框预测", "pos": [710, 300], "size": [150, 66], "sources": [{ "path": "maple_route_ui.py", "line": 14704 }] },
+    { "id": "overlay", "type": "backend", "label": "蒙板线程", "sublabel": "_monster_overlay_loop · 透明窗口", "pos": [40, 440], "size": [170, 66], "sources": [{ "path": "maple_route_ui.py", "line": 11656 }] },
+    { "id": "guard", "type": "backend", "label": "守护线程", "sublabel": "移动看门狗+边界+平台", "pos": [480, 440], "size": [190, 66], "sources": [{ "path": "maple_route_ui.py", "line": 18159 }] },
+    { "id": "data", "type": "database", "label": "配置与录制数据", "sublabel": "data/*.json + 角色识别", "pos": [710, 440], "size": [150, 66], "sources": [{ "path": "maple_route_ui.py", "line": 2789 }] },
+    { "id": "ui", "type": "frontend", "label": "控制面板", "sublabel": "cv2 窗口 · 鼠标/热键", "pos": [250, 440], "size": [170, 66], "sources": [{ "path": "maple_route_ui.py", "line": 21301 }] }
+  ],
+  "connections": [
+    { "id": "game-cap", "from": "game", "to": "capture", "label": "BitBlt抓屏", "variant": "emphasis" },
+    { "id": "cap-person", "from": "capture", "to": "person", "label": "最新帧", "variant": "dashed" },
+    { "id": "cap-mm", "from": "capture", "to": "minimap", "label": "最新帧", "variant": "dashed" },
+    { "id": "cap-rec", "from": "capture", "to": "recognize", "label": "最新帧", "variant": "dashed" },
+    { "id": "person-main", "from": "person", "to": "main", "label": "人物基点", "variant": "emphasis" },
+    { "id": "mm-main", "from": "minimap", "to": "main", "label": "光点+瞬移触发" },
+    { "id": "rec-main", "from": "recognize", "to": "main", "label": "怪表/血条" },
+    { "id": "main-combat", "from": "main", "to": "combat", "label": "决策调用" },
+    { "id": "combat-main", "from": "combat", "to": "main", "label": "动作指令", "variant": "emphasis" },
+    { "id": "main-climb", "from": "main", "to": "climb", "label": "位移任务" },
+    { "id": "main-tp", "from": "main", "to": "tp", "label": "瞬移状态" },
+    { "id": "mm-tp", "from": "minimap", "to": "tp", "label": "光点跳变触发", "variant": "dashed" },
+    { "id": "main-game", "from": "main", "to": "game", "label": "keybd_event 按键", "variant": "emphasis" },
+    { "id": "overlay-main", "from": "main", "to": "overlay", "label": "蒙板数据", "variant": "dashed" },
+    { "id": "guard-main", "from": "guard", "to": "main", "label": "守护/越线事件", "fromSide": "top", "toSide": "bottom", "via": [[575, 387], [115, 387]] },
+    { "id": "ui-main", "from": "ui", "to": "main", "label": "鼠标/热键指令" },
+    { "id": "main-ui", "from": "main", "to": "ui", "label": "绘制画面" },
+    { "id": "data-main", "from": "data", "to": "main", "label": "读配置/录制", "variant": "dashed" },
+    { "id": "main-data", "from": "main", "to": "data", "label": "保存方案/录制" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "检测地基（三线程独立）", "items": ["截图线程抓屏发布最新帧，人物/小地图/怪物三线程各取所需", "人物多锚点匹配（人名/脸/后脑/技能/宠物）每帧发布", "小地图光点负责位移判定与瞬移触发（光点跳变≥20px）"] },
+    { "dot": "emerald", "title": "主线程战斗驱动", "items": ["读后台线程结果，_apply_char_detection 消费人物基点", "战斗决策 combat_logic.py 纯逻辑选目标/分簇/打判定", "爬梯/下行用光点影子法，瞬移预测白框状态机"] },
+    { "dot": "rose", "title": "持久化", "items": ["data/*.json：平台绿线/梯子蓝线/校准/方案，角色识别 role_recognize.json", "录制的平台/梯子供巡路与打怪边界使用"] }
+  ]
+}

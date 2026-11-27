@@ -1,0 +1,91 @@
+diff --git a/dt_main.py b/dt_main.py
+index 8390ddd9..9efd6793 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -13604,19 +13613,16 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+                 #     最新锁怪坐标自己走/出手。巡路只剩三件事: 巡游出发、放大、坐标巡路(掉台归位/切层)。
+                 self._cross_target_snap = None
+                 m.clear_goal('有怪直接打')
+-                self._far_persist_expand = False   # 见怪: 放大立即取消, 范围回常规(用户定)
+-                self._clear_phase = ''
+-                self._clear_dest = None
+-                self._clear_expand_t = 0
+-                self._clear_cut_done = False
+-                self._clear_idle_t = 0             # 见怪: 无怪计时清零(下次无怪重新攒 0.5s)
+-                return
+-                self._far_persist_expand = False   # 见怪: 放大立即取消, 范围回常规(用户定)
+-                self._clear_phase = ''
+-                self._clear_dest = None
+-                self._clear_expand_t = 0
+-                self._clear_cut_done = False
+-                self._clear_idle_t = 0             # 见怪: 无怪计时清零(下次无怪重新攒 0.5s)
++                # ★★[2026-11-13 用户「放大后只有见到怪、锁到怪了、并到了怪的攻击范围才会缩回去,
++                #   要不就不会缩回去」] 让位(清巡路目标)照旧; 【缩回放大/复位巡游阶段】只在
++                #   _roam_enemy_engaged()(=已锁到且进面板攻击距离)时才做 → 别层/太远的怪不打断放大。
++                if self._roam_enemy_engaged():
++                    self._far_persist_expand = False   # 够得着: 放大取消, 范围回常规
++                    self._clear_phase = ''
++                    self._clear_dest = None
++                    self._clear_expand_t = 0
++                    self._clear_cut_done = False
++                    self._clear_idle_t = 0             # 见怪: 无怪计时清零(下次无怪重新攒 0.5s)
+                 return
+             # ③无目标 → 【清台一轮】用户2026-11-12定稿:
+             #   判死+0.5~1.0s无怪 → 巡游到当前台【对面半段中点】(±10px) → 到点仍无怪 → 放大并保持(等怪才缩回)
+@@ -13624,7 +13630,10 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+             #   → 到下层仍无怪 → 保持放大站等刷新(不再切层/不再巡游)。
+             #   ★见怪即收: 池里有怪(决策包未出) → 停巡游/停放大/复位阶段(范围回常规)。
+             _ph = getattr(self, '_clear_phase', '')
+-            if self._roam_has_enemy():
++            # ★★[2026-11-13 用户「只有见到怪锁到怪了并到了怪的攻击范围才会缩回去, 要不就不会缩回去」]
++            #   池里有怪但【没锁到/够不着】(别层、太远) → 不是"家里有人", 放大保持、巡游不动,
++            #   等巡路把跨层目标带过去; 只有 engaged(已锁且进攻击距离)才复位。
++            if self._roam_has_enemy() and self._roam_enemy_engaged():
+                 self._far_persist_expand = False
+                 self._clear_phase = ''
+                 self._clear_dest = None
+@@ -42333,6 +42356,19 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+         except Exception:
+             return True
+ 
++    def _roam_enemy_engaged(self):
++        """★[2026-11-13 用户「放大后只有见到怪、锁到怪了、并到了怪的攻击范围才会缩回去」]
++        缩回判据(唯一): 决策包已有锁定目标 且 目标距离 <= 面板攻击距离(_dt_rng)。
++        别层的怪(离得远)/还没锁上的怪 → False → 放大保持、巡游不复位。
++        与 _home_has_any 分工: 那个答「家里有没有人」, 这个答「这只怪我现在够不够得着」。"""
++        try:
++            _pkt = getattr(self, '_combat_decision_packet', None) or {}
++            if not _pkt.get('target'):
++                return False
++            return int(_pkt.get('dist') or 0) <= int(self._dt_rng())
++        except Exception:
++            return False
++
+ 
+     def _dt_rng(self):
+         try:
+@@ -42944,6 +42980,24 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+             if not (-combat_logic.PLATFORM_Y_UP < _rdy < combat_logic.PLATFORM_Y_DOWN):  # 动态锁怪只复核Y(上60下20),X由build_buckets动态距离把关
+                 self._release_combat_move()
+                 self._release_all_keys()
++                # ★★[2026-11-13 用户「如果怪在别的平台…这个时候可以让坐标巡路的过去」]
++                #   别层的怪不是"过期包": 目标Y差远超本层Y带 → 把【锁怪这一帧的坐标】交给坐标巡路,
++                #   由巡路走梯/下跳带人过去; 人到了由锁怪重锁。只有同层的才按原逻辑当过期包丢弃。
++                _xly = abs(int(_rdy)) > 2 * max(combat_logic.PLATFORM_Y_UP, combat_logic.PLATFORM_Y_DOWN)
++                _xmp = None
++                if _xly:
++                    try:
++                        _xmp = self._screen_to_map(t_cx, t_cy)
++                    except Exception:
++                        _xmp = None
++                if _xmp is not None:
++                    self._roam_mod().feed('巡坐标', (float(_xmp[0]), float(_xmp[1])),
++                                          '锁别层怪→巡路过去')
++                    _debug_log("[平台复核] 目标在别层(Y差%d 超本层Y带%d×2)→不当过期包, 交坐标巡路过去 "
++                               "目标=(%d,%d) 地图=(%d,%d)" % (
++                                   _rdy, max(combat_logic.PLATFORM_Y_UP, combat_logic.PLATFORM_Y_DOWN),
++                                   t_cx, t_cy, int(_xmp[0]), int(_xmp[1])))
++                    return
+                 _debug_log("[平台复核] 丢弃过期cast包 目标=(%d,%d) 最新人物=(%d,%d) X差%d Y差%d(Y上带%d下带%d/停步射程%d),松键等B重锁" % (
+                     t_cx, t_cy, px, py_layer, _rdx, _rdy, combat_logic.PLATFORM_Y_UP, combat_logic.PLATFORM_Y_DOWN, stop_range))
+                 return

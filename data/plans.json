@@ -1,0 +1,145 @@
+{
+  "maps": [
+    {
+      "name": "2木面人二",
+      "plans": [
+        {
+          "id": "route_005",
+          "name": "方案6",
+          "selected": false
+        },
+        {
+          "id": "route_007",
+          "name": "方案7",
+          "selected": false
+        },
+        {
+          "id": "route_008",
+          "name": "方案8",
+          "selected": false
+        },
+        {
+          "id": "route_009",
+          "name": "方案9",
+          "selected": false
+        },
+        {
+          "id": "route_010",
+          "name": "方案10",
+          "selected": false
+        },
+        {
+          "id": "route_006",
+          "name": "方案10",
+          "selected": false
+        },
+        {
+          "id": "route_003",
+          "name": "方案9",
+          "selected": false
+        },
+        {
+          "id": "route_021",
+          "name": "方案10",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "name": "1石面人",
+      "plans": [
+        {
+          "id": "route_004",
+          "name": "方案1",
+          "selected": false
+        },
+        {
+          "id": "route_011",
+          "name": "方案2",
+          "selected": false
+        },
+        {
+          "id": "route_014",
+          "name": "方案3",
+          "selected": false
+        },
+        {
+          "id": "route_017",
+          "name": "方案4",
+          "selected": false
+        },
+        {
+          "id": "route_018",
+          "name": "方案5",
+          "selected": false
+        },
+        {
+          "id": "route_019",
+          "name": "方案6",
+          "selected": false
+        },
+        {
+          "id": "route_020",
+          "name": "方案7",
+          "selected": false
+        },
+        {
+          "id": "route_022",
+          "name": "方案8",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "plans": [
+        {
+          "id": "route_012",
+          "name": "方案1",
+          "selected": false
+        },
+        {
+          "id": "route_015",
+          "name": "方案2",
+          "selected": false
+        },
+        {
+          "id": "route_016",
+          "name": "方案3",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "name": "经典",
+      "plans": [
+        {
+          "id": "route_013",
+          "name": "方案1",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "name": "1111",
+      "plans": [
+        {
+          "id": "route_024",
+          "name": "方案2",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "name": "111",
+      "plans": [
+        {
+          "id": "route_023",
+          "name": "方案1",
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "current_id": "route_022"
+}

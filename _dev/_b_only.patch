@@ -1,0 +1,26 @@
+diff --git a/dt_main.py b/dt_main.py
+index 9836de4a..3501d515 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -9915,12 +9915,21 @@ class MinimapRouteRecorder:
+         self._inplace_gi = 0
+         _mmp = getattr(self, "_player_map_pos", None)
+         self._inplace_anchor_map = (float(_mmp[0]), float(_mmp[1])) if (_mmp and _mmp[1] is not None) else None
+         _sp = getattr(self, "_player_screen_pos", None)
+         self._inplace_anchor_scr = (float(_sp[0]), float(_sp[1])) if (_sp and _sp[0] is not None) else None
+         self._inplace_blog_was = bool(getattr(self, "_b_lock_enabled", False))
++        # ★★[2026-11-11 用户「看下哪些断了的,重新续上」]运行层【显式】起,不再靠主循环 54080 隐式补:
++        #   原来只置 _running=True,靠主循环 `if self._running: _start_runtime_detection()` 兜底;
++        #   主循环怪表同步整段被 _screen_locked 罩住,画面没锁定时 self._monsters 不刷新=识别"看着在跑其实没数"。
++        #   ★位置必须在读 _inplace_blog_was【之后】、关B锁【之前】:该函数内部有 _b_lock_enabled=True(F10复位),
++        #   放前面会把"进独占前的原状态"记成True,退出时恢复错。幂等,主循环再调一次无副作用。
++        try:
++            self._start_runtime_detection()
++        except Exception:
++            pass
+         try:    # 关B锁怪决策(检测照跑)——照捡物 _pickup_enter 的现成做法
+             self._set_b_lock_enabled(False, "原地打怪·独占")
+         except Exception:
+             pass
+         self._inplace_fall_was = bool(getattr(self, "_aux_enable_fall", True))
+         self._aux_enable_fall = False    # 独占期间关被动掉台归位(防两家抢);掉台回归由本功能按组台发goto

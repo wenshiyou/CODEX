@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1400" data-canvas-height="2360" style="width:1400px;height:2360px;">
+<head>
+<meta charset="UTF-8">
+<title>B线程×主线×决策包 反应链根因示意</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Source Han Sans SC","Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+    color: #1c2430;
+    background:
+      radial-gradient(1200px 600px at 12% -4%, #eef3fb 0%, rgba(238,243,251,0) 60%),
+      radial-gradient(1000px 700px at 100% 100%, #f3f7f1 0%, rgba(243,247,241,0) 55%),
+      repeating-linear-gradient(0deg, rgba(28,36,48,0.018) 0 1px, rgba(0,0,0,0) 1px 26px),
+      #fbfcfe;
+  }
+  .root { padding: 40px 48px 32px; }
+  .h-title { font-size: 30px; font-weight: 800; letter-spacing: .5px; }
+  .h-sub { font-size: 16px; color: #5a6675; margin-top: 8px; line-height: 1.5; }
+  .sec { margin-top: 30px; }
+  .sec-h { display:flex; align-items:center; gap:12px; font-size:22px; font-weight:800; }
+  .sec-no { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9px; background:#1c2430; color:#fff; font-size:18px; font-weight:800; }
+  .sec-note { font-size:15px; color:#6a7686; margin:6px 0 16px 46px; line-height:1.5; }
+
+  /* 三栏架构 */
+  .arch { display:flex; gap:0; align-items:stretch; }
+  .col { border-radius:14px; padding:18px 20px; }
+  .col-b { flex:0 0 470px; background:#eaf1fe; border:2px solid #b9cdf3; }
+  .col-p { flex:0 0 250px; background:#fdf3e2; border:2px solid #f0d6a6; margin:0 14px; }
+  .col-m { flex:1; background:#e9f6ec; border:2px solid #b6dfc0; }
+  .col-tag { font-size:14px; font-weight:700; letter-spacing:1px; opacity:.7; }
+  .col-name { font-size:21px; font-weight:800; margin-top:2px; }
+  .col-meta { font-size:15px; color:#46536a; margin-top:3px; line-height:1.45; }
+  .role { font-size:16px; font-weight:700; margin:12px 0 6px; }
+  ul.duty { margin:0; padding-left:20px; }
+  ul.duty li { font-size:16px; line-height:1.62; margin-bottom:3px; }
+  .cadence { margin-top:12px; font-size:15px; line-height:1.55; background:rgba(255,255,255,.66); border-radius:9px; padding:9px 12px; }
+  .cadence b { font-weight:800; }
+  .b-blue { color:#1d4ed8; } .m-green { color:#15803d; } .p-amber { color:#b45309; }
+  .flow { display:flex; align-items:center; justify-content:center; gap:10px; margin:16px 0 4px; font-size:16px; font-weight:700; }
+  .flow .chip { padding:6px 14px; border-radius:20px; background:#fff; border:1.5px solid #cdd6e2; }
+  .flow .ar { color:#8a97a8; font-size:20px; }
+  .corr { margin-top:14px; font-size:15.5px; line-height:1.6; background:#fff4f4; border:1.5px solid #f3c9c9; border-left:5px solid #d94848; border-radius:9px; padding:11px 15px; }
+  .corr b { color:#c0392b; }
+
+  /* 时间轴 */
+  .tl-wrap { background:#fff; border:1.5px solid #dde4ee; border-radius:14px; padding:18px 22px 10px; }
+  .tl-legend { display:flex; gap:26px; font-size:15px; margin-bottom:6px; flex-wrap:wrap; }
+  .tl-legend span { display:inline-flex; align-items:center; gap:7px; }
+  .dot { width:13px; height:13px; border-radius:3px; display:inline-block; }
+  .cause { margin-top:16px; display:flex; gap:16px; }
+  .cause .code { flex:0 0 560px; background:#1e2530; color:#e7edf5; border-radius:11px; padding:14px 17px; font-family:Consolas,"Courier New",monospace; font-size:15px; line-height:1.7; }
+  .cause .code .cm { color:#8fa3bd; } .cause .code .hl { color:#ffd479; font-weight:700; }
+  .cause .txt { flex:1; font-size:16px; line-height:1.66; }
+  .cause .txt b { color:#c0392b; }
+  .result { margin-top:14px; font-size:16.5px; font-weight:700; line-height:1.6; background:#fdeeee; border-radius:10px; padding:12px 16px; border:1.5px solid #f0c4c4; }
+
+  /* 方案对比 */
+  .cmp { background:#fff; border:1.5px solid #dde4ee; border-radius:14px; padding:20px 24px; }
+  .bar-row { display:flex; align-items:center; gap:14px; margin-bottom:15px; }
+  .bar-label { flex:0 0 250px; font-size:16px; font-weight:700; line-height:1.35; }
+  .bar-label small { display:block; font-weight:400; font-size:14px; color:#6a7686; margin-top:2px; }
+  .bar-track { flex:1; }
+  .bar { height:34px; border-radius:7px; display:flex; align-items:center; justify-content:flex-end; padding-right:12px; color:#fff; font-size:16px; font-weight:800; }
+  .bar-old { width:700px; background:linear-gradient(90deg,#e0655f,#c0392b); }
+  .bar-a { width:280px; background:linear-gradient(90deg,#f0a35e,#e07b2c); }
+  .bar-b { width:140px; background:linear-gradient(90deg,#5fbf77,#2f9e4f); }
+  .why { display:flex; gap:16px; margin-top:8px; }
+  .why .card { flex:1; border-radius:11px; padding:14px 17px; font-size:15.5px; line-height:1.62; }
+  .why .c1 { background:#eaf1fe; border:1.5px solid #c3d4f5; }
+  .why .c2 { background:#e9f6ec; border:1.5px solid #bfe3c8; }
+  .why .card b { font-weight:800; }
+  .why .c1 b { color:#1d4ed8; } .why .c2 b { color:#15803d; }
+  .verdict { margin-top:16px; font-size:16.5px; line-height:1.66; background:#f4f7fb; border-radius:11px; padding:14px 18px; border:1.5px solid #d6dfea; }
+  .verdict b { color:#1c2430; }
+  .foot { margin-top:26px; font-size:14px; color:#7a8696; line-height:1.6; border-top:1px solid #e2e8f0; padding-top:14px; }
+  .foot b { color:#5a6675; }
+</style>
+</head>
+<body style="width:1400px;height:2360px;">
+<main class="root" data-canvas-root style="width:1400px;height:2360px;">
+
+  <div class="h-title">B线程 × 主线 × 决策包：谁负责什么 · 慢在哪 · 新方案快在哪</div>
+  <div class="h-sub">冒险岛挂机脚本反应链根因示意 ｜ 以 normal 性能档为例，数值取自 dt_main.py 实测代码（配置值，实际随推理耗时浮动）｜ 2026-11-19</div>
+
+  <!-- ① 三者关系与职责 -->
+  <div class="sec">
+    <div class="sec-h"><span class="sec-no">1</span>三者关系与各自职责</div>
+    <div class="sec-note">一条流水线：B线程「看＋判断」→ 写进决策包 → 主线「读＋动手」。坐标只能 B 看，主线没有眼睛，只消费 B 的数据。</div>
+    <div class="arch">
+      <div class="col col-b">
+        <div class="col-tag b-blue">识别决策线程</div>
+        <div class="col-name b-blue">B线程 ＝ 侦察兵＋脑子</div>
+        <div class="col-meta">干重活：看截图认怪。一次识别上百毫秒，必须节流。</div>
+        <div class="role b-blue">负责（全部「看」出来的）</div>
+        <ul class="duty">
+          <li>YOLO 认怪 → <b>怪坐标</b>（怪在哪）</li>
+          <li>光点定位 → <b>人物坐标</b>（人在哪）</li>
+          <li>血条 / 伤害数字检测</li>
+          <li>锁怪 · 判死 · 选目标 → 写决策包</li>
+        </ul>
+        <div class="cadence">节奏：决策每 <b>~120ms</b> 重算一次（不慢）；<br>但<b class="b-blue">怪坐标</b>被节流——<b>锁定态每 500ms 才真跑一次识别</b>，其余时间用上次缓存。</div>
+      </div>
+      <div class="col col-p">
+        <div class="col-tag p-amber">交接面</div>
+        <div class="col-name p-amber">决策包 ＝ 公告栏</div>
+        <div class="col-meta">B 写、主线读，两个线程之间唯一交接面，各管各的不抢。</div>
+        <div class="role p-amber">里面装什么</div>
+        <ul class="duty">
+          <li>怪表（坐标）</li>
+          <li>人物点</li>
+          <li>锁谁 / 能不能打</li>
+          <li>死没死 / 序号 seq</li>
+        </ul>
+        <div class="cadence">每 ~120ms 贴一次新情报；<br>但其中<b>「怪坐标」这一项，每 500ms 才换新鲜的</b>。</div>
+      </div>
+      <div class="col col-m">
+        <div class="col-tag m-green">主循环执行线程</div>
+        <div class="col-name m-green">主线 ＝ 指挥部＋手脚</div>
+        <div class="col-meta">干轻活：读包、发键、算距离。每帧都动，最快。</div>
+        <div class="role m-green">负责</div>
+        <ul class="duty">
+          <li>每帧 <b>~25ms</b> 读包 → 发键（走 / 打 / 跳）</li>
+          <li>驱动巡路 · 爬梯 · 跨台 · 掉台归位</li>
+          <li>每帧现算「够不够得着」（R1② strike_gate，<b>用的是包里的数据</b>）</li>
+        </ul>
+        <div class="cadence"><b class="m-green">不自己看坐标</b>——怪坐标、人物坐标都从包拿。<br>它算得再快，也算不出「怪在哪」，只能算「怪离我多远」。</div>
+      </div>
+    </div>
+    <div class="flow">
+      <span class="chip">游戏画面</span><span class="ar">→ 截图 →</span>
+      <span class="chip b-blue">B线程（看）</span><span class="ar">→ 写 →</span>
+      <span class="chip p-amber">决策包</span><span class="ar">→ 读 →</span>
+      <span class="chip m-green">主线（动手）</span><span class="ar">→ 发键 →</span>
+      <span class="chip">游戏</span>
+    </div>
+    <div class="corr"><b>纠正一个误区：</b>怪坐标和人物坐标<b>都从 B 线程来</b>（dt_main.py:42910「人物/怪/YOLO/血条已由后台检测线程同一帧算好，主循环过滤进 self._monsters / self._player_screen_pos」）。主线不自己看、也看不到。所以「绕开 B 自己算坐标」这条路不存在——瓶颈就是 B 看得勤不勤，主线绕不开。</div>
+  </div>
+
+  <!-- ② 为什么慢 -->
+  <div class="sec">
+    <div class="sec-h"><span class="sec-no">2</span>前面为什么慢：不是读慢，是「怪坐标」刷新慢</div>
+    <div class="sec-note">同一段 1000ms 里，三条节奏对比。主线问得勤、B 判断得勤，唯独「怪在哪」这项原料换得慢。</div>
+    <div class="tl-wrap">
+      <div class="tl-legend">
+        <span><i class="dot" style="background:#2f9e4f"></i>主线发键（每 25ms）</span>
+        <span><i class="dot" style="background:#1d4ed8"></i>B 决策重算（每 120ms）</span>
+        <span><i class="dot" style="background:#c0392b"></i>YOLO 怪坐标刷新·锁定态（每 500ms）← 瓶颈</span>
+      </div>
+      <svg width="1268" height="250" viewBox="0 0 1268 250" role="img" aria-label="三条节奏时间轴对比">
+        <!-- 时间刻度 0..1000ms 映射到 x=60..1240 (1.18px/ms) -->
+        <g font-family="Microsoft YaHei,sans-serif" font-size="14" fill="#8a97a8">
+          <text x="60" y="244">0</text><text x="296" y="244">200ms</text><text x="532" y="244">400ms</text>
+          <text x="768" y="244">600ms</text><text x="1004" y="244">800ms</text><text x="1216" y="244">1000ms</text>
+        </g>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="60" y1="222" x2="1240" y2="222"/>
+          <line x1="296" y1="30" x2="296" y2="222"/><line x1="532" y1="30" x2="532" y2="222"/>
+          <line x1="768" y1="30" x2="768" y2="222"/><line x1="1004" y1="30" x2="1004" y2="222"/>
+        </g>
+        <!-- 主线 25ms: 40 ticks -->
+        <g stroke="#2f9e4f" stroke-width="3">
+          <line x1="60" y1="40" x2="60" y2="66"/><line x1="89.5" y1="40" x2="89.5" y2="66"/><line x1="119" y1="40" x2="119" y2="66"/><line x1="148.5" y1="40" x2="148.5" y2="66"/><line x1="178" y1="40" x2="178" y2="66"/><line x1="207.5" y1="40" x2="207.5" y2="66"/><line x1="237" y1="40" x2="237" y2="66"/><line x1="266.5" y1="40" x2="266.5" y2="66"/><line x1="296" y1="40" x2="296" y2="66"/><line x1="325.5" y1="40" x2="325.5" y2="66"/><line x1="355" y1="40" x2="355" y2="66"/><line x1="384.5" y1="40" x2="384.5" y2="66"/><line x1="414" y1="40" x2="414" y2="66"/><line x1="443.5" y1="40" x2="443.5" y2="66"/><line x1="473" y1="40" x2="473" y2="66"/><line x1="502.5" y1="40" x2="502.5" y2="66"/><line x1="532" y1="40" x2="532" y2="66"/><line x1="561.5" y1="40" x2="561.5" y2="66"/><line x1="591" y1="40" x2="591" y2="66"/><line x1="620.5" y1="40" x2="620.5" y2="66"/><line x1="650" y1="40" x2="650" y2="66"/><line x1="679.5" y1="40" x2="679.5" y2="66"/><line x1="709" y1="40" x2="709" y2="66"/><line x1="738.5" y1="40" x2="738.5" y2="66"/><line x1="768" y1="40" x2="768" y2="66"/><line x1="797.5" y1="40" x2="797.5" y2="66"/><line x1="827" y1="40" x2="827" y2="66"/><line x1="856.5" y1="40" x2="856.5" y2="66"/><line x1="886" y1="40" x2="886" y2="66"/><line x1="915.5" y1="40" x2="915.5" y2="66"/><line x1="945" y1="40" x2="945" y2="66"/><line x1="974.5" y1="40" x2="974.5" y2="66"/><line x1="1004" y1="40" x2="1004" y2="66"/><line x1="1033.5" y1="40" x2="1033.5" y2="66"/><line x1="1063" y1="40" x2="1063" y2="66"/><line x1="1092.5" y1="40" x2="1092.5" y2="66"/><line x1="1122" y1="40" x2="1122" y2="66"/><line x1="1151.5" y1="40" x2="1151.5" y2="66"/><line x1="1181" y1="40" x2="1181" y2="66"/><line x1="1210.5" y1="40" x2="1210.5" y2="66"/><line x1="1240" y1="40" x2="1240" y2="66"/>
+        </g>
+        <text x="60" y="34" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#15803d">主线：每 25ms 读包发键（密集，最快）</text>
+        <!-- B 120ms: 9 ticks -->
+        <g stroke="#1d4ed8" stroke-width="4">
+          <line x1="60" y1="100" x2="60" y2="130"/><line x1="201.6" y1="100" x2="201.6" y2="130"/><line x1="343.2" y1="100" x2="343.2" y2="130"/><line x1="484.8" y1="100" x2="484.8" y2="130"/><line x1="626.4" y1="100" x2="626.4" y2="130"/><line x1="768" y1="100" x2="768" y2="130"/><line x1="909.6" y1="100" x2="909.6" y2="130"/><line x1="1051.2" y1="100" x2="1051.2" y2="130"/><line x1="1192.8" y1="100" x2="1192.8" y2="130"/>
+        </g>
+        <text x="60" y="94" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">B 决策：每 120ms 重算锁谁/判死（也不慢）</text>
+        <!-- YOLO 500ms: 2 ticks + 缓存区间 -->
+        <rect x="60" y="168" width="590" height="26" fill="#f6dcdc" rx="4"/>
+        <rect x="650" y="168" width="590" height="26" fill="#f6dcdc" rx="4"/>
+        <text x="355" y="186" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="14" fill="#c0392b">这 500ms 内怪坐标＝缓存旧值（怪在动，坐标不动）</text>
+        <text x="945" y="186" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="14" fill="#c0392b">又 500ms 旧值</text>
+        <g stroke="#c0392b" stroke-width="5">
+          <line x1="60" y1="160" x2="60" y2="200"/><line x1="650" y1="160" x2="650" y2="200"/><line x1="1240" y1="160" x2="1240" y2="200"/>
+        </g>
+        <text x="60" y="154" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#c0392b">YOLO 怪坐标：锁定态每 500ms 才刷一次 ← 唯一瓶颈</text>
+      </svg>
+    </div>
+    <div class="cause">
+      <div class="code">
+        <span class="cm"># dt_main.py:40488（根因）</span><br>
+        _yolo_gap = (<span class="hl">yolo_slow_s</span> if _locked_in<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else <span class="hl">yolo_fast_s</span>)<br>
+        <span class="cm"># 40491: 距上次满 gap 才真跑识别</span><br>
+        <span class="cm"># 40496: 否则 _yolo = 缓存（旧坐标）</span><br>
+        <span class="cm"># normal档: slow=0.50s / fast=0.20s</span>
+      </div>
+      <div class="txt">
+        <b>根子：锁定态反而切慢档。</b>原设计假设「找怪要勤扫（快档 0.2s），锁定了就稳了、可以省 CPU（慢档 0.5s）」。<br><br>
+        这个假设在实时游戏里<b>错了</b>：怪会动、人要追，锁定态恰恰最需要盯紧。结果打怪时怪表 0.5 秒才刷一次，主线拿着半秒前的坐标追。<br><br>
+        而且 gap 是<b>强制最小间隔</b>：哪怕识别本身只要 100ms，也人为等满 0.5s 才跑下一次——中间 0.4s 是纯等待浪费。
+      </div>
+    </div>
+    <div class="result">→ 真机表现：走到怪脸上 / 越过怪了才开打 ＝ 你说的「反应慢好几拍」。慢的不是主线（它 25ms 很快），是 B 看怪的频率被人为压低了。</div>
+  </div>
+
+  <!-- ③ 新方案快在哪 -->
+  <div class="sec">
+    <div class="sec-h"><span class="sec-no">3</span>新方案快在哪：提高「怪坐标刷新率」，不是让主线算更快</div>
+    <div class="sec-note">坐标最大滞后对比（normal 档）。主线本来就快，瓶颈一直在 B 的 YOLO 节流；治本＝让 B 看得更勤 / 更快。</div>
+    <div class="cmp">
+      <div class="bar-row">
+        <div class="bar-label">旧方案 · 锁定慢档<small>现状：锁定态 500ms 才看一次</small></div>
+        <div class="bar-track"><div class="bar bar-old">最大滞后 500ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">方案 a · 锁定改快档<small>把 40488 条件反过来，用已有 fast=0.20s</small></div>
+        <div class="bar-track"><div class="bar bar-a">200ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">方案 b · 小窗 YOLO<small>只裁目标周围小窗→单次识别更快→gap 可再缩</small></div>
+        <div class="bar-track"><div class="bar bar-b">~100ms*</div></div>
+      </div>
+      <div class="why">
+        <div class="card c1"><b>方案 a（最直接）</b><br>锁定态改用快档，0.5s→0.2s，坐标新鲜度 ×2.5。一行条件的事。<br><b>代价：</b>YOLO 频率 ×2.5，CPU 会涨，须过性能门禁（差&gt;10% 即 FAIL）。</div>
+        <div class="card c2"><b>方案 b（更治本）</b><br>锁定后只识别目标眼前一小块窗，单次推理耗时大降，gap 能缩到 ~0.1s 而 CPU 不升反降。<br><b>*~100ms 是目标值，待验证：</b>需 R0 数据 + 裁剪坐标回映射核实，不是已确认。</div>
+      </div>
+      <div class="verdict">
+        <b>快在哪一句话：</b>快的是「怪坐标多久换一次新鲜的」——B 看得勤了，主线追的是怪<b>现在</b>的位置，而不是半秒前的位置。<br>
+        <b>R1②（主线每帧现算射程）只是治标：</b>它用包里的数据重算「够不够得着」，怪坐标仍旧，改善有限。<b>a / b 才是治本</b>（坐标真新鲜）。<br>
+        <b>选 a 还是 b：</b>等你上机跑 ~10 分钟 R0 探针，看「进范围→首击」里等检测占多少毫秒、CPU 余量够不够撑 a 的频率翻倍，数据一到即拍板。
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>证据锚点（dt_main.py，符号定位）：</b>40488 锁定切慢档 ｜ 40491 gap 节流闸 ｜ 40496 用缓存 ｜ 40720 每 tick 发布决策包 ｜ 42910 人物/怪坐标均由 B 算、主线过滤 ｜ 41204/43806/44202 主线每帧现算射程(R1②) ｜ 1398-1406 三档配置(normal: busy120ms / fast0.20s / slow0.50s)。<br>
+    <b>口径：</b>本图以 normal 档配置值示意，实际周期随推理耗时与退避浮动；方案 b 的 ~100ms 为设想目标，须 R0 实测 + crop 坐标映射验证后拍板，非已确认收益。
+  </div>
+
+</main>
+</body>
+</html>

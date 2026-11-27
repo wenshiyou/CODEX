@@ -1,0 +1,51 @@
+diff --git a/dt_main.py b/dt_main.py
+index 85647158..7cea3293 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -13612,7 +13612,13 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+                 #   → 巡路不再为怪出任何路径(不追怪/不跨层引路); 有怪就让位: 清巡路目标, 打怪侧按
+                 #     最新锁怪坐标自己走/出手。巡路只剩三件事: 巡游出发、放大、坐标巡路(掉台归位/切层)。
+                 self._cross_target_snap = None
+-                m.clear_goal('有怪直接打')
++                # ★★[2026-11-13 用户「怪在别的平台过不去是正常的, 这个时候可以让坐标巡路过去」]
++                #   刚由平台复核喂过【锁别层怪→巡路过去】的 1.5 秒内不许清巡路目标,
++                #   否则下一帧就把跨层路径清掉 → 人永远走不过去(实测: 放大锁到上层怪却不上去)。
++                _fed_cross = (time.time() * 1000.0
++                              - float(getattr(self, '_roam_cross_fed_t', 0) or 0)) < 1500.0
++                if not _fed_cross:
++                    m.clear_goal('有怪直接打')
+                 # ★★[2026-11-13 用户「放大后只有见到怪、锁到怪了、并到了怪的攻击范围才会缩回去,
+                 #   要不就不会缩回去」] 让位(清巡路目标)照旧; 【缩回放大/复位巡游阶段】只在
+                 #   _roam_enemy_engaged()(=已锁到且进面板攻击距离)时才做 → 别层/太远的怪不打断放大。
+@@ -13758,6 +13764,23 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+             if (_now_c - float(self._clear_idle_t)) < 500.0:
+                 return                     # 判死后的 0.5s 窗口: 不动目标(见怪/有池那两处已清)
+             self._clear_idle_t = 0
++            # ★★[2026-11-13 用户「从左边打到右边没了怪就直接放大找别层的怪, 不用先走到对面;
++            #   从右打到左没怪也在原地放大」] 本半段【打死过怪】+已确认无怪(上面 0.5s 窗) →
++            #   就地进 wait_expand 放大, 不再为放大而走去对面。
++            #   放大后不设收回时限: 范围一直放大着(_far_persist_expand), 只有锁到怪且够得着
++            #   (_roam_enemy_engaged)才缩回; 2 秒只决定"何时换层", 不决定"何时缩回"。
++            #   `_far_kill_ms` 用完清零(消费一次), 免得打完一只永远不走巡游。
++            if float(getattr(self, '_far_kill_ms', 0) or 0) > 0:
++                self._far_kill_ms = 0
++                self._clear_phase = 'wait_expand'
++                self._clear_dest = None
++                self._clear_expand_t = _now_c
++                self._clear_cut_done = False
++                self._far_persist_expand = True
++                m.clear_goal('就地放大')
++                self._roam_phase_log('wait_expand', "本半段打完没怪→就地放大找别层")
++                self._far_expand_log(True, "就地放大(打完后没怪)")
++                return
+             # ★★[2026-11-12 用户「巡游前,把巡路的关了,锁清了,只识别同层的怪;同层没有怪了就变大,
+             #   锁别的层的怪,然后让巡路带人过去」] 出发巡游这一刻才关巡路+清锁, 不让两套同时走:
+             #   巡路目标先清(执行器松键), 锁也清掉(否则打怪执行器继续对着旧怪按);
+@@ -43020,6 +43043,7 @@ class MinimapRouteRecorder(roam_legacy.FallLegacy):
+                 if _xmp is not None:
+                     self._roam_mod().feed('巡坐标', (float(_xmp[0]), float(_xmp[1])),
+                                           '锁别层怪→巡路过去')
++                    self._roam_cross_fed_t = time.time() * 1000.0   # 让 _roam_feed_goal 别清这条跨层路径
+                     _debug_log("[平台复核] 目标在别层(Y差%d 超本层Y带%d×2)→不当过期包, 交坐标巡路过去 "
+                                "目标=(%d,%d) 地图=(%d,%d)" % (
+                                    _rdy, max(combat_logic.PLATFORM_Y_UP, combat_logic.PLATFORM_Y_DOWN),

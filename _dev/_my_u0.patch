@@ -1,0 +1,311 @@
+diff --git a/dt_main.py b/dt_main.py
+index 1094b2b..99f7b5c 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -319,3 +319,3 @@ _MV_SRC_NAME = {      # 已知来源→正式机制名(没列到的来源自动
+-    '_dt_approach_step': '追怪走位',
+-    '_direct_tick': '追怪走位',
+-    '_combat_tick': '打怪走位',
++    '_dt_approach_step': '巡路',
++    '_direct_tick': '巡路',
++    '_combat_tick': '打怪',
+@@ -1961,0 +1962,48 @@ POTION_FIELDS = [
++# ★[2026-11-11 用户「面板上的操作也要有日志:输入了值就打印 XX项 成功设置成多少值」]
++#   字段ID → 中文项名。只给面板上真会改的项; 没列到的用 ID 兜底, 不丢日志。
++FIELD_CN = {
++    "atk1_key": "主攻键", "atk1_interval": "主攻间隔", "atk1_distance": "主攻距离",
++    "atk1_hold": "主攻持续",
++    "aoe_key": "群攻键", "aoe_interval": "群攻间隔", "aoe_distance": "群攻距离",
++    "aoe_hold": "群攻持续",
++    "jump_key": "跳跃键", "jump_distance": "跳跃距离", "skill_random": "技能随机时间",
++    "pickup_key": "捡物键", "auto_pickup": "自动捡物",
++    "teleport_key": "瞬移键", "teleport_distance": "瞬移X距离",
++    "teleport_distance_y": "瞬移Y距离",
++    "hp_key": "加血键", "hp_value": "加血阈值",
++    "mp_key": "加蓝键", "mp_value": "加蓝阈值",
++    "pet_key": "宠物食键", "pet_cd": "宠物食冷却",
++    "pot1_key": "药1键", "pot1_cd": "药1冷却",
++    "pot2_key": "药2键", "pot2_cd": "药2冷却",
++    "pot3_key": "药3键", "pot3_cd": "药3冷却",
++    "pot4_key": "药4键", "pot4_cd": "药4冷却",
++    "pot5_key": "药5键", "pot5_cd": "药5冷却",
++    "potion_random": "药品随机时间", "buff_random": "BUFF随机时间",
++    "char_x_offset": "人物X偏移", "char_y_offset": "人物Y偏移",
++    "attack_y_up": "打怪Y上", "attack_y_down": "打怪Y下",
++    "aoe_y_up": "群攻Y上", "aoe_y_down": "群攻Y下",
++    "slope_jump_y_min": "跳高打下限", "slope_jump_y_max": "跳高打上限",
++    "slope_jump_mage": "法师模式",
++    "far_range_x": "寻怪X范围", "far_range_y_up": "寻怪Y上方",
++    "far_range_y_down": "寻怪Y下方",
++    "far_range_x2": "扩大寻怪X", "far_range_y_up2": "扩大寻怪Y上",
++    "far_range_y_down2": "扩大寻怪Y下",
++    "group_priority": "群怪优先", "aoe_dual": "群攻双向",
++    "scale_x_offset": "X倍率偏移", "scale_y_offset": "Y倍率偏移",
++}
++
++
++def _field_cn(fid):
++    """字段ID → 中文项名; buffN_key/cd/delay 按规则展开。"""
++    s = str(fid or "")
++    if s in FIELD_CN:
++        return FIELD_CN[s]
++    try:
++        if s.startswith("buff") and "_" in s:
++            _n, _k = s[4:].split("_", 1)
++            return "BUFF%s%s" % (_n, {"key": "键", "cd": "冷却",
++                                      "delay": "后摇"}.get(_k, _k))
++    except Exception:
++        pass
++    return s or "未知项"
++
+@@ -9301,0 +9350,2 @@ class MinimapRouteRecorder:
++        # ★[2026-11-11 用户「停止时四个方向一起来,不要分四条,改叫松四方」]
++        #   停止松键期间置 _quiet_key_up_at=时间戳, 单键抬键不再逐条刷屏, 由调用方打一条"松四方"。
+@@ -9304 +9354 @@ class MinimapRouteRecorder:
+-            if _cn:
++            if _cn and not getattr(self, '_quiet_key_up', False):
+@@ -9334,5 +9384,18 @@ class MinimapRouteRecorder:
+-        for _vk in (VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN):
+-            try:
+-                self._key_up(_vk)
+-            except Exception:
+-                pass
++        _q_prev = getattr(self, '_quiet_key_up', False)
++        self._quiet_key_up = True          # 四键合并成一条"松四方", 单键不再逐条刷屏
++        try:
++            for _vk in (VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN):
++                try:
++                    self._key_up(_vk)
++                except Exception:
++                    pass
++        finally:
++            self._quiet_key_up = _q_prev
++        # ★[2026-11-11 用户「不要分四个,他本来就是一起的,改叫松四方 原因=机制名」]
++        #   四个方向键是同一个停止动作, 合并成一条; 原因写明发键机制(停止松键)。
++        try:
++            self._ulog('动作', "松四方", key='act|relfour', ttl_ms=0)
++            self._ulog('行为', "松四方 原因：%s" % (self._mv_auto_src() or '停止松键'),
++                       key='relfour|why', ttl_ms=0)
++        except Exception:
++            pass
+@@ -11192 +11254,0 @@ class MinimapRouteRecorder:
+-            self._add_log("原地打怪：清完怪，去捡物")
+@@ -13022 +13084 @@ class MinimapRouteRecorder:
+-                    "锁怪后追怪走位", "没走成(巡游接管)",
++                    "锁定怪后巡路", "没走成(巡游接管)",
+@@ -13272 +13334 @@ class MinimapRouteRecorder:
+-                        "锁怪后打怪走位", "巡游走了一段才交权",
++                        "锁定怪后打怪", "巡游走了一段才交权",
+@@ -14013 +14075 @@ class MinimapRouteRecorder:
+-                _cur, _floor_y, sorted(_bot_ids), getattr(self, 'route_mode', '手动')), 1000, log='behavior')
++                _cur, _floor_y, sorted(_bot_ids), getattr(self, 'route_mode', '手动')), 1000, log='combat')
+@@ -14018 +14080 @@ class MinimapRouteRecorder:
+-                float(_mp[1]), _floor_y, sorted(_bot_ids), getattr(self, 'route_mode', '手动')), 1000, log='behavior')
++                float(_mp[1]), _floor_y, sorted(_bot_ids), getattr(self, 'route_mode', '手动')), 1000, log='combat')
+@@ -14024 +14086 @@ class MinimapRouteRecorder:
+-            ["id%s:%.1f" % (_i, _y) for _i, _y in _pf_low]), 1000, log='behavior')
++            ["id%s:%.1f" % (_i, _y) for _i, _y in _pf_low]), 1000, log='combat')
+@@ -29243,0 +29306,31 @@ class MinimapRouteRecorder:
++    def _log_field_changes(self):
++        """★[2026-11-11 用户「输入了值就打印 XX项 成功设置成多少值」]
++        逐项对比上次快照, 只报【真变了】的那几项, 每项一条, 进【打怪栏】(用户:放打怪中)。
++        第一次只建快照不报(启动回填不是用户操作); 同一项连改多次只留最新值(ttl=0 逐条)。
++        字段中文名由唯一映射 _field_cn() 给, 没登记的用 ID 兜底, 不丢。"""
++        try:
++            fv = getattr(self, '_field_values', None)
++            if not isinstance(fv, dict):
++                return
++            cur = {str(k): str(v).strip() for k, v in fv.items()
++                   if str(v if v is not None else '').strip()}
++            snap = getattr(self, '_field_snapshot', None)
++            if not isinstance(snap, dict):
++                self._field_snapshot = cur      # 首次: 只建基线
++                return
++            for k in sorted(set(cur) | set(snap)):
++                a, b = snap.get(k, ''), cur.get(k, '')
++                if a == b:
++                    continue
++                _cn = _field_cn(k)
++                if not b:
++                    _msg = "%s 已清空" % _cn
++                elif not a:
++                    _msg = "%s 成功设置成 %s" % (_cn, "开启" if b == "1" else b)
++                else:
++                    _msg = "%s 成功设置成 %s" % (_cn, "开启" if b == "1" else b)
++                self._ulog('动作', _msg, key='set|%s' % k, ttl_ms=0)
++            self._field_snapshot = cur
++        except Exception:
++            pass
++
+@@ -29303,0 +29397,7 @@ class MinimapRouteRecorder:
++            # ★★[2026-11-11 用户「输入了值就打印 XX项 成功设置成多少值」]
++            #   逐项对比上次值 → 只报真变的那几项, 每项一条; 放【打怪栏】(用户:放打怪中)。
++            #   旧那条只报 3 项的总汇日志保留(有总账好核对), 逐项报在它前面。
++            try:
++                self._log_field_changes()
++            except Exception:
++                pass
+@@ -34955 +35055 @@ class MinimapRouteRecorder:
+-                    self._rlog("加血 %s" % cfg["hp_key"], (0, 0, 200), log='combat')
++                    self._rlog("加血成功 键=%s" % cfg["hp_key"], (0, 0, 200), log='combat')
+@@ -34988 +35088 @@ class MinimapRouteRecorder:
+-                    self._rlog("加蓝 %s" % cfg["mp_key"], (200, 100, 0), log='combat')
++                    self._rlog("加蓝成功 键=%s" % cfg["mp_key"], (200, 100, 0), log='combat')
+@@ -35156,2 +35256,4 @@ class MinimapRouteRecorder:
+-                self._ulog('异常', "松方向键被阻止 原因：追怪靠近免松键窗(150ms) 请求来源=%s 挡下原因：追怪走位" % (
+-                    self._mv_auto_src() or "无"), key='block|release|chasehold', ttl_ms=5000)
++                # ★[2026-11-11 用户「打怪不走位、走路才叫巡路,分开写清楚」]
++                #   请求来源=谁要松键(打怪/巡路), 挡下原因=巡路正在靠近(免松键窗由巡路每帧刷)
++                self._ulog('异常', "松方向键被阻止 原因：巡路靠近免松键窗(150ms) 请求来源=%s 挡下原因：巡路" % (
++                    self._mv_auto_src() or "打怪"), key='block|release|chasehold', ttl_ms=5000)
+@@ -35332 +35434 @@ class MinimapRouteRecorder:
+-                        "打怪走位向%s移动" % str(direction), "没移动(被巡游挡下)",
++                        "打怪向%s移动" % str(direction), "没移动(被巡游挡下)",
+@@ -35822,6 +35924,10 @@ class MinimapRouteRecorder:
+-    def _combat_dir_word(self, tx, ty, px, py, ui=False):
+-        """★[2026-11-04] 目标相对人物的方位词:按 ΔX/ΔY 现算,左/右+上/下组合;
+-        差值都很小=身边。返回 (方位词, dx, dy)。纯显示,不进决策。
+-        ★[2026-11-11 用户定稿] ui=True 给面板短文案用「左边/右边/左上角/右上角/
+-        左下角/右下角」这六个词; 方位判定仍只在这一处算, 外面只取词形、不另算第二套。
+-        默认 False=旧词形不变(异常栏/战斗状态文案照旧)。"""
++    def _combat_dir_word(self, tx, ty, px, py, ui=False, with_h=False):
++        """★[2026-11-11 用户定稿] 目标方位: 用【怪坐标 - 人物坐标】的角度一次算【一个】方向。
++        八扇区: 水平(±22.5°)→左/右; 上层左/右→左上/右上; 下层左/右→左下/右下;
++                 纯上/下(±22.5°内)→上/下。有两点坐标必有角度 ⇒ 绝不返回「身边/未知」。
++        ★[2026-11-11 用户定稿] 正常攻击【只分左和右】(用水平词 hword); 空打才用八方向;
++          「上/下」跟斜方向一样【只在空打里出现】, 且纯上/下无左右分量 ⇒ 不做左右比对。
++        ui=True 面板短文案(左边/右边/左上角/右上角/左下角/右下角/上边/下边),
++        ui=False 旧词形(左方/右方/左上方/...)给异常栏; 词形随口径, 判定只此一处。
++        with_h=True 额外返回【水平词】(左边/右边)供正常攻击日志用, 是同一次计算的副产品,
++        不另算第二套。返回 (方位词, dx, dy) 或 (方位词, dx, dy, 水平词)。纯显示,不进决策。"""
+@@ -35830,14 +35936,28 @@ class MinimapRouteRecorder:
+-            dy = int(ty) - int(py)
+-            _xs = ('右' if dx > 0 else '左') if abs(dx) > 15 else ''
+-            _ys = ('下' if dy > 0 else '上') if abs(dy) > 15 else ''
+-            if _xs or _ys:
+-                _w = _xs + _ys + '方'
+-                if ui:
+-                    _w = {'右方': '右边', '左方': '左边',
+-                          '右上方': '右上角', '左上方': '左上角',
+-                          '右下方': '右下角', '左下方': '左下角',
+-                          '上方': '上边', '下方': '下边'}.get(_w, _w)
+-                return (_w, dx, dy)
+-            return ('身边', dx, dy)
+-        except Exception:
+-            return ('身边', 0, 0)
++            dy = int(ty) - int(py)      # 屏幕坐标: dy>0 = 目标在人物下方
++            ax, ay = abs(dx), abs(dy)
++            # tan(22.5°)=0.414 / tan(67.5°)=2.414, 整数比较免浮点
++            if (dx == 0 and dy == 0) or ay * 1000 < 414 * ax:
++                _sector = 'h'            # 水平扇区(完全重合也归水平, 保证有方向)
++            elif ay * 1000 < 2414 * ax:
++                _sector = 'v'            # 斜扇区(左上/右上/左下/右下)
++            else:
++                _sector = 'p'            # 纯上/纯下扇区
++            _h = '右' if dx >= 0 else '左'
++            _hv = _h + ('边' if ui else '方')       # 水平词: 正常攻击专用
++            if _sector == 'h':
++                _w = _hv
++            elif _sector == 'v':
++                _vv = '下' if dy > 0 else '上'
++                _w = _h + _vv + ('角' if ui else '方')
++            else:
++                _vv = '下' if dy > 0 else '上'
++                _w = _vv + ('边' if ui else '方')
++            if with_h:
++                return (_w, dx, dy, _hv)
++            return (_w, dx, dy)
++        except Exception:
++            # 坐标异常也不产生第九个词: 按 dx≥0 归右侧, 仍落在八方向内
++            _w = '右边' if ui else '右方'
++            if with_h:
++                return (_w, 0, 0, '右边' if ui else '右方')
++            return (_w, 0, 0)
+@@ -40127 +40247 @@ class MinimapRouteRecorder:
+-                fx, fy, _sg, "不爬梯/不下跳,走近打" if _sg is True else "放行跨层"), 1000, log='behavior')
++                fx, fy, _sg, "不爬梯/不下跳,走近打" if _sg is True else "放行跨层"), 1000, log='combat')
+@@ -41423,3 +41543,6 @@ class MinimapRouteRecorder:
+-                    self._ulog('行为', "血伤检测 血条%d 伤害%d 原因：%s" % (
+-                        len(_hp_now or []), len(_dmg_now or []),
+-                        self._mv_auto_src() or "检测线程"), key='vital|scan', ttl_ms=3000)
++                    # ★[2026-11-11 用户定稿] 只写「血伤检测 血条N 伤害N」, 不加原因/来源等多余字;
++                    #   N 取检测端本轮真值 len(), 有多少填多少(0 也照写), 不换成有/无。
++                    # ★[2026-11-11 用户「血伤统计放打怪栏上,全部统计都归打怪栏」] kind='统计' → 打怪栏
++                    self._ulog('统计', "血伤检测 血条%d 伤害%d" % (
++                        len(_hp_now or []), len(_dmg_now or [])),
++                        key='vital|scan', ttl_ms=3000)
+@@ -42335 +42451,0 @@ class MinimapRouteRecorder:
+-        self._rlog("捡物:主动去捡物品#%d(关锁/松左右/松攻击,踩捡上限%d轮)" % (tid, self._pk_pass_max()), log='behavior')
+@@ -42364 +42479,0 @@ class MinimapRouteRecorder:
+-                self._rlog("捡物:物品#%d已捡(%s)" % (tid, why), log='behavior')
+@@ -42381 +42495,0 @@ class MinimapRouteRecorder:
+-                self._rlog("捡物:#%d没捡到放弃(%s),10秒后再看,先接着锁怪打怪" % (tid, why), log='behavior')
+@@ -42799 +42913 @@ class MinimapRouteRecorder:
+-                    self._rlog("捡物:被动捡到物品#%d" % _t, log='behavior')
++                    pass          # [2026-11-11 用户「检物的日志删除掉」] 只清表, 不再上屏
+@@ -43268,3 +43382,10 @@ class MinimapRouteRecorder:
+-                # ★[2026-11-11 用户定稿] 当时识别到什么就写什么(有几个列几个), 用「/」分隔
+-                _drv = "/".join(_x for _x, _ok in (
+-                    ("怪物", _rm), ("血条", _rh), ("伤害", _rdmg)) if _ok) or "无信号"
++                # ★[2026-11-11 用户定稿] 当时识别到什么就写什么(有几个列几个), 用「/」分隔。
++                #   ★[2026-11-11 用户「不要每次都是三个全上」] 显示口径取【最近一次真实检出的
++                #   原始个数 raw_counts】, 不再用 round_*(1.5秒新鲜窗: 见过一次就 1.5 秒内全算真
++                #   → 三项恒全上, 日志失真)。判定仍是上面的 round_*, 日志只如实反映检出。
++                try:
++                    _cmn, _chn, _cdn = _ts.raw_counts
++                except Exception:
++                    _cmn, _chn, _cdn = (1 if _rm else 0), (1 if _rh else 0), (1 if _rdmg else 0)
++                _drv = "/".join(_x for _x, _n in (
++                    ("怪物", _cmn), ("血条", _chn), ("伤害", _cdn)) if _n > 0) or "无信号"
+@@ -43293,4 +43414,4 @@ class MinimapRouteRecorder:
+-                # ★[2026-11-11 用户定稿] 目标方位只取唯一模块 _combat_dir_word;
+-                #   人物方向直接同步唯一模块 role_direction.value_cn 的中文输出。
+-                #   两者「一致/相反」统一交给唯一日志模块 logger_hub._dir_rel 比对(纯显示),
+-                #   此处不再另算一套, 杜绝数字 '1' 直接比中文「右」→ 永远「无关」的老 bug。
++                # ★[2026-11-11 用户定稿] 方位只取唯一模块 _combat_dir_word(八扇区, 一次算一个):
++                #   正常攻击只用【水平词 左/右】, 空打才用【八方向】, 上/下也只在空打出现。
++                #   人物朝向直接同步唯一模块 role_direction.value_cn; 「一致/相反」只由
++                #   logger_hub._dir_rel 比对(纯显示), 纯上/下无左右分量则省略该段。
+@@ -43299,2 +43420 @@ class MinimapRouteRecorder:
+-                    _dw0, _ddx0, _ddy0 = self._combat_dir_word(
+-                        _pos0[0], _pos0[1], int(_cp0[0]), int(_cp0[1]), ui=True)
++                    _px0, _py0 = int(_cp0[0]), int(_cp0[1])
+@@ -43302 +43422,3 @@ class MinimapRouteRecorder:
+-                    _dw0 = '未知'
++                    _px0, _py0 = int(_pos0[0]), int(_pos0[1])   # 无人物点: 不丢日志, 归水平
++                _dw0, _ddx0, _ddy0, _dh0 = self._combat_dir_word(
++                    _pos0[0], _pos0[1], _px0, _py0, ui=True, with_h=True)
+@@ -43305,2 +43427,2 @@ class MinimapRouteRecorder:
+-                                         self._mv_auto_src() or "打怪走位",
+-                                         dir_word=_dw0)
++                                         self._mv_auto_src() or "打怪",
++                                         dir_word=_dw0, dir_h=_dh0)
+@@ -43738 +43860 @@ class MinimapRouteRecorder:
+-                                 self._mv_auto_src() or "打怪走位"))
++                                 self._mv_auto_src() or "打怪"))
+@@ -43763 +43885 @@ class MinimapRouteRecorder:
+-                _dw_lock = '身边'
++                _dw_lock = '右边'   # 八方向之一, 绝不返回「身边/未知」
+@@ -43766 +43888 @@ class MinimapRouteRecorder:
+-                                 _dw_lock, self._mv_auto_src() or "打怪走位"))
++                                 _dw_lock, self._mv_auto_src() or "打怪"))
+@@ -44476,0 +44599,5 @@ class MinimapRouteRecorder:
++                            # ★[2026-11-11 用户定稿] 文案收紧: 没锁怪却攻击 + 怪在哪 + 无血伤 + 连打次数 + 坐标差 + 相似度
++                            try:
++                                _sim1 = str(_sim0)
++                            except Exception:
++                                _sim1 = "无"
+@@ -44478,2 +44605,2 @@ class MinimapRouteRecorder:
+-                            self._rlog("没有锁定怪却在一直攻击:%s无血条无伤害，已连打5次(疑似假怪/够不着)，X差%+d Y差%+d" % (
+-                                _dw1, _dx1, _dy1), log='exception', color=LOG_RED)
++                            self._rlog("没锁怪却攻击: 怪在%s 无血条无伤害，已连打5次 X差%+d Y差%+d 相似度%s" % (
++                                _dw1, _dx1, _dy1, _sim1), log='exception', color=LOG_RED)
+@@ -44486 +44613 @@ class MinimapRouteRecorder:
+-                    _mech_off = self._mv_auto_src() or "打怪走位"
++                    _mech_off = self._mv_auto_src() or "打怪"
+@@ -44543 +44670 @@ class MinimapRouteRecorder:
+-                    _mech_atk = self._mv_auto_src() or "打怪走位"
++                    _mech_atk = self._mv_auto_src() or "打怪"
+@@ -52116 +52243 @@ class MinimapRouteRecorder:
+-                self._al_log("[重登检测] 已到小地图中心(x=%d)，交还打怪走位" % int(x))
++                self._al_log("[重登检测] 已到小地图中心(x=%d)，交还打怪" % int(x))

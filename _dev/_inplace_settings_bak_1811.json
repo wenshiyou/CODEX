@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "groups": [
+    {
+      "char_pf": 3,
+      "left_pf": 2,
+      "right_pf": null
+    }
+  ],
+  "pickup_min_s": 100,
+  "pickup_max_s": 150,
+  "fall_return": true,
+  "move_min_s": 80,
+  "move_max_s": 92
+}

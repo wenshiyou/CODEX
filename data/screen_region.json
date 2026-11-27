@@ -1,0 +1,78 @@
+{
+  "anchor": {
+    "template": "anchor_base.png",
+    "kind": "color",
+    "offset": [
+      249,
+      693
+    ],
+    "margins": [
+      249,
+      693,
+      1003,
+      6
+    ],
+    "w": 28,
+    "h": 21,
+    "hpmp_rel": {
+      "hp": [
+        -210,
+        -8
+      ],
+      "mp": [
+        -318,
+        -9
+      ]
+    }
+  },
+  "updated": "2026-11-28 00:01:02",
+  "client_offset": [
+    8,
+    31,
+    1288,
+    751
+  ],
+  "rect": {
+    "left": 10,
+    "top": 51,
+    "width": 1280,
+    "height": 720
+  },
+  "icon": {
+    "template": "icon_base.png",
+    "kind": "color",
+    "w": 63,
+    "h": 20
+  },
+  "win_class": "MapleStoryClass",
+  "anchor2": {
+    "template": "anchor_base2.png",
+    "kind": "color",
+    "offset": [
+      904,
+      688
+    ],
+    "margins": [
+      904,
+      688,
+      333,
+      1
+    ],
+    "w": 43,
+    "h": 31,
+    "hpmp_rel": {
+      "hp": [
+        445,
+        -13
+      ],
+      "mp": [
+        337,
+        -14
+      ]
+    }
+  },
+  "base_pair_rel": [
+    655,
+    -5
+  ]
+}

@@ -1,0 +1,1419 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskTools 控制面板 · Win10 设计稿</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='18' height='18' rx='3' fill='%230078d4'/><circle cx='12' cy='12' r='3.4' fill='white'/></svg>">
+<style>
+/* ============== Windows 10 Fluent 设计令牌 ============== */
+:root{
+  --bg-window:#f0f0f0;          /* 经典桌面灰 */
+  --bg-card:#ffffff;
+  --bg-subtle:#fafafa;
+  --btn:#ffffff;
+  --btn-hover:#e5f1fb;
+  --btn-pressed:#cce4f7;
+  --stroke:#d0d0d0;             /* 卡片/分组 */
+  --stroke-ctl:#adadad;         /* 按钮 */
+  --stroke-input:#b0b0b0;       /* 输入框 */
+  --stroke-hover:#7a7a7a;
+  --text-1:#1f1f1f;
+  --text-2:#555555;
+  --text-3:#8a8a8a;
+  --accent:#0078d4;             /* Win10 强调蓝 */
+  --accent-hover:#1988e0;
+  --accent-pressed:#006abc;
+  --accent-soft:#e5f1fb;
+  --success:#107c10;
+  --danger:#e81123;
+  --danger-soft:#fde7e9;
+  --warning:#c26900;
+  --radius:3px;
+  --font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#c8c8c8;font-family:var(--font);color:var(--text-1);
+  -webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:26px 0;}
+button{font-family:inherit;}
+/* ============== Win10 窗口（直角） ============== */
+.win{width:720px;height:900px;background:var(--bg-window);border-radius:0;overflow:hidden;
+  box-shadow:0 14px 42px rgba(0,0,0,.30);border:1px solid #8a8a8a;display:flex;flex-direction:column;}
+/* 标题栏 */
+.titlebar{height:38px;display:flex;align-items:center;justify-content:space-between;
+  padding-left:12px;background:#ffffff;flex:none;border-bottom:1px solid #e6e6e6;}
+.titlebar .t{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#1f1f1f;font-weight:600;}
+.titlebar .t svg{width:15px;height:15px;}
+.winbtns{display:flex;height:100%;}
+.winbtns .wb{width:46px;height:38px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.winbtns .wb svg{width:11px;height:11px;stroke:#1f1f1f;fill:none;stroke-width:1.4;}
+.winbtns .wb:hover{background:#e8e8e8;}
+.winbtns .wb.close:hover{background:#e81123;}
+.winbtns .wb.close:hover svg{stroke:#fff;}
+/* ============== Win10 经典 TabControl ============== */
+.tabbar{display:flex;gap:2px;padding:8px 10px 0;background:var(--bg-window);flex:none;
+  border-bottom:1px solid var(--stroke);}
+.tab{flex:1;border:1px solid transparent;border-bottom:none;border-radius:3px 3px 0 0;
+  background:transparent;padding:8px 2px 9px;cursor:pointer;position:relative;top:1px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:12.5px;color:var(--text-2);transition:background .1s,color .1s;}
+.tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.tab:hover{background:rgba(0,0,0,.05);color:var(--text-1);}
+.tab.active{background:var(--bg-card);color:var(--text-1);font-weight:600;
+  border-color:var(--stroke);box-shadow:inset 0 2px 0 var(--accent);}
+/* ============== 内容区 ============== */
+.content{background:var(--bg-window);padding:0 20px 5px;display:flex;flex-direction:column;gap:5px;
+  flex:1;overflow-y:auto;min-height:0;}
+/* Win10 风格滚动条 */
+.content::-webkit-scrollbar{width:10px;}
+.content::-webkit-scrollbar-track{background:#f0f0f0;}
+.content::-webkit-scrollbar-thumb{background:#c2c2c2;border-radius:5px;border:2px solid #f0f0f2;}
+.content::-webkit-scrollbar-thumb:hover{background:#a6a6a6;}
+.content::-webkit-scrollbar-thumb:active{background:#8a8a8a;}
+.page{display:none;flex-direction:column;gap:5px;}
+.page.active{display:flex;}
+/* sticky 冻结：小地图预览钉在内容区顶部，滚动时不动 */
+.sticky-top{position:sticky;top:0;z-index:5;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);}
+/* 卡片(Win10 白卡片) */
+.card{background:var(--bg-card);border:1px solid var(--stroke);border-radius:5px;
+  padding:9px 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.card-h{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;margin-bottom:8px;
+  padding-bottom:11px;border-bottom:1px solid #ececec;}
+.card-h::before{content:"";width:3px;height:15px;background:var(--accent);border-radius:2px;
+  margin-left:-6px;align-self:center;}
+.card-h .ic{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.card-h .hint{margin-left:auto;font-weight:400;font-size:10.5px;color:var(--text-3);}
+/* 小地图预览全局固定横条（tab栏下，所有页可见） */
+.mmbar{flex:none;display:flex;align-items:center;gap:10px;
+  background:var(--bg-window);padding:8px 14px;border-bottom:1px solid var(--stroke);}
+.mmbar-label{flex:none;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--text-2);}
+.mmbar-label svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.7;}
+.mmbar .mmpreview{flex:1;min-height:64px;padding:14px;}
+/* 小地图预览框（深色面板，内容居中） */
+.mmpreview{min-height:150px;border-radius:4px;background:
+  radial-gradient(circle at 50% 50%, #1c2b1c 0%, #0d1a0d 100%);
+  border:1px solid #3a3a3a;position:relative;overflow:hidden;padding:22px;
+  display:flex;align-items:center;justify-content:center;}
+.mmpreview::before{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0/100% 14px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0/14px 100%;}
+.mmpreview::after{content:"●";position:absolute;left:46%;top:52%;color:#ffe14d;font-size:13px;
+  text-shadow:0 0 6px #ffe14d;}
+.mmtag{position:absolute;font-size:10.5px;color:#fff;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:2px 8px;cursor:pointer;z-index:2;}
+.mmtag.perf{left:8px;top:8px;}
+.mmtag.del{left:8px;top:34px;color:#ffb3b3;border-color:rgba(255,80,80,.4);}
+.mmtag.plat{right:8px;top:8px;}
+.mmtag.range{right:8px;top:34px;}
+/* 并排子框 */
+.subbox{background:var(--bg-subtle);border:1px solid #e6e6e6;border-radius:4px;padding:10px;}
+.subbox-h{font-size:12.5px;font-weight:600;color:var(--text-1);margin-bottom:8px;
+  display:flex;align-items:center;justify-content:space-between;}
+.subbox-h .unit{font-weight:400;font-size:10.5px;}
+/* 特征列表 */
+.featlist{background:var(--bg-subtle);border:1px solid #e6e6e6;border-radius:4px;padding:6px 10px;}
+.featrow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #ececec;font-size:13px;}
+.featrow:last-child{border-bottom:0;}
+.featrow b{font-weight:600;color:var(--text-1);min-width:84px;}
+.featrow .unit.ok{color:var(--success);}
+.featrow .tag{background:var(--accent-soft);color:var(--accent);border-radius:3px;
+  padding:1px 7px;font-size:11px;font-weight:600;}
+.btn.sm{height:28px;padding:0 12px;font-size:12.5px;}
+.btn.sm svg{width:13px;height:13px;}
+.btn.sm:disabled{opacity:.45;cursor:default;}
+/* 行/字段 */
+.row{display:flex;align-items:center;gap:12px;margin-bottom:7px;}
+.row:last-child{margin-bottom:0;}
+.label{font-size:14px;color:var(--text-1);flex:none;min-width:38px;}
+.label.wide{min-width:64px;}
+.sep{font-size:13px;color:var(--text-2);flex:none;}
+/* 输入框 */
+.inp{height:38px;border:1px solid var(--stroke-input);border-radius:var(--radius);
+  background:#fff;padding:0 12px;font-size:14px;color:var(--text-1);font-family:inherit;outline:none;
+  transition:border-color .1s,box-shadow .1s;min-width:0;}
+.inp::placeholder{color:#c8c8c8;}
+.inp:hover{border-color:var(--stroke-hover);}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,120,212,.15);outline:none;}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.inp.num{width:100%;text-align:center;font-size:18px;font-weight:600;padding:0 6px;}
+.unit{font-size:12px;color:var(--text-3);flex:none;}
+.grid3{display:grid;grid-template-columns:48px 1fr 40px 1fr 40px 1fr;gap:15px 12px;align-items:center;}
+.grid3 .g3l{font-size:14px;color:var(--text-1);}
+.grid2{display:grid;grid-template-columns:48px 1fr 40px 1fr;gap:15px 12px;align-items:center;}
+/* 按钮 */
+.btn{height:38px;border:1px solid var(--stroke-ctl);border-radius:var(--radius);
+  background:var(--btn);color:var(--text-1);font-size:13.5px;font-weight:500;padding:0 14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .12s,border-color .12s,box-shadow .12s;white-space:nowrap;}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.btn:hover{background:var(--btn-hover);border-color:var(--accent);}
+.btn:active{background:var(--btn-pressed);transform:scale(.985);}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
+.btn.primary:active{background:var(--accent-pressed);}
+.btn.run{background:var(--success);border-color:var(--success);color:#fff;}
+.btn.run:hover{background:#1b9c1b;border-color:#1b9c1b;}
+.btn.stop{background:var(--danger);border-color:var(--danger);color:#fff;}
+.btn.stop:hover{background:#f03a48;border-color:#f03a48;}
+.btn.block{flex:1;height:38px;font-size:14px;font-weight:600;}
+.btnrow{display:flex;gap:10px;}
+.btn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.btn-grid .btn{padding:0 4px;}
+/* 复选框 */
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer;user-select:none;
+  color:var(--text-1);flex:none;}
+.chk input{display:none;}
+.chk .box{width:17px;height:17px;border:1px solid var(--stroke-hover);border-radius:2px;
+  background:#fff;display:flex;align-items:center;justify-content:center;flex:none;
+  transition:background .1s,border-color .1s;}
+.chk .box svg{width:11px;height:11px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  opacity:0;transform:scale(.5);transition:opacity .1s,transform .12s;}
+.chk input:checked + .box{background:var(--accent);border-color:var(--accent);}
+.chk input:checked + .box svg{opacity:1;transform:scale(1);}
+.chk .red{color:var(--danger);font-weight:600;}
+/* 下拉 */
+.combo{height:38px;border:1px solid var(--stroke-input);border-radius:var(--radius);
+  background:#fff;font-size:12.5px;display:flex;align-items:center;gap:7px;padding:0 9px;cursor:pointer;
+  flex:1;justify-content:space-between;transition:border-color .1s;}
+.combo:hover{border-color:var(--stroke-hover);}
+.combo .cv{color:var(--text-2);}
+.combo .car{width:12px;height:12px;stroke:var(--text-2);stroke-width:1.8;fill:none;flex:none;}
+/* 列表/日志 */
+.listbox{background:var(--bg-subtle);border:1px solid var(--stroke);border-radius:var(--radius);
+  min-height:104px;padding:8px 10px;font-size:11.5px;color:var(--text-2);line-height:1.75;}
+.logbox{background:#fcfcfc;border:1px solid var(--stroke);border-radius:var(--radius);
+  height:88px;padding:6px 10px;font-size:11.5px;color:var(--text-2);line-height:1.65;overflow-y:auto;}
+.logbox .lt{color:#6fa56f;}
+.logbox .lc{font-weight:600;margin-right:4px;}
+.lc.win{color:#0078d4;} .lc.plan{color:#876400;} .lc.rec{color:#107c10;}
+.lc.warn{color:#e81123;} .lc.sys{color:#8a8a8a;}
+.logtabs{margin-left:auto;display:flex;gap:4px;font-weight:400;}
+.lgtab{font-size:10.5px;padding:1px 8px;border-radius:8px;color:var(--text-3);cursor:pointer;}
+.lgtab.on{background:var(--accent-soft);color:var(--accent);font-weight:600;}
+/* 固定底部日志面板（不随内容滚动） */
+/* 底部：左2/3运行停止竖排+状态，右1/3日志 */
+.bottombar{flex:none;display:flex;flex-direction:row;align-items:stretch;gap:12px;background:#fff;border-top:1px solid var(--stroke);padding:10px 14px;}
+.bottombar .log-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:6px;}
+.bottombar .logbox{height:78px;overflow:hidden;font-size:11px;line-height:1.65;}
+
+.logpanel{flex:none;background:#fff;border-top:1px solid var(--stroke);padding:8px 14px 9px;}
+.logpanel .log-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--text-2);margin-bottom:6px;}
+.logpanel .log-h svg{width:14px;height:14px;stroke:var(--text-2);fill:none;stroke-width:1.6;}
+/* 底部状态 */
+.statusbar{flex:none;background:#fff;border-top:1px solid var(--stroke);padding:10px 12px;
+  display:flex;flex-direction:column;gap:8px;}
+.statusline{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-2);}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--success);flex:none;box-shadow:0 0 0 3px rgba(16,124,16,.14);}
+.dot.gray{background:#9a9a9a;box-shadow:0 0 0 3px rgba(0,0,0,.08);}
+.ai-badge{width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#3fa9f5,#6b5dd3);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:none;}
+/* 弹窗(模态) */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;
+  justify-content:center;z-index:50;}
+.modal-mask.show{display:flex;}
+.modal{width:430px;background:#f0f0f0;border-radius:0;overflow:hidden;border:1px solid #8a8a8a;
+  box-shadow:0 14px 44px rgba(0,0,0,.38);}
+.modal-h{height:42px;background:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:0 10px;border-bottom:1px solid #e6e6e6;cursor:move;}
+.modal-h .mt{font-size:13px;font-weight:600;color:#1f1f1f;}
+.modal-x{width:32px;height:26px;border:0;border-radius:2px;background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;}
+.modal-x:hover{background:#e81123;}
+.modal-x:hover svg{stroke:#fff;}
+.modal-x svg{width:13px;height:13px;stroke:#1f1f1f;stroke-width:1.8;fill:none;}
+.modal-b{padding:13px;display:flex;flex-direction:column;gap:10px;}
+.tri-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--stroke);
+  border-radius:var(--radius);padding:9px 10px;}
+.tri-thumb{width:38px;height:38px;border:1px solid #d8d8d8;border-radius:2px;flex:none;
+  background:repeating-linear-gradient(45deg,#eef3ec,#eef3ec 5px,#e3ece0 5px,#e3ece0 10px);}
+.tri-info{flex:1;min-width:0;}
+.tri-info .nm{font-size:12.5px;font-weight:600;}
+.tri-info .st{font-size:10.5px;color:var(--text-3);margin-top:2px;}
+.tri-num{width:46px;height:26px;}
+.tri-act{display:flex;gap:6px;}
+.tri-act .btn{height:26px;padding:0 9px;font-size:11.5px;}
+.modal-foot{display:flex;align-items:center;gap:8px;background:#f0f0f0;padding:11px 13px;border-top:1px solid #e0e0e0;}
+.modal-foot .grow{flex:1;}
+.demo-note{position:fixed;right:14px;bottom:12px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);
+  padding:6px 10px;border-radius:4px;z-index:60;}
+/* 点击反馈 toast（设计稿占位） */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+  background:rgba(27,27,27,.92);color:#fff;font-size:12px;padding:8px 16px;border-radius:4px;
+  z-index:70;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;max-width:80%;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* ============== 拆分按钮 SplitButton ============== */
+.split{display:inline-flex;flex:1;height:30px;border:1px solid var(--stroke-ctl);border-radius:var(--radius);
+  background:var(--btn);overflow:hidden;transition:border-color .1s;}
+.split:hover{border-color:var(--accent);}
+.split .smain{flex:1;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:6px;font-size:12.5px;color:var(--text-1);font-family:inherit;min-width:0;}
+.split .smain:hover{background:var(--btn-hover);}
+.split .smain:active{background:var(--btn-pressed);}
+.split .smain svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.split .sarrow{width:24px;border:0;border-left:1px solid var(--stroke-ctl);background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex:none;}
+.split .sarrow:hover{background:var(--btn-hover);}
+.split .sarrow svg{width:11px;height:11px;stroke:var(--text-1);fill:none;stroke-width:2;}
+/* ============== Win10 右键上下文菜单 ============== */
+.ctx{position:fixed;min-width:184px;background:#fff;border:1px solid #c8c8c8;border-radius:4px;
+  box-shadow:0 6px 18px rgba(0,0,0,.24);padding:4px 0;z-index:80;display:none;}
+.ctx.show{display:block;animation:ctxin .08s ease;}
+@keyframes ctxin{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+.ctx .mi{display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:12.5px;color:var(--text-1);cursor:pointer;}
+.ctx .mi:hover{background:var(--accent-soft);color:var(--accent);}
+.ctx .mi svg{width:15px;height:15px;stroke:#444;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.ctx .mi:hover svg{stroke:var(--accent);}
+.ctx .mi.danger{color:var(--danger);}
+.ctx .mi.danger:hover{background:var(--danger-soft);}
+.ctx .mi.danger svg{stroke:var(--danger);}
+.ctx .msep{height:1px;background:#ececec;margin:4px 2px;}
+.ctx .mtitle{font-size:10.5px;color:var(--text-3);padding:3px 12px 5px;}
+.ctx .mi .k{margin-left:auto;font-size:11px;color:var(--text-3);}
+/* 双操作提示条 */
+.hintbar{display:flex;align-items:center;gap:7px;background:var(--accent-soft);border:1px solid #b9d9f2;
+  border-radius:var(--radius);padding:7px 10px;font-size:11px;color:#11588a;line-height:1.5;}
+.hintbar svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.7;flex:none;}
+</style>
+</head>
+<body>
+<div class="win" id="win">
+  <!-- 标题栏 -->
+  <div class="titlebar">
+    <div class="t">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="3.2" fill="#0078d4" stroke="none"/></svg>
+      DeskTools · 智能助手
+    </div>
+    <div class="winbtns">
+      <button class="wb" title="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></button>
+      <button class="wb" title="最大化"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7"/></button>
+      <button class="wb close" title="关闭"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    </div>
+  </div>
+  <!-- TabControl -->
+  <div class="tabbar">
+    <div class="tab active" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>首页</div>
+    <div class="tab" data-tab="feature">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>特征录制</div>
+    <div class="tab" data-tab="fight">
+      <svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6M4 20l1-4 9-9 3 3-9 9-4 1zM13 8l3 3"/></svg>打怪</div>
+    <div class="tab" data-tab="potion">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="10" rx="5" transform="rotate(45 12 14)"/><path d="M8.5 8.5l7 7"/></svg>药品</div>
+    <div class="tab" data-tab="chat">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4v-4z"/></svg>聊天</div>
+    <div class="tab" data-tab="lie">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/></svg>测谎</div>
+  </div>
+
+  <div class="content" id="content">
+    <!-- ============ 首页 ============ -->
+<div class="page active" id="page-home">
+  <!-- 小地图：左预览 + 右设置，并排，sticky 冻结（最上方） -->
+  <div class="card sticky-top">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 12v4"/></svg>
+      小地图
+      <span style="font-size:12px;color:var(--text-2)">当前方案：方案 1</span>
+      <span class="hint">左边实时预览 · 右边设置 · 边调边看</span>
+    </div>
+    <div style="display:flex;gap:14px;align-items:stretch">
+      <!-- 左：预览（高度撑满和右边持平） -->
+      <div style="flex:none;width:62%;display:flex">
+        <div class="mmpreview" style="width:100%;min-height:0;flex:1"></div>
+      </div>
+      <!-- 右：设置 -->
+      <div style="flex:1;min-width:0">
+        <button class="btn" style="width:100%;justify-content:center;margin-bottom:8px" onclick="showToast('刷新小地图…')">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>刷新</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <button class="btn" style="justify-content:center;font-size:12.5px" onclick="openModal('platformModal')">平台选择</button>
+          <button class="btn" style="justify-content:center;font-size:12.5px" onclick="openModal('perfModal')">性能档</button>
+          <button class="btn" style="justify-content:center;font-size:12.5px;color:#ffb3b3" onclick="openModal('ladderDelModal')">梯删除</button>
+          <button class="btn" style="justify-content:center;font-size:12.5px" onclick="openModal('farmAreaModal')">打怪区</button>
+          <button class="btn" style="justify-content:center;font-size:12.5px" onclick="openModal('learnModal')">手动学习</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="subbox" style="padding:8px">
+            <div class="subbox-h" style="font-size:11.5px">手动截取</div>
+            <button class="btn" style="width:100%;justify-content:center;font-size:12.5px" onclick="showToast('框取小地图…')">框取小地图</button>
+          </div>
+          <div class="subbox" style="padding:8px">
+            <div class="subbox-h" style="font-size:11.5px">自动识别</div>
+            <button class="btn" style="width:100%;justify-content:center;font-size:12.5px" onclick="showToast('打开三模板管理…')">三模板管理</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 窗口识别 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+      窗口识别
+      <span class="hint">检测游戏窗口在线 / 掉线</span>
+    </div>
+    <div class="hintbar" style="margin-bottom:12px">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V16M12 7.5v.5"/></svg>
+      先把游戏窗口设为 <b>1280 × 720</b>，再采基点和图标。
+    </div>
+    <div class="btnrow" style="margin-bottom:8px">
+      <button class="btn" style="flex:1;color:var(--accent)" onclick="showToast('开始基点采集…')">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>基点采集</button>
+      <button class="btn" style="flex:1;color:var(--accent)" onclick="showToast('开始图标采集…')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>图标采集</button>
+      <button class="btn primary" style="flex:none;width:80px" onclick="showToast('开始检测…')">测</button>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="label wide">基点分</span><span class="unit">0.00</span>
+      <span class="label wide" style="margin-left:18px">图标分</span><span class="unit">未采</span>
+    </div>
+  </div>
+
+  <!-- 路线录制 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 19V8l5-4 5 4v11M15 19v-7l4 3v4z"/></svg>
+      路线录制
+      <span class="hint">平台 3 · 梯子 2</span>
+    </div>
+    <div class="btnrow" style="margin-bottom:10px">
+      <button class="btn" style="flex:1" onclick="showToast('开始录制平台…')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="7" rx="1"/><path d="M3 15.5h18"/></svg>平台</button>
+      <button class="btn" style="flex:1" onclick="showToast('开始录制梯子…')">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>梯子</button>
+      <button class="btn primary" style="flex:1" onclick="showToast('保存路线…')">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/></svg>保存</button>
+      <button class="btn" style="flex:1" onclick="openModal('planModal')">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v5H4zM4 11h16v5H4zM4 18h10v3H4z"/></svg>方案</button>
+    </div>
+    <div class="btnrow" style="margin-bottom:0">
+      <button class="btn" style="flex:1;color:var(--success)" onclick="showToast('已清除平台')">清除平台</button>
+      <button class="btn" style="flex:1;color:#1975c2" onclick="showToast('已清除梯子')">清除梯子</button>
+      <div class="combo" style="flex:1"><span class="cv">模式</span>
+        <svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <button class="btn" style="flex:1;color:var(--danger)" onclick="showToast('已清除方案')">清除方案</button>
+    </div>
+  </div>
+
+  <!-- 梯子设置 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 8h8M8 16h8"/></svg>
+      梯子设置
+      <span class="hint">上梯起跳定位 · 小地图单位 · 随方案保存</span>
+    </div>
+    <div class="grid3" style="grid-template-columns:56px 1fr 1fr 1fr 1fr">
+      <span></span>
+      <span class="g3l">跑跳 左</span><span class="g3l">跑跳 右</span>
+      <span class="g3l">直跳 左</span><span class="g3l">直跳 右</span>
+    </div>
+    <div style="height:7px"></div>
+    <div class="grid3" style="grid-template-columns:56px 1fr 1fr 1fr 1fr">
+      <span class="g3l">距离</span>
+      <input class="inp num" value="20"><input class="inp num" value="20">
+      <input class="inp num" value="15"><input class="inp num" value="15">
+    </div>
+  </div>
+
+  <!-- 动作录制（首页最下） -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.4" fill="var(--accent)" stroke="none"/></svg>
+      动作录制
+      <span class="hint">3 个动作位 · 供定时休息/插件调用</span>
+    </div>
+    <div class="row">
+      <span class="label">录制一</span><input class="inp" style="flex:1" value="动作 1">
+      <span class="unit" style="min-width:42px">已录制</span>
+      <button class="btn" style="flex:none;color:var(--danger)" onclick="showToast('删除动作1')">删除</button>
+    </div>
+    <div class="row">
+      <span class="label">录制二</span><input class="inp" style="flex:1" placeholder="未录制">
+      <span class="unit" style="min-width:42px">未录制</span>
+      <button class="btn" style="flex:none;color:var(--danger)" onclick="showToast('删除动作2')">删除</button>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <span class="label">录制三</span><input class="inp" style="flex:1" placeholder="未录制">
+      <span class="unit" style="min-width:42px">未录制</span>
+      <button class="btn" style="flex:none;color:var(--danger)" onclick="showToast('删除动作3')">删除</button>
+    </div>
+    <div class="btnrow" style="margin-bottom:0">
+      <button class="btn stop" style="flex:1" onclick="showToast('开始录制…')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg>录制 / 停止</button>
+      <button class="btn" style="flex:1;color:var(--accent)" onclick="showToast('播放动作…')">
+        <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>播放 / 停止</button>
+      <button class="btn" style="flex:1" onclick="showToast('打开动作管理…')">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>动作管理</button>
+    </div>
+  </div>
+
+  <!-- 启动设置 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      启动设置
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>自动登录</label>
+    <div class="row">
+      <span class="label wide">游戏路径</span><input class="inp" style="flex:1" placeholder="选择游戏客户端 .exe">
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="label wide">账号保存</span><input class="inp" style="flex:1" placeholder="选择账号配置文件">
+    </div>
+  </div>
+</div>
+
+<!-- ============ 特征录制页 ============ -->
+<div class="page" id="page-feature">
+  <!-- 人物特征（角色识别） -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
+      人物特征 · 角色识别
+      <span class="hint">小锚点多冗余 · 局部半径跟踪</span>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <span class="label wide">当前角色</span>
+      <div class="combo" style="flex:1"><span class="cv">风灵</span>
+        <svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <button class="btn" style="flex:none;width:64px">新建</button>
+      <button class="btn" style="flex:none;width:64px">改名</button>
+      <button class="btn" style="flex:none;width:64px;color:var(--danger)">删除</button>
+    </div>
+    <div class="hintbar" style="margin-bottom:10px">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V16M12 7.5v.5"/></svg>
+      优先顺序：角色名 → 宠物名1/2/3 → 面部/后脑。面部只采朝右一张，朝左自动镜像。
+    </div>
+    <div style="background:#E3F2FD;border:1px solid #90CAF9;border-radius:4px;padding:6px 10px;font-size:11px;color:#1565C0;margin-bottom:10px">
+      实时锚点：（采好锚点、游戏画面可见角色时，这里显示坐标 / 识别率 / 朝向）
+    </div>
+    <div class="featlist">
+      <div class="featrow"><button class="btn sm">采集</button><button class="btn sm" style="color:var(--danger)">移除</button><b>角色名（主模板）</b><span class="unit ok">已采 32x16 · 识别率 98%</span></div>
+      <div class="featrow"><button class="btn sm">采集</button><button class="btn sm" style="color:var(--danger)">移除</button><b>面部 · 朝右</b><span class="unit ok">已采 24x28 · 识别率 95%</span></div>
+      <div class="featrow"><button class="btn sm">采集</button><button class="btn sm" style="color:var(--danger)">移除</button><b>后脑</b><span class="unit ok">已采 24x28 · 识别率 93%</span></div>
+      <div class="featrow"><button class="btn sm">采集</button><button class="btn sm" style="color:var(--danger)">移除</button><b>技能特效1</b><span class="unit">未采 · 人名被特效挡住时冗余</span></div>
+      <div class="featrow"><button class="btn sm" disabled>采集</button><button class="btn sm" style="color:var(--danger)" disabled>移除</button><b>技能特效2</b><span class="unit">未采 · 需先采特效1</span></div>
+      <div class="featrow"><button class="btn sm">采集</button><button class="btn sm" style="color:var(--danger)" disabled>移除</button><b>宠物名1</b><span class="unit">未采</span></div>
+      <div class="featrow"><button class="btn sm" disabled>采集</button><button class="btn sm" style="color:var(--danger)" disabled>移除</button><b>宠物名2</b><span class="unit">未采 · 需先采宠物1</span></div>
+      <div class="featrow" style="margin-bottom:10px"><button class="btn sm" disabled>采集</button><button class="btn sm" style="color:var(--danger)" disabled>移除</button><b>宠物名3</b><span class="unit">未采 · 需先采宠物2</span></div>
+    </div>
+
+    <!-- 白框跟踪参数（分组） -->
+    <div style="border-top:1px solid var(--stroke);padding-top:10px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">白框跟踪参数（融合预测 · 光点影子版）</div>
+      <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px">【框尺寸】</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:6px">
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">白框宽</span><input class="inp num" style="flex:1" value="180"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">白框高</span><input class="inp num" style="flex:1" value="120"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">超时放宽X</span><input class="inp num" style="flex:1" value="150"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">超时放宽Y</span><input class="inp num" style="flex:1" value="150"></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px">【时间节奏】</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:6px">
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">白框搜索秒</span><input class="inp num" style="flex:1" value="1.5"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">寻怪范围秒</span><input class="inp num" style="flex:1" value="2.0"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">搜索频率ms</span><input class="inp num" style="flex:1" value="200"></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px">【判定阈值】</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:6px">
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">匹配阈值</span><input class="inp num" style="flex:1" value="0.62"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:70px;flex:none">最大跳变</span><input class="inp num" style="flex:1" value="48"></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px">【其他】</div>
+      <div class="row" style="margin-bottom:0">
+        <span class="label" style="width:70px">跟手帧率</span>
+        <div class="combo" style="flex:1;height:38px"><span class="cv">标准20ms(50帧)</span><svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:4px">走路/上梯时按跟手帧率跑，静止自动省电到 100ms</div>
+    </div>
+  </div>
+
+  <!-- 怪物特征 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 8l3-3 4 2 3-2 3 3 3-2v10H4z"/><path d="M9 12h.1M15 12h.1"/></svg>
+      怪物特征
+      <span class="hint">每个特征独立偏移到怪物中心</span>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div class="combo" style="flex:1"><span class="cv">选择怪物数据 / BEST.ONNX</span>
+        <svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <button class="btn" style="flex:none">录入怪物</button>
+    </div>
+    <div class="listbox" style="min-height:70px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid #eee">
+        <span style="font-weight:700;width:24px">#1</span>
+        <span style="background:#FF9800;color:#fff;font-size:10px;padding:1px 5px;border-radius:2px">左</span>
+        <span style="font-size:11px">X:<input class="inp num" style="width:50px;height:26px;font-size:13px" value="0"></span>
+        <span style="font-size:11px">Y:<input class="inp num" style="width:50px;height:26px;font-size:13px" value="0"></span>
+        <span style="font-size:10px;color:var(--text-3);margin-left:auto">60×40</span>
+        <button class="btn" style="height:24px;padding:0 8px;font-size:11px;background:#FF6666;color:#fff;border-color:#FF6666">删</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:3px 0">
+        <span style="font-weight:700;width:24px">#2</span>
+        <span style="background:#2196F3;color:#fff;font-size:10px;padding:1px 5px;border-radius:2px">右</span>
+        <span style="font-size:11px">X:<input class="inp num" style="width:50px;height:26px;font-size:13px" value="5"></span>
+        <span style="font-size:11px">Y:<input class="inp num" style="width:50px;height:26px;font-size:13px" value="-3"></span>
+        <span style="font-size:10px;color:var(--text-3);margin-left:auto">80×60</span>
+        <button class="btn" style="height:24px;padding:0 8px;font-size:11px;background:#FF6666;color:#fff;border-color:#FF6666">删</button>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-bottom:8px">
+      <button class="btn" style="flex:1;background:#FFF3E0;border-color:#FFB74D;color:#E65100;font-size:12.5px">添加向左特征</button>
+      <button class="btn" style="flex:1;background:#E3F2FD;border-color:#64B5F6;color:#1565C0;font-size:12.5px">添加向右特征</button>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:60px;flex:none">血伤相似</span>
+      <input class="inp num" style="flex:1" value="0.80">
+      <span style="font-size:10px;color:var(--text-3);margin-left:8px">0.8默认，血条/伤害通用</span>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:60px;flex:none">相似度</span>
+      <input class="inp num" style="flex:1" value="0.70">
+      <span style="font-size:10px;color:var(--text-3);margin-left:8px">0.7默认，识别不到可调0.6</span>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <button class="btn" style="flex:1;color:var(--danger)">清除全部怪物特征</button>
+    </div>
+  </div>
+
+  <!-- 血条/伤害数字模板 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      血条 / 伤害数字模板
+      <span class="hint">全局一套 · 一个游戏一份</span>
+    </div>
+    <div class="btnrow" style="margin-bottom:0">
+      <button class="btn" style="flex:1;background:#FFEBEE;border-color:#EF9A9A;color:#C62828;font-size:12.5px">录血条</button>
+      <button class="btn" style="flex:1;background:#F3E5F5;border-color:#CE93D8;color:#6A1B9A;font-size:12.5px">录伤害数字</button>
+      <button class="btn" style="flex:1;color:var(--danger)">清除</button>
+    </div>
+  </div>
+
+  <!-- 黑名单区域 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+      黑名单区域
+      <span class="hint">框选要屏蔽的区域</span>
+    </div>
+    <div class="btnrow" style="margin-bottom:8px">
+      <button class="btn" style="flex:1;font-size:12.5px">在画面框选添加</button>
+      <button class="btn" style="flex:1;font-size:12.5px;color:var(--danger)">清空全部</button>
+    </div>
+    <label class="chk" style="margin-right:14px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>对怪物也生效</label>
+    <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>对血条/伤害数字也生效</label>
+  </div>
+
+</div>
+
+<!-- ============ 打怪页 ============ -->
+<div class="page" id="page-fight">
+  <div class="card">
+    <div class="card-h" style="margin-bottom:10px">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M14.5 3.5l6 6M4 20l1-4 9-9 3 3-9 9-4 1zM13 8l3 3"/></svg>
+      基础按键
+      <span class="hint" style="margin-left:auto">近战150 / 远程350</span>
+    </div>
+    <div class="grid3">
+      <span class="g3l">主攻</span><input class="inp num" value="Ctrl">
+      <span class="g3l">间隔</span><input class="inp num" value="150">
+      <span class="g3l">距离</span><input class="inp num" value="350">
+      <span class="g3l">群攻</span><input class="inp num" value="Alt">
+      <span class="g3l">间隔</span><input class="inp num" value="800">
+      <span class="g3l">距离</span><input class="inp num" value="150">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="label">跳跃</span><input class="inp num" style="width:64px" value="Alt">
+      <span class="sep">随机时间</span><input class="inp" style="flex:1" value="3000~6000"><span class="unit">毫秒</span>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="label">瞬移</span><input class="inp num" style="width:64px" value="d">
+      <span class="sep">X距离</span><input class="inp num" style="width:72px" value="275">
+      <span class="sep">Y距离</span><input class="inp num" style="flex:1" placeholder="空=不瞬移">
+    </div>
+    <div style="font-size:11px;color:#c0392b;margin-top:10px;line-height:1.6">*间隔单位是毫秒</div>
+    <div class="btnrow" style="margin-top:10px;margin-bottom:0">
+      <button class="btn" style="flex:1;font-size:12.5px" onclick="openModal('yRangeModal')">Y范围</button>
+      <button class="btn" style="flex:1;font-size:12.5px" onclick="openModal('searchModal')">搜索范围</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5L12 16l-5 2.3 1-5.5-4-4 5.5-.8z"/></svg>
+      BUFF 按键
+      <span class="hint">6 个技能位</span>
+    </div>
+    <div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid3" style="grid-template-columns:42px 1fr 40px 1fr 40px 1fr">
+      <span class="g3l">技能</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+      <span class="g3l">后摇</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div class="row" style="margin-top:10px;margin-bottom:0">
+      <span class="label wide">随机时间</span><input class="inp" style="flex:1" value="3000~6000"><span class="unit">毫秒</span>
+    </div>
+    <div style="font-size:11px;color:#c0392b;margin-top:10px;line-height:1.6">*按键设置时，直接按压对应键盘即可自动录入　*冷却和后摇单位是毫秒</div>
+  </div>
+
+  <!-- 定时休息（从测谎页移到打怪页） -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      定时休息
+      <span class="hint">打怪一段时间去休息平台挂机</span>
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>启用定时休息</label>
+    <div class="row">
+      <span class="label">每打怪</span><input class="inp" style="width:58px;text-align:center" value="30"><span class="unit">分钟</span>
+      <span class="sep">去休息</span><input class="inp" style="width:58px;text-align:center" value="10"><span class="unit">分钟</span>再继续打怪
+    </div>
+    <div class="btnrow" style="margin-bottom:0">
+      <button class="btn" style="flex:1;color:var(--accent)">录打怪平台</button>
+      <button class="btn" style="flex:1;color:var(--accent)">录休息平台</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 药品页 ============ -->
+<div class="page" id="page-potion">
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="10" rx="5" transform="rotate(45 12 14)"/><path d="M8.5 8.5l7 7"/></svg>
+      药品按键
+    </div>
+    <div class="grid3" style="grid-template-columns:42px 1fr 48px 1fr 10px 0">
+      <span class="g3l">Hp</span><input class="inp num" value="Delete">
+      <span class="g3l">下限</span><input class="inp num" value="45">
+      <span></span><span></span>
+      <span class="g3l">Mp</span><input class="inp num" value="End">
+      <span class="g3l">下限</span><input class="inp num" value="30">
+      <span></span><span></span>
+      <span class="g3l">宠物</span><input class="inp num" value="Home">
+      <span class="g3l">冷却</span><input class="inp num" value="90000">
+      <span></span><span></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5"/></svg>
+      其他按键 / 冷却
+    </div>
+    <div class="grid2" style="grid-template-columns:42px 1fr 40px 1fr">
+      <span class="g3l">按键</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid2" style="grid-template-columns:42px 1fr 40px 1fr">
+      <span class="g3l">按键</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid2" style="grid-template-columns:42px 1fr 40px 1fr">
+      <span class="g3l">按键</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid2" style="grid-template-columns:42px 1fr 40px 1fr">
+      <span class="g3l">按键</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div style="height:7px"></div><div class="grid2" style="grid-template-columns:42px 1fr 40px 1fr">
+      <span class="g3l">按键</span><input class="inp num" placeholder="键">
+      <span class="g3l">冷却</span><input class="inp num" placeholder="毫秒">
+    </div>
+    <div class="row" style="margin-top:10px;margin-bottom:0">
+      <span class="label wide">随机时间</span><input class="inp" style="flex:1" value="5000~10000"><span class="unit">毫秒</span>
+    </div>
+    <div style="font-size:11px;color:#c0392b;margin-top:10px;line-height:1.6">*药品冷却单位是毫秒　*按键设置时，直接按压对应键盘即可自动录入</div>
+  </div>
+</div>
+
+<!-- ============ 聊天页 ============ -->
+<div class="page" id="page-chat">
+  <div class="card">
+    <div class="card-h" style="margin-bottom:8px">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4v-4z"/></svg>
+      聊天频道
+      <span class="hint">每个频道独立关键词+报警+AI回复</span>
+    </div>
+
+    <!-- 频道列表框（内部滚动） -->
+    <div class="chanlist" style="border:1px solid var(--stroke);border-radius:4px;max-height:340px;overflow-y:auto;padding:6px 8px;margin-bottom:8px">
+
+      <!-- 频道1：角色附近聊天 -->
+      <div class="chan" style="border-bottom:1px solid #e8e8e8;padding:6px 0 8px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+          <b style="font-size:12.5px">角色附近聊天</b>
+          <label class="chk" style="margin:0"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>开启</label>
+          <label class="chk" style="margin:0"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span class="red">报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span style="color:#FF9800">关键词报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>AI回复</label>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-2)">范围X<input class="inp num" style="width:48px;height:24px;font-size:12px" value="40">Y<input class="inp num" style="width:48px;height:24px;font-size:12px" value="40"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-3);font-size:10px;margin-bottom:2px"><span>关键词设置（命中次数）</span><span>AI回复记录</span></div>
+        <div>1. <input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--success);font-weight:600">×3次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div>2. <input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--success);font-weight:600">×1次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div>3. <input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3)">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+      </div>
+
+      <!-- 频道2：私聊 -->
+      <div class="chan" style="border-bottom:1px solid #e8e8e8;padding:6px 0 8px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+          <b style="font-size:12.5px">私聊</b>
+          <span style="font-size:10px;color:var(--text-3)">聊天窗口出现绿字~私聊</span>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>开启</label>
+          <label class="chk" style="margin:0"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span class="red">报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span style="color:#FF9800">关键词报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>AI回复</label>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-3);font-size:10px;margin-bottom:2px"><span>关键词设置（命中次数）</span><span>AI回复记录</span></div>
+        <div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+      </div>
+
+      <!-- 频道3：自定义（示例） -->
+      <div class="chan" style="padding:6px 0 2px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
+          <input class="inp" style="height:24px;font-size:12px;width:90px" value="组队">
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>开启</label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span class="red">报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span style="color:#FF9800">关键词报警</span></label>
+          <label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>AI回复</label>
+          <button class="btn" style="margin-left:auto;height:24px;padding:0 8px;font-size:11px;background:#FFEBEE;color:#C62828;border-color:#EF9A9A" onclick="delChannel(this)">删除</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-3);font-size:10px;margin-bottom:2px"><span>关键词设置（命中次数）</span><span>AI回复记录</span></div>
+        <div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+        <div><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest('div').querySelector('input').value||'(未填关键词)')">AI回复记录</button></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;margin-bottom:0">
+      <select class="combo" style="flex:1;height:38px;font-size:12.5px">
+        <option>选择要添加的频道（从下面颜色录制分类里选）</option>
+        <option>普通</option>
+        <option>私聊</option>
+        <option>频道</option>
+        <option>家族</option>
+        <option>组队</option>
+        <option>自定义分类1</option>
+        <option>自定义分类2</option>
+      </select>
+      <button class="btn" style="flex:none;padding:0 14px;font-size:12.5px;color:var(--accent);border-style:dashed" onclick="addChannel()">+ 添加</button>
+    </div>
+  </div>
+
+  <!-- 聊天记录 -->
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H8l-4 3z"/></svg>
+      聊天记录
+    </div>
+    <div style="height:90px;background:#fafafa;border:1px solid var(--stroke);border-radius:4px;padding:6px 8px;font-size:11.5px;line-height:1.7;overflow-y:auto;margin-bottom:0">
+      <div style="color:var(--text-3)">— 各频道聊天记录（AI回复在下面）—</div>
+      <div><b style="color:#FF9800">[玩家]:</b> 带我打个boss</div>
+      <div><b style="color:var(--success)">我(AI):</b> 好的，稍等我一下~</div>
+      <div><b style="color:#2196F3">[附近]:</b> 有人组吗</div>
+      <div><b style="color:var(--success)">我(AI):</b> 不好意思我在挂机哦</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H8l-4 3z"/><path d="M8 10h8M8 14h5"/></svg>
+      聊天颜色录制
+      <span class="hint">每类聊天录一个颜色+字框，按颜色过滤</span>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:56px;flex:none">普通</span>
+      <button class="btn" style="flex:1;font-size:12px">录颜色</button>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:56px;flex:none">私聊</span>
+      <button class="btn" style="flex:1;font-size:12px">录颜色</button>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:56px;flex:none">频道</span>
+      <button class="btn" style="flex:1;font-size:12px">录颜色</button>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <span class="label" style="width:56px;flex:none">家族</span>
+      <button class="btn" style="flex:1;font-size:12px">录颜色</button>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <span class="label" style="width:56px;flex:none">组队</span>
+      <button class="btn" style="flex:1;font-size:12px">录颜色</button>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <input class="inp" style="flex:1" placeholder="自定义分类名">
+      <button class="btn" style="flex:none;font-size:12px;color:var(--accent)">添加分类</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <div class="ai-badge">AI</div>
+      AI 管理
+      <span class="hint">直接对接大模型，按下面三个约束回复</span>
+    </div>
+    <div class="row"><span class="label wide">URL</span><input class="inp" style="flex:1" placeholder="https://api.example.com/v1"></div>
+    <div class="row"><span class="label wide">Key</span><input class="inp" style="flex:1" placeholder="API Key"></div>
+    <div class="row"><span class="label wide">AI角色背景</span><input class="inp" style="flex:1" placeholder="你是谁，在什么场景下和玩家聊天"></div>
+    <div class="row"><span class="label wide">回复风格</span><input class="inp" style="flex:1" placeholder="活泼/简洁/礼貌/搞笑等"></div>
+    <div class="row"><span class="label wide">禁止回复</span><input class="inp" style="flex:1" placeholder="哪些话题/内容不许回复"></div>
+    <div style="border-top:1px solid var(--stroke);padding-top:8px;margin-top:4px">
+      <div style="height:110px;background:#fafafa;border:1px solid var(--stroke);border-radius:4px;padding:6px 8px;font-size:11.5px;line-height:1.7;overflow-y:auto;color:var(--text-2)">
+        <div style="color:var(--text-3)">— AI 对话测试 —</div>
+        <div><b style="color:var(--accent)">我：</b>你好</div>
+        <div><b style="color:var(--success)">AI：</b>你好呀，有什么可以帮你的？</div>
+      </div>
+      <div class="row" style="margin-top:6px;margin-bottom:0">
+        <input class="inp" style="flex:1" placeholder="输入消息，回车发送测试">
+        <button class="btn" style="flex:none;width:60px;color:var(--accent)">发送</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 测谎页 ============ -->
+<div class="page" id="page-lie">
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24" style="stroke:var(--danger)"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M12 8v4M12 15.5v.5"/></svg>
+      <span class="red">测谎报警</span>
+      <span class="hint">出现指定图片即报警并停止</span>
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>启用测谎报警</label>
+    <div class="row">
+      <span class="label wide">图片路径</span>
+      <input class="inp" style="flex:1" placeholder="选择测谎提示截图">
+      <button class="btn" style="flex:none">…</button>
+    </div>
+    <div style="font-size:11px;color:var(--text-3);margin-top:8px">*当出现以上图片时即报警</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M8 9h8M8 15h5"/></svg>
+      插件对接
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>启用插件对接</label>
+    <div class="row"><span class="label wide">URL</span><input class="inp" style="flex:1" placeholder="插件接口地址"></div>
+    <div class="row"><span class="label wide">Key</span><input class="inp" style="flex:1" placeholder="接口密钥"></div>
+    <div class="row"><span class="label wide">类型</span><input class="inp" style="flex:1" placeholder="识别类型"></div>
+    <div class="row" style="margin-bottom:9px"><span class="label wide">其他</span><input class="inp" style="flex:1" placeholder="附加参数"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>识别字符-输入</label>
+      <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>解除符文</label>
+      <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>识别字符-点击</label>
+      <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>滑鼠 / 点击</label>
+    </div>
+  </div>
+</div>
+</div><!-- /.content -->
+
+  <!-- 底部：左2/3 运行停止竖排+状态，右1/3 运行日志 -->
+  <div class="bottombar">
+    <div style="flex:none;width:33%">
+      <button class="btn block run" style="width:100%;margin-bottom:6px">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 5l12 7-12 7z"/></svg>运行</button>
+      <button class="btn block stop" style="width:100%">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>停止</button>
+      <div class="statusline" style="margin-top:6px"><span class="dot gray"></span><span class="dot gray"></span><span class="dot gray"></span> 停止运行</div>
+    </div>
+    <div style="flex:1;min-width:0;border-left:1px solid var(--stroke);padding-left:12px">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:600;color:var(--text-2)">运行日志</span>
+        <button class="logtab" data-log="fight" style="font-size:11px;padding:2px 10px;background:#107c10;color:#fff;border-radius:2px;border:none;cursor:pointer">打怪</button>
+        <button class="logtab" data-log="behavior" style="font-size:11px;padding:2px 10px;background:#3a3a3a;color:#fff;border-radius:2px;border:none;cursor:pointer">行为</button>
+        <button class="logtab" data-log="error" style="font-size:11px;padding:2px 10px;background:#3a3a3a;color:#fff;border-radius:2px;border:none;cursor:pointer">异常</button>
+      </div>
+      <div style="height:100px;overflow:hidden;font-size:11px;line-height:1.65">
+        <div><span style="color:var(--text-3)">[12:04:01]</span> <span style="color:var(--success)">已绑定：风灵 (1280×720)</span></div>
+        <div><span style="color:var(--text-3)">[12:04:02]</span> 方案 1 已加载：3 平台, 2 梯子</div>
+        <div><span style="color:var(--text-3)">[12:04:03]</span> <span style="color:var(--success)">基点定位正常，小地图已校准</span></div>
+        <div><span style="color:var(--text-3)">[12:04:05]</span> 性能档→普通</div>
+        <div><span style="color:var(--text-3)">[12:04:09]</span> 等待运行…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 三模板弹窗预览（设计稿专用） -->
+<div class="modal-mask" id="triModal">
+  <div class="modal">
+    <div class="modal-h">
+      <span class="mt">小地图三模板（换游戏时各录一遍）</span>
+      <button class="modal-x" onclick="closeTri()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div class="tri-row">
+        <div class="tri-thumb"></div>
+        <div class="tri-info"><div class="nm">左模板</div><div class="st">默认 36×36</div></div>
+        <input class="inp tri-num" value="-2"><input class="inp tri-num" value="55">
+        <div class="tri-act"><button class="btn primary">录制</button><button class="btn">默认</button></div>
+      </div>
+      <div class="tri-row">
+        <div class="tri-thumb"></div>
+        <div class="tri-info"><div class="nm">右模板</div><div class="st">默认 36×36</div></div>
+        <input class="inp tri-num" value="2">
+        <div class="tri-act"><button class="btn primary">录制</button><button class="btn">默认</button></div>
+      </div>
+      <div class="tri-row">
+        <div class="tri-thumb"></div>
+        <div class="tri-info"><div class="nm">下模板</div><div class="st">默认 36×36</div></div>
+        <input class="inp tri-num" value="-8">
+        <div class="tri-act"><button class="btn primary">录制</button><button class="btn">默认</button></div>
+      </div>
+      <div class="row" style="margin-top:2px">
+        <span class="label wide">相似度</span>
+        <input class="inp" style="width:70px;text-align:center" value="0.85">
+        <span class="unit">左=小地图　右=大地图　下=底边线</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow" style="font-size:11px;color:var(--text-3)">标题栏可拖动 · 控件与窗口同层，热区跟随，不再错位</span>
+      <button class="btn" onclick="closeTri()">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="demo-note">设计稿预览 · 点击分页 / 复选框 / 按钮；首页「三模板」可打开弹窗</div>
+
+<!-- AI回复记录弹窗 -->
+<div class="modal-mask" id="aiLogModal">
+  <input type="hidden" id="aiLogKw" value="带我打boss">
+  <div class="modal" style="width:460px">
+    <div class="modal-h">
+      <span class="mt">AI回复记录（最近7天自动清零）</span>
+      <button class="modal-x" onclick="closeModal('aiLogModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+        <span style="font-size:11.5px">查看最近</span>
+        <input class="inp num" id="aiLogDays" style="width:56px;height:28px;font-size:13px" value="7">
+        <span style="font-size:11.5px">天内的记录</span>
+        <button class="btn" style="height:28px;padding:0 10px;font-size:11.5px;margin-left:4px" onclick="queryAiLog()">查询</button>
+        <span style="margin-left:auto;font-size:11px;color:var(--text-3)">*超过N天自动清零</span>
+      </div>
+      <div id="aiLogStat" style="font-size:11px;color:var(--text-3);margin-bottom:6px">关键词：「带我打boss」 · 共命中3次 · 最近7天</div>
+      <div style="height:190px;background:#fafafa;border:1px solid var(--stroke);border-radius:4px;padding:8px;font-size:11.5px;line-height:1.9;overflow-y:auto">
+        <div style="color:var(--text-3);font-size:10px">2026-10-26 14:23:11</div>
+        <div><b style="color:#FF9800">[玩家]:</b> 带我打个boss</div>
+        <div><b style="color:var(--success)">AI回复:</b> 好的，稍等我一下~</div>
+        <div style="color:var(--text-3);font-size:10px;margin-top:4px">2026-10-25 20:11:45</div>
+        <div><b style="color:#FF9800">[玩家]:</b> 有人带我打boss吗</div>
+        <div><b style="color:var(--success)">AI回复:</b> 不好意思我在挂机哦</div>
+        <div style="color:var(--text-3);font-size:10px;margin-top:4px">2026-10-24 09:02:18</div>
+        <div><b style="color:#FF9800">[玩家]:</b> 打boss吗</div>
+        <div><b style="color:var(--success)">AI回复:</b> 组队已满啦，下次哦~</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow" style="font-size:11px;color:var(--text-3)">*记录保存在本地文件，关脚本不丢 · 超过N天自动清零 · 按关键词分开存</span>
+      <button class="btn" onclick="closeModal('aiLogModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Y范围设置弹窗 -->
+<div class="modal-mask" id="yRangeModal">
+  <div class="modal">
+    <div class="modal-h">
+      <span class="mt">主攻 / 群攻 Y 范围（px）</span>
+      <button class="modal-x" onclick="closeModal('yRangeModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-bottom:4px">— 主攻 —</div>
+      <div class="row"><span class="label wide">上方范围</span><input class="inp num" style="flex:1" value="-100"></div>
+      <div class="row"><span class="label wide">下方范围</span><input class="inp num" style="flex:1" value="25"></div>
+      <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin:6px 0 4px">— 群攻 —</div>
+      <div class="row"><span class="label wide">上方范围</span><input class="inp num" style="flex:1" value="-100"></div>
+      <div class="row" style="margin-bottom:8px"><span class="label wide">下方范围</span><input class="inp num" style="flex:1" value="25"></div>
+      <div class="row" style="margin-bottom:0">
+        <span class="label wide">跳高打(负)</span>
+        <input class="inp num" style="width:70px" value="-25">
+        <span class="sep">~</span>
+        <input class="inp num" style="width:70px" value="-180">
+        <label class="chk" style="margin-left:6px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>法师</label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow"></span>
+      <button class="btn" onclick="closeModal('yRangeModal')">取消</button>
+      <button class="btn primary" onclick="closeModal('yRangeModal')">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 搜索范围设置弹窗 -->
+<div class="modal-mask" id="searchModal">
+  <div class="modal" style="width:440px">
+    <div class="modal-h">
+      <span class="mt">寻怪范围（px）X 共用 / Y 上下独立</span>
+      <button class="modal-x" onclick="closeModal('searchModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-bottom:4px">① 常规寻怪范围</div>
+      <div class="row"><span class="label" style="width:60px;flex:none">X 左右各</span><input class="inp num" style="width:90px" value="500"><label class="chk" style="margin-left:6px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>群怪优先</label></div>
+      <div class="row"><span class="label" style="width:60px;flex:none">Y 上方</span><input class="inp num" style="width:90px" value="150"><label class="chk" style="margin-left:6px"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>群攻双向</label></div>
+      <div class="row" style="margin-bottom:10px"><span class="label" style="width:60px;flex:none">Y 下方</span><input class="inp num" style="width:90px" value="50"></div>
+      <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-bottom:4px">② 无怪 1.5 秒后自动扩</div>
+      <div class="row"><span class="label" style="width:60px;flex:none">X 左右各</span><input class="inp num" style="width:90px" value="1000"></div>
+      <div class="row"><span class="label" style="width:60px;flex:none">Y 上方</span><input class="inp num" style="width:90px" value="500"></div>
+      <div class="row" style="margin-bottom:0"><span class="label" style="width:60px;flex:none">Y 下方</span><input class="inp num" style="width:90px" value="200"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow"></span>
+      <button class="btn" onclick="closeModal('searchModal')">取消</button>
+      <button class="btn primary" onclick="closeModal('searchModal')">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 方案管理弹窗 -->
+<div class="modal-mask" id="planModal">
+  <div class="modal" style="width:480px">
+    <div class="modal-h">
+      <span class="mt">方案管理（地图 / 路线 / 平台 / 梯子）</span>
+      <button class="modal-x" onclick="closeModal('planModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div class="btnrow" style="margin-bottom:10px">
+        <button class="btn" style="flex:1;font-size:12.5px">新地图</button>
+        <button class="btn" style="flex:1;font-size:12.5px">导出方案</button>
+        <button class="btn" style="flex:1;font-size:12.5px">导入方案</button>
+      </div>
+      <div style="border:1px solid var(--stroke);border-radius:4px;max-height:260px;overflow-y:auto">
+        <div style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:700">射手村</div>
+        <div style="padding:6px 10px 6px 28px;border-bottom:1px solid #eee;display:flex;justify-content:space-between"><span>方案1 · 平台3 梯子2</span><span style="color:var(--success);font-size:11px">当前</span></div>
+        <div style="padding:6px 10px 6px 28px"><span>方案2 · 平台1 梯子0</span></div>
+        <div style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:700">勇士部落</div>
+        <div style="padding:6px 10px 6px 28px"><span>方案1 · 平台2 梯子1</span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow" style="font-size:11px;color:var(--text-3)">双击地图名删地图，双击方案删方案</span>
+      <button class="btn" onclick="closeModal('planModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 打怪区设置弹窗 -->
+<div class="modal-mask" id="farmAreaModal">
+  <div class="modal">
+    <div class="modal-h">
+      <span class="mt">打怪区设置（框选挂机范围）</span>
+      <button class="modal-x" onclick="closeModal('farmAreaModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div class="btnrow" style="margin-bottom:8px">
+        <button class="btn primary" style="flex:1;font-size:12.5px">在画面框选</button>
+        <button class="btn" style="flex:1;font-size:12.5px;color:var(--danger)">清除</button>
+      </div>
+      <div style="height:140px;background:#fafafa;border:1px dashed #aaa;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-3">
+        框选后这里显示打怪区位置
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow" style="font-size:11px;color:var(--text-3)">只在框内打怪，框外不追</span>
+      <button class="btn" onclick="closeModal('farmAreaModal')">取消</button>
+      <button class="btn primary" onclick="closeModal('farmAreaModal')">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 手动学习弹窗 -->
+<div class="modal-mask" id="learnModal">
+  <div class="modal" style="width:460px">
+    <div class="modal-h">
+      <span class="mt">手动学习（瞬移/倍率/跑跳梯自动学）</span>
+      <button class="modal-x" onclick="closeModal('learnModal')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">点「开始学习」后在死区左右走+跳约10秒，再点「保存」结算</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">X瞬移</span><input class="inp num" style="flex:1" value="275"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">Y瞬移</span><input class="inp num" style="flex:1" placeholder="自动"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">跑自动</span><input class="inp num" style="flex:1" value="1.0"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">跳高自动</span><input class="inp num" style="flex:1" value="1.0"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">梯自动</span><input class="inp num" style="flex:1" value="1.0"></div>
+        <div class="row" style="margin-bottom:0"><span class="label" style="width:64px;flex:none">X倍率</span><input class="inp num" style="flex:1" value="2.5"></div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:#f5f5f5;border-radius:4px;font-size:11px;color:var(--text-2)">
+        <b>取样结果：</b>等待取样完成…
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="grow"></span>
+      <button class="btn" onclick="closeModal('learnModal')">取消</button>
+      <button class="btn primary" onclick="closeModal('learnModal')">开始学习</button>
+    </div>
+  </div>
+</div>
+
+<!-- 平台选择弹窗 -->
+<div class="modal-mask show" id="platformModal">
+  <div class="modal">
+    <div class="modal-h">平台选择 <button class="x" onclick="closeModal('platformModal')">×</button></div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:10px">选择要加载的平台方案：</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn" style="justify-content:center;font-size:12.5px" onclick="showToast('已加载平台：枫谷');closeModal('platformModal')">枫谷（方案1）</button>
+        <button class="btn" style="justify-content:center;font-size:12.5px" onclick="showToast('已加载平台：射手村');closeModal('platformModal')">射手村（方案2）</button>
+        <button class="btn" style="justify-content:center;font-size:12.5px" onclick="showToast('已加载平台：废弃都市');closeModal('platformModal')">废弃都市（方案3）</button>
+      </div>
+    </div>
+    <div class="modal-foot"><span class="grow"></span><button class="btn" onclick="closeModal('platformModal')">关闭</button></div>
+  </div>
+</div>
+
+<!-- 性能档弹窗 -->
+<div class="modal-mask" id="perfModal">
+  <div class="modal">
+    <div class="modal-h">性能档 <button class="x" onclick="closeModal('perfModal')">×</button></div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label class="chk"><input type="radio" name="perf" checked><span class="box" style="border:1px solid #8a8a8a;border-radius:50%;width:16px;height:16px"></span>普通（默认）</label>
+        <label class="chk"><input type="radio" name="perf"><span class="box" style="border:1px solid #8a8a8a;border-radius:50%;width:16px;height:16px"></span>省电（降低帧率，CPU占用低）</label>
+        <label class="chk"><input type="radio" name="perf"><span class="box" style="border:1px solid #8a8a8a;border-radius:50%;width:16px;height:16px"></span>极速（高帧率，CPU占用高）</label>
+      </div>
+    </div>
+    <div class="modal-foot"><span class="grow"></span><button class="btn" onclick="closeModal('perfModal')">取消</button><button class="btn primary" onclick="showToast('性能档已保存');closeModal('perfModal')">保存</button></div>
+  </div>
+</div>
+
+<!-- 梯删除弹窗 -->
+<div class="modal-mask" id="ladderDelModal">
+  <div class="modal">
+    <div class="modal-h">梯删除 <button class="x" onclick="closeModal('ladderDelModal')">×</button></div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--danger);margin-bottom:10px">警告：删除后无法恢复，确认要删除哪些梯子？</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>梯子1（x:120, y:300~500）</label>
+        <label class="chk"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>梯子2（x:450, y:100~350）</label>
+      </div>
+    </div>
+    <div class="modal-foot"><span class="grow"></span><button class="btn" onclick="closeModal('ladderDelModal')">取消</button><button class="btn" style="background:#FFEBEE;color:#C62828;border-color:#EF9A9A" onclick="showToast('已删除选中梯子');closeModal('ladderDelModal')">删除选中</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="ctx" id="ctx"></div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    document.getElementById('page-'+t.dataset.tab).classList.add('active');
+    document.querySelector('.content').scrollTop=0;
+  });
+});
+function openTri(){document.getElementById('triModal').classList.add('show');}
+function closeTri(){document.getElementById('triModal').classList.remove('show');}
+/* 设计稿：所有按钮点击给一个占位反馈（真实落地后接对应功能） */
+var _tt;
+function showToast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(_tt); _tt=setTimeout(function(){el.classList.remove('show');},1100);
+}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+/* tab切换 */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    var tab=t.getAttribute('data-tab');
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+    document.getElementById('page-'+tab).classList.add('active');
+  });
+});
+/* 运行日志tab切换 */
+document.querySelectorAll('.logtab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.logtab').forEach(function(x){x.style.background='#3a3a3a';});
+    b.style.background='#107c10';
+    showToast('切换到：'+b.textContent.trim());
+  });
+});
+document.querySelectorAll('.btn:not([onclick])').forEach(function(b){
+  b.addEventListener('click',function(){
+    showToast('「'+b.textContent.trim()+'」（演示，落地后接对应功能）');
+  });
+});
+/* 下拉框占位反馈 */
+document.querySelectorAll('.combo').forEach(function(c){
+  c.addEventListener('click',function(){
+    showToast('下拉选择（演示）：'+c.querySelector('.cv').textContent.trim());
+  });
+});
+/* ===== 左键 / 右键 双操作：拆分按钮 + 右键上下文菜单 ===== */
+var ICO={
+  rect:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M9 3h6M8 11l5 4 5-4"/></svg>',
+  grid:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M9.5 3.5v17"/></svg>',
+  cross:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+  clear:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+var MENUS={
+  manual:[
+    {t:'手动框选小地图',icon:ICO.rect,k:'左键',act:'manual'},
+    {sep:1},
+    {t:'小地图三模板管理…',icon:ICO.grid,k:'▾/右键',act:'tri'}
+  ],
+  winbind:[
+    {t:'绑定当前窗口',icon:ICO.cross,k:'左键',act:'绑定当前窗口'},
+    {sep:1},
+    {t:'已绑定窗口列表',icon:ICO.list,k:'▾/右键',act:'已绑定窗口列表（最多10个）'}
+  ],
+  play:[
+    {t:'播放动作',icon:ICO.play,k:'左键',act:'播放动作'},
+    {sep:1},
+    {t:'录制管理…（删除 / 改名 / 排序）',icon:ICO.gear,k:'▾/右键',act:'录制管理'}
+  ],
+  colorslot:[
+    {t:'重新取色',icon:ICO.cross,k:'左键',act:'取色'},
+    {sep:1},
+    {t:'清除颜色',icon:ICO.clear,k:'右键',danger:1,act:'清除颜色'}
+  ],
+  pathbox:[
+    {t:'选择图片',icon:ICO.rect,k:'左键',act:'选择图片'},
+    {sep:1},
+    {t:'清空路径（含永久副本）',icon:ICO.clear,k:'右键',danger:1,act:'清空路径'}
+  ]
+};
+var ctx=document.getElementById('ctx');
+function buildMenu(name){
+  var items=MENUS[name]||[];var h='';
+  items.forEach(function(it){
+    if(it.sep){h+='<div class="msep"></div>';}
+    else{h+='<div class="mi'+(it.danger?' danger':'')+'" data-act="'+(it.act||'')+'">'+it.icon+'<span>'+it.t+'</span><span class="k">'+(it.k||'')+'</span></div>';}
+  });
+  ctx.innerHTML=h;
+  ctx.querySelectorAll('.mi').forEach(function(mi){
+    mi.addEventListener('click',function(){
+      var a=mi.getAttribute('data-act');
+      if(a==='tri'){closeMenu();openTri();}
+      else{closeMenu();showToast('「'+a+'」（演示）');}
+    });
+  });
+}
+function openMenuAt(x,y,name){
+  buildMenu(name);ctx.classList.add('show');
+  var w=ctx.offsetWidth||184,h=ctx.offsetHeight||60;
+  if(x+w>window.innerWidth-8)x=window.innerWidth-w-8;
+  if(y+h>window.innerHeight-8)y=y-h;
+  ctx.style.left=x+'px';ctx.style.top=y+'px';
+}
+function closeMenu(){ctx.classList.remove('show');}
+/* 拆分按钮：主体左键=主操作，箭头左键=开菜单 */
+document.querySelectorAll('.smain').forEach(function(b){
+  b.addEventListener('click',function(e){
+    if(b.getAttribute('data-menu')){e.stopPropagation();}
+    showToast('「'+b.getAttribute('data-main')+'」（演示）');
+  });
+});
+document.querySelectorAll('.sarrow').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.stopPropagation();
+    var r=a.getBoundingClientRect();
+    openMenuAt(r.left, r.bottom+2, a.getAttribute('data-menu'));
+  });
+});
+/* 右键统一弹上下文菜单（拆分按钮 / 下拉框 / 取色槽 / 路径框） */
+document.querySelectorAll('[data-menu]').forEach(function(el){
+  el.addEventListener('contextmenu',function(e){
+    e.preventDefault();e.stopPropagation();
+    openMenuAt(e.clientX,e.clientY,el.getAttribute('data-menu'));
+  });
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.ctx') && !e.target.closest('.sarrow')){closeMenu();}
+});
+document.addEventListener('contextmenu',function(e){
+  if(!e.target.closest('[data-menu]') && !e.target.closest('.ctx')){closeMenu();}
+});
+/* 复选框点击反馈 */
+document.querySelectorAll('.chk input').forEach(function(c){
+  c.addEventListener('change',function(){
+    var label=c.closest('.chk').textContent.trim();
+    showToast(label+'：'+(c.checked?'已开启':'已关闭'));
+  });
+});
+/* 聊天频道：删除 / 添加 */
+function delChannel(btn){
+  var box=btn.closest('.chan');
+  if(box){box.remove();showToast('已删除该频道');}
+}
+function addChannel(){
+  var sel=document.querySelector('#page-chat select');
+  var name=sel.value;
+  if(!sel||name.indexOf('选择要添加')===0){showToast('请先在下拉里选一个频道名');return;}
+  var list=document.querySelector('#page-chat .chanlist');var div=document.createElement('div');
+  div.className='chan';
+  div.style.cssText='border-bottom:1px solid #e8e8e8;padding:6px 0 8px';
+  div.innerHTML=
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">'+
+      '<b style="font-size:12.5px">'+name+'</b>'+
+      '<label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>开启</label>'+
+      '<label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span class="red">报警</span></label>'+
+      '<label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><span style="color:#FF9800">关键词报警</span></label>'+
+      '<label class="chk" style="margin:0"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span>AI回复</label>'+
+      '<button class="btn" style="margin-left:auto;height:24px;padding:0 8px;font-size:11px;background:#FFEBEE;color:#C62828;border-color:#EF9A9A" onclick="delChannel(this)">删除</button>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;color:var(--text-3);font-size:10px;margin-bottom:2px"><span>关键词设置（命中次数）</span><span>AI回复记录</span></div>'+
+    '<div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest(\'div\').querySelector(\'input\').value||\'(未填关键词)\')">AI回复记录</button></div>'+
+    '<div style="margin-bottom:2px"><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest(\'div\').querySelector(\'input\').value||\'(未填关键词)\')">AI回复记录</button></div>'+
+    '<div><input class="inp" style="height:22px;font-size:11px;width:90px" placeholder="关键词"> <span style="color:var(--text-3);font-weight:600">×0次</span> <button class="btn" style="height:22px;padding:0 8px;font-size:10.5px;flex:1" onclick="openAiLog(this.closest(\'div\').querySelector(\'input\').value||\'(未填关键词)\')">AI回复记录</button></div>';
+  list.appendChild(div);
+  showToast('已添加频道：'+name);
+}
+function queryAiLog(){
+  var d=document.getElementById('aiLogDays').value||7;
+  document.getElementById('aiLogStat').textContent='关键词：「'+document.getElementById('aiLogKw').value+'」 · 共命中3次 · 最近'+d+'天';
+  showToast('已查询最近'+d+'天的记录');
+}
+function openAiLog(kw){
+  document.getElementById('aiLogKw').value=kw;
+  document.getElementById('aiLogStat').textContent='关键词：「'+kw+'」 · 共命中3次 · 最近7天';
+  openModal('aiLogModal');
+}
+</script>
+</body>
+</html>
+

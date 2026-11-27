@@ -1,0 +1,19 @@
+{
+  "ladders": [
+    {
+      "id": 0,
+      "x": 86.0,
+      "y_top": 57.0,
+      "y_bottom": 81.0,
+      "duration_sec": 16.04
+    },
+    {
+      "id": 1,
+      "x": 118.0,
+      "y_top": 28.0,
+      "y_bottom": 32.0,
+      "duration_sec": 3.75
+    }
+  ],
+  "count": 2
+}

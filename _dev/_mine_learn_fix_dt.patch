@@ -1,0 +1,60 @@
+diff --git a/dt_main.py b/dt_main.py
+index 1a9b252a..9836de4a 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -3136,7 +3136,7 @@ class MinimapRouteRecorder:
+         except Exception:
+             self._learn_btn_img = None
+         self._manual_learning = False   # 总学习开关(False=完成态,True=学习录制中,点完成时立即存盘)
+-        self._auto_learning = False     # 自动学习开关(用户2026-10-02定:以后不存在主动学习,全部手动取样学;勾选框已从学习窗删除)
++        self._auto_learning = True      # ★[2026-11-11 用户定稿]自动学习=常开(用户原话:「自动学习不需要开关,他是自动学,只要满足了要求就会写入值」)。此项已不参与 _learn_field_ok 闸门判断(跑/梯/跳恒放行),仅作状态显示/兼容保留
+         self._learn_flash_enabled = False  # [用户2026-10-02定]屏幕"学习成功/学习失败"闪字开关,默认关:自动学习已关闭,不存在学成功/学失败,不再弹这些提示。需要时改为True即可(取样保存提示不受此开关影响)
+         # [用户2026-09-29]6个学习动作各自的独立开关(False=该项未在学习,True=该项正在学);key必须与_learn_val_items字段名完全一致
+         self._learn_item_on = {'_pred_learn_tp': False, '_pred_learn_tp_y': False, '_pred_learn_vx': False,
+@@ -32474,24 +32474,29 @@ class MinimapRouteRecorder:
+         return (int(_px), int(_py), _rw, _rh, _status)
+ 
+     def _learn_field_ok(self, field):
+-        """总学习闸门(用户2026-10-01修复·自动学习开关失效:没勾也在学):
+-        - 单项学习模式(任一 _learn_item_on 开):只放行该单项字段
+-        - 否则:自动学习开 或 手动录制中 才放行(两者都关=不学)"""
+-        try:
+-            _ion = getattr(self, '_learn_item_on', {}) or {}
+-            _six = ('_pred_learn_tp', '_pred_learn_tp_y', '_pred_learn_vx',
+-                    '_pred_learn_jump', '_pred_learn_vy', '_pred_learn_kx')
+-            # [用户2026-10-02]瞬移学习"从总开关移出":只受它自己的单项开关(_learn_item_on)控制,
+-            # 自动学习(总开关)、手动录制总开关 都管不到它——用户自己打开瞬移那一项才学,
+-            # 不由总开关代开,也不由代码代开(后台自动瞬移夹带走路/半路位移,容易学脏值)。
+-            if field in ('_pred_learn_tp', '_pred_learn_tp_y'):
+-                # 注意:严格只认"瞬移那一项自己的开关",连手动录制总开关也不代开
+-                return bool(_ion.get(field, False))
+-            if any(bool(_ion.get(_f, False)) for _f in _six):   # 单项学习模式
++        """学习闸门。
++        ★[2026-11-11 用户定稿「自动学习不需要开关,他是自动学,只要满足了要求就会写入值」]
++          跑/梯/跳 这三项**恒放行**——它们本来就是自动学项(学习窗里没有单项钮,都是只读显示),
++          只要后端采样条件满足(_auto_learn_tick 的死区/方向键/光点在动/非攻击态 或
++          _run_learn_monitor 的窗口结算)就必须写进值,不再受任何总开关/单项开关二次拦截。
++          历史上这三项被 `_auto_learning(默认False) or _manual_learning` 挡住:
++          `_auto_learning` 是 2026-10-02「全部改手动取样」留下的旧开关,而新UI里
++          `_learn_auto_var`(勾选框)**根本不存在**(勾选框已删),=> 没有任何入口能把它打开
++          => `_run_learn_monitor` 开头三道闸门恒False直接return => 采样窗口一次都开不出来
++          => `debug.log` 里 `[学习·窗口]` 全程 0 条 = 用户看到的「学不进去值」。
++          2026-10-15 用户改主意「强制自动学习跑/跳/梯」时只加了 _auto_learn_tick 的调用,
++          没把旧开关翻过来,于是那条定稿被这个旧开关彻底废掉了。此处按最新定稿收口。
++        ★瞬移X/Y 仍严格只认自己那一项单项开关(2026-10-02 用户定:后台自动瞬移会夹带
++          走路/半路位移,学脏值),不由任何东西代开 —— 这一条不动。
++        ★X倍率k 只认自己那一项单项开关(手动学习项,需点「学习」逐帧累计)。"""
++        if field in ('_pred_learn_tp', '_pred_learn_tp_y', '_pred_learn_kx'):
++            try:
++                _ion = getattr(self, '_learn_item_on', {}) or {}
+                 return bool(_ion.get(field, False))
+-            return bool(getattr(self, '_auto_learning', True)) or bool(getattr(self, '_manual_learning', False))
+-        except Exception:
+-            return True
++            except Exception:
++                return False
++        # 跑/梯/跳(含跳上升/下降ms):自动学习项,恒放行
++        return True
+ 
+     def _tp_axis_learn_ok(self, axis):
+         """[用户2026-09-29]瞬移学习按轴单项开关校验:委托 _learn_field_ok(统一闸门)。"""

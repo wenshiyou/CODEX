@@ -1,0 +1,36 @@
+diff --git a/dt_main.py b/dt_main.py
+index 3e904c1..7838bfc 100644
+--- a/dt_main.py
++++ b/dt_main.py
+@@ -33582,7 +33599,9 @@ class MinimapRouteRecorder:
+             if _kill <= 0 and _last > 0 and (_now - _last) > FAR_EXPAND_DELAY_MS:
+                 return True
+             if getattr(self, 'route_mode', '手动') == '直打':
+-                return False    # 直打:开局从未见过怪不扩(靠巡游找怪),台子/自由走下面的④
++                # ★[2026-11-06 用户「现在没有怪一直在等」]直打开局【从未见过怪】也要走巡游:
++                #   否则 waiting 永远等扩大机制,扩大在这里返回 False = 一直站着等刷新。
++                return bool(_kill <= 0 and _last <= 0)
+             if _kill <= 0 and _last <= 0:
+                 return True    # 从未见过怪 = 开局就扩大(旧逻辑同款)
+             return False
+@@ -42171,6 +42237,20 @@ class MinimapRouteRecorder:
+         # 运行层(方案B):怪物识别(模板+YOLO+血条)+移动监管+边界守护,点"开始运行"才启动、停止即停(幂等,主循环按_running收敛)
+         self._b_lock_enabled = True  # 每次F10锁怪总开关复位为开(防上次回退/爬梯/下跳关锁态中F12残留False致本次不锁怪)
+         self._downjump_relock_at = 0   # 启动时清下跳延迟清锁计划(双保险,防F12停止时残留)
++        # ★★[2026-11-06 用户「巡游每次启动重置」]每次点开始运行,巡游状态机全部归零:
++        #   否则上次停在 parked(对侧等刷新)→ 本次一启动就判"无怪但不许动",原地干等不巡游;
++        #   或残留 going/目标点 → 一启动就自己走。
++        try:
++            self._roam_end()
++            self._roam_phase = None
++            self._roam_target_mx = None
++            self._roam_start_mx = None
++            self._roam_expand_t = 0
++            self._roam_pf_log = 0
++            self._far_expand_noted = False
++            _debug_log("[巡游] 启动重置:状态机归零(phase=None,目标点清空)")
++        except Exception:
++            pass
+         if not (self._recognize_thread and self._recognize_thread.is_alive()):
+             self._monster_running = True
+             self._recognize_thread = threading.Thread(target=self._recognize_loop, daemon=True, name="detect_monster")

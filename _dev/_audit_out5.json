@@ -1,0 +1,421 @@
+[
+ {
+  "const": "DATA_DIR",
+  "line": 725,
+  "file": "data",
+  "owners": [
+   "__init__",
+   "SCREEN_REGION_FILE",
+   "_relock_search",
+   "_load_perf_level",
+   "_save_perf_level",
+   "_migrate_old_plans",
+   "_delete_plan",
+   "_delete_map",
+   "_save_to_route",
+   "_apply_plan_data",
+   "_import_plan_folder",
+   "_import_plan_file",
+   "_switch_route",
+   "_save_stall_ignored",
+   "_plan_payload_v1",
+   "_export_plans_multi",
+   "_capture_role_anchor",
+   "_anchor_local_tpl",
+   "_screen_match_hit",
+   "_alert_default_path",
+   "_save_calib",
+   "_check_file_cmd",
+   "_f4_calib_load",
+   "_f4_calib_save",
+   "_f4_calibrate",
+   "_f4_draw",
+   "_f4_save_calib",
+   "_rest_cfg_path",
+   "_lie_alarm_cfg_path",
+   "_lie_alarm_store_dir",
+   "_lie_alarm_load",
+   "_lie_alarm_shot_start",
+   "draw",
+   "_latest_whole_batch",
+   "_ladder_tpl_path",
+   "_resolve_yolo_path",
+   "_draw_y_range_btn",
+   "_draw_tp_setting_btn",
+   "_draw_search_range_btn",
+   "_hpmp_geo_get",
+   "_hpmp_finish_sample",
+   "_hpmp_pick_color",
+   "_hpmp_geo_set_slot",
+   "_hpmp_geo_set_span",
+   "_hpmp_relearn",
+   "_ml_compute_states",
+   "_rect_sync_30s",
+   "_capture_loop",
+   "_config_backup_items",
+   "_config_backup_import",
+   "run"
+  ],
+  "ok": [
+   "SCREEN_REGION_FILE",
+   "_save_perf_level",
+   "_delete_plan",
+   "_delete_map",
+   "_save_to_route",
+   "_apply_plan_data",
+   "_import_plan_folder",
+   "_import_plan_file",
+   "_switch_route",
+   "_plan_payload_v1",
+   "_export_plans_multi",
+   "_save_calib",
+   "_rest_cfg_path",
+   "_lie_alarm_cfg_path",
+   "_ladder_tpl_path",
+   "_resolve_yolo_path",
+   "_ml_compute_states"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "ROUTE_CONFIG_FILE",
+  "line": 734,
+  "file": "route_config.json",
+  "owners": [
+   "_load_route_config",
+   "_save_route_config"
+  ],
+  "ok": [
+   "_save_route_config"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "PLANS_FILE",
+  "line": 735,
+  "file": "plans.json",
+  "owners": [
+   "_load_route_config",
+   "_save_plans",
+   "_migrate_old_plans"
+  ],
+  "ok": [
+   "_save_plans"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "BLUE_BOX_FILE",
+  "line": 736,
+  "file": "blue_box_config.json",
+  "owners": [],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "AUTO_LOGIN_DIR",
+  "line": 739,
+  "file": "auto_login",
+  "owners": [
+   "_al_scan_recipes",
+   "_al_recipe_path",
+   "_al_recipe_dir",
+   "_al_open_rec_window",
+   "_al_delete_recipe",
+   "_al_rename_recipe"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "AUTO_LOGIN_CONFIG_FILE",
+  "line": 741,
+  "file": "auto_login_config.json",
+  "owners": [
+   "_al_load_config",
+   "_al_save_config"
+  ],
+  "ok": [
+   "_al_save_config"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "AUTO_LOGIN_ACCOUNTS_FILE",
+  "line": 742,
+  "file": "accounts.json",
+  "owners": [
+   "_al_load_accounts",
+   "_al_save_accounts"
+  ],
+  "ok": [
+   "_al_save_accounts"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "CHAR_TEMPLATE_DIR",
+  "line": 860,
+  "file": "char_templates",
+  "owners": [
+   "_load_char_templates",
+   "_capture_character_feature",
+   "_clear_character_features",
+   "_delete_char_template"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "CHAR_TEMPLATE_META",
+  "line": 862,
+  "file": "meta.json",
+  "owners": [
+   "_load_char_templates",
+   "_save_char_meta",
+   "_clear_character_features"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "ROLE_REC_DIR",
+  "line": 866,
+  "file": "role_recognize",
+  "owners": [
+   "_role_char_dir",
+   "_load_role_recognize",
+   "_save_role_recognize",
+   "_role_anchor_path",
+   "_role_new_character",
+   "_role_delete_character"
+  ],
+  "ok": [
+   "_role_char_dir",
+   "_load_role_recognize",
+   "_save_role_recognize",
+   "_role_anchor_path",
+   "_role_new_character",
+   "_role_delete_character"
+  ],
+  "const_direct": true
+ },
+ {
+  "const": "ROLE_REC_FILE",
+  "line": 868,
+  "file": "role_recognize.json",
+  "owners": [
+   "_load_role_recognize",
+   "_save_role_recognize"
+  ],
+  "ok": [
+   "_load_role_recognize",
+   "_save_role_recognize"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "MONSTER_TEMPLATE_DIR",
+  "line": 966,
+  "file": "monster_templates",
+  "owners": [
+   "_load_monster_templates",
+   "_capture_monster_feature",
+   "_monster_quick_add",
+   "_clear_monster_features",
+   "_delete_monster_template"
+  ],
+  "ok": [
+   "_load_monster_templates",
+   "_capture_monster_feature",
+   "_monster_quick_add",
+   "_clear_monster_features",
+   "_delete_monster_template"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "MONSTER_TEMPLATE_META",
+  "line": 968,
+  "file": "meta.json",
+  "owners": [
+   "_load_monster_templates",
+   "_load_mon_off",
+   "_save_monster_meta",
+   "_clear_monster_features"
+  ],
+  "ok": [
+   "_load_monster_templates",
+   "_save_monster_meta",
+   "_clear_monster_features"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "MON_OFF_FILE",
+  "line": 973,
+  "file": "monster_offset.json",
+  "owners": [
+   "_load_mon_off",
+   "_save_mon_off"
+  ],
+  "ok": [
+   "_save_mon_off"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "MON_HIT_STAT_FILE",
+  "line": 988,
+  "file": "monster_hit_stat.json",
+  "owners": [
+   "_load_mon_hit_stat",
+   "_save_mon_hit_stat"
+  ],
+  "ok": [
+   "_load_mon_hit_stat",
+   "_save_mon_hit_stat"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "VITAL_TPL_FILE",
+  "line": 992,
+  "file": "combat_vital_templates.json",
+  "owners": [
+   "_load_vital_templates",
+   "_save_vital_templates"
+  ],
+  "ok": [
+   "_save_vital_templates"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "MINIMAP_TRI_FILE",
+  "line": 1000,
+  "file": "minimap_tri_templates.json",
+  "owners": [
+   "_load_minimap_tri_templates",
+   "_save_minimap_tri_templates"
+  ],
+  "ok": [
+   "_save_minimap_tri_templates"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "GAME_W",
+  "line": 1042,
+  "file": "",
+  "owners": [
+   "_update_window_rect",
+   "run"
+  ],
+  "ok": [
+   "_update_window_rect"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "BOUND_FILE",
+  "line": 1158,
+  "file": "bound_lines.json",
+  "owners": [
+   "_get_bound_lines",
+   "_save_bound_lines"
+  ],
+  "ok": [
+   "_get_bound_lines"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "LADDER_DIR_Y_UP_FAR",
+  "line": 1203,
+  "file": "带内无梯",
+  "owners": [],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "PURPLE_DIRECT_MERGE_PX",
+  "line": 1294,
+  "file": "",
+  "owners": [
+   "_purple_persist_update"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "DOT_DIR_DIAG_RATIO",
+  "line": 1427,
+  "file": "",
+  "owners": [
+   "_dot_dir_fine"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "LADDER_DIR_X_HALF",
+  "line": 1436,
+  "file": "",
+  "owners": [
+   "_combat_tick"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "STALL_UPLOAD_DIR",
+  "line": 1608,
+  "file": "上传",
+  "owners": [
+   "_stall_upload"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "BG_DETECT_REGIONS_FILE",
+  "line": 1703,
+  "file": "bg_detect_regions.json",
+  "owners": [
+   "_load_bg_regions",
+   "_save_bg_regions"
+  ],
+  "ok": [],
+  "const_direct": false
+ },
+ {
+  "const": "INPUT_CONFIG_FILE",
+  "line": 1706,
+  "file": "fight_potion_config.json",
+  "owners": [
+   "_load_match_sim",
+   "_save_match_sim",
+   "_load_input_config",
+   "_save_input_config"
+  ],
+  "ok": [
+   "_save_match_sim",
+   "_save_input_config"
+  ],
+  "const_direct": false
+ },
+ {
+  "const": "YOLO_CONFIG_FILE",
+  "line": 1707,
+  "file": "yolo_config.json",
+  "owners": [
+   "_load_yolo_config",
+   "_save_yolo_config"
+  ],
+  "ok": [
+   "_save_yolo_config"
+  ],
+  "const_direct": false
+ }
+]
